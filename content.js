@@ -34,18 +34,20 @@ window.BW_MODULES = [
         { q: 'How many SMART goals should be set for the pt?', options: ['At least 2 SMART goals according to the CCM condition', '1 SMART goal covering all of the pt’s conditions', 'At least 2 SMART goals for every condition in the pt’s medical history', 'SMART goals are only needed for Scratch pts'] },
         { q: 'What is the difference between a Follow Up pt and a Scratch pt?', options: ['A Scratch pt is documented in TC for the first time (new profile and initial assessment), while a Follow Up pt already has a profile and needs the monthly updates only', 'A Follow Up pt is new to the program, while a Scratch pt has been enrolled for months', 'A Scratch pt has no chronic conditions, while a Follow Up pt has at least 2', 'There is no difference; both follow the same documentation steps'] }
       ] },
-    { id: 'm2-conditions', title: '3 Example Conditions',
-      summary: 'The monitoring parameters of HTN, COPD and Depression.',
-      links: [{ label: 'Outline of Care', url: 'https://docs.google.com/spreadsheets/d/1fMM8aA0m-hctRFn0ZLxi33pCnjZh7z-JdDqqRr0ZXRE/edit?usp=sharing' }, { label: 'CCM Tool', url: 'https://ccmclinical.pages.dev/' }, PT_SHEET],
-      quiz: [
-        { q: 'Which of the following represents a gap in care for a Hypertensive Pt?', multi: 3, options: ['BP was last monitored 3 days ago', 'The pt is following a Consistent Carbohydrates diet', 'In last KFTs, GFR was 28.8', 'KFTs were last monitored 4 months ago'] },
-        { q: 'The reference range for BP for Hypertensive pt is:', options: ['Below 140/90 and above 90/60', 'Below 130/90 and above 110/70', 'Below 120/80 and above 110/70'] },
-        { q: 'PHQ score should be monitored every ….. for depression Pts:', options: ['1 month', '2 month', '3 month', 'Twice a month'] },
-        { q: 'Which of the following represents a gap in care for a COPD Pt?', multi: 3, options: ['O2 sat reading of 84%', 'Pt didn’t receive pneumococcal vaccination', 'No spirometry testing found for the pt', 'Pt’s O2 sat is only monitored on weekly basis'] },
-        { q: 'Which of the following Scenarios requires escalation:', options: ['Pt showing signs and symptoms of hypertensive emergency', 'Pt’s BP reading of 128/78 at the monthly review', 'Pt’s PHQ score is unchanged from last month', 'Pt’s O2 sat reading of 96% on room air'] }
-      ] },
+    // Hidden for now: uncomment to restore section 1.3 "3 Example Conditions".
+    // { id: 'm2-conditions', title: '3 Example Conditions',
+    //   summary: 'The monitoring parameters of HTN, COPD and Depression.',
+    //   links: [{ label: 'Outline of Care', url: 'https://docs.google.com/spreadsheets/d/1fMM8aA0m-hctRFn0ZLxi33pCnjZh7z-JdDqqRr0ZXRE/edit?usp=sharing' }, { label: 'CCM Tool', url: 'https://ccmclinical.pages.dev/' }, PT_SHEET],
+    //   quiz: [
+    //     { q: 'Which of the following represents a gap in care for a Hypertensive Pt?', multi: 3, options: ['BP was last monitored 3 days ago', 'The pt is following a Consistent Carbohydrates diet', 'In last KFTs, GFR was 28.8', 'KFTs were last monitored 4 months ago'] },
+    //     { q: 'The reference range for BP for Hypertensive pt is:', options: ['Below 140/90 and above 90/60', 'Below 130/90 and above 110/70', 'Below 120/80 and above 110/70'] },
+    //     { q: 'PHQ score should be monitored every ….. for depression Pts:', options: ['1 month', '2 month', '3 month', 'Twice a month'] },
+    //     { q: 'Which of the following represents a gap in care for a COPD Pt?', multi: 3, options: ['O2 sat reading of 84%', 'Pt didn’t receive pneumococcal vaccination', 'No spirometry testing found for the pt', 'Pt’s O2 sat is only monitored on weekly basis'] },
+    //     { q: 'Which of the following Scenarios requires escalation:', options: ['Pt showing signs and symptoms of hypertensive emergency', 'Pt’s BP reading of 128/78 at the monthly review', 'Pt’s PHQ score is unchanged from last month', 'Pt’s O2 sat reading of 96% on room air'] }
+    //   ] },
     { id: 'm1-reference', title: 'Reference Material',
-      summary: 'The reference materials you will use on shift. All links are in the Reference tab.' }
+      summary: 'The reference materials you will use on shift. All links are in the Reference tab.',
+      links: [{ label: 'Outline of Care', url: 'https://docs.google.com/spreadsheets/d/1fMM8aA0m-hctRFn0ZLxi33pCnjZh7z-JdDqqRr0ZXRE/edit?usp=sharing' }, { label: 'CCM Tool', url: 'https://ccmclinical.pages.dev/' }, PT_SHEET] }
   ]},
   { title: 'PCC Navigation', sections: [
     { id: 'm3-login-profile', title: 'Login and Locating Pt’s Profile', minutes: 10,
