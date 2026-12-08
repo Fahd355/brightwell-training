@@ -1,0 +1,767 @@
+1
+00:00:01,500 --> 00:00:05,484
+Lesson 5.1: Follow-up versus Scratch Patients.
+
+2
+00:00:09,800 --> 00:00:12,660
+This lesson compares completing a follow-up patient
+
+3
+00:00:12,700 --> 00:00:15,041
+with completing a scratch patient.
+
+4
+00:00:15,091 --> 00:00:16,517
+The first steps are the same:
+
+5
+00:00:16,557 --> 00:00:21,928
+locating the profile on all three systems, and confirming eligibility.
+
+6
+00:00:21,978 --> 00:00:25,180
+What sets a follow-up apart is the last date of service,
+
+7
+00:00:25,220 --> 00:00:27,887
+the day we last followed the patient up.
+
+8
+00:00:27,937 --> 00:00:30,654
+So most of the work updates what changed since then:
+
+9
+00:00:30,694 --> 00:00:34,663
+in the problem note, ThoroughCare, and Practice Fusion.
+
+10
+00:00:35,900 --> 00:00:40,288
+A scratch patient is an initial patient, followed up for the very first time.
+
+11
+00:00:40,328 --> 00:00:44,036
+A follow-up patient has been followed up before.
+
+12
+00:00:46,133 --> 00:00:49,225
+Say the task information names a follow-up patient:
+
+13
+00:00:49,265 --> 00:00:55,203
+the ICD-10 code is I50.22, and the task type is Follow Up.
+
+14
+00:00:56,767 --> 00:00:59,544
+It also carries something a scratch task never has:
+
+15
+00:00:59,584 --> 00:01:05,162
+the last date of service, here October 25, 2026.
+
+16
+00:01:07,533 --> 00:01:09,445
+The first steps don't change.
+
+17
+00:01:09,500 --> 00:01:12,602
+We locate the patient's profile on all three systems:
+
+18
+00:01:12,642 --> 00:01:16,511
+PointClickCare, ThoroughCare, and Practice Fusion.
+
+19
+00:01:16,567 --> 00:01:19,932
+And we confirm the patient is still eligible for CCM,
+
+20
+00:01:19,972 --> 00:01:22,077
+with all four requirements:
+
+21
+00:01:22,133 --> 00:01:24,754
+the patient is still active in the facility;
+
+22
+00:01:24,804 --> 00:01:30,427
+the ICD-10 code is a chronic condition, active in the patient's Med Diag;
+
+23
+00:01:30,477 --> 00:01:33,418
+the condition is managed with medication;
+
+24
+00:01:33,468 --> 00:01:37,003
+and the patient's Practice Fusion profile is still active.
+
+25
+00:01:38,833 --> 00:01:41,807
+Next comes the problem note, built just as before:
+
+26
+00:01:41,847 --> 00:01:46,687
+the patient's data in PointClickCare, with the CCM tool's help.
+
+27
+00:01:46,737 --> 00:01:50,115
+Three of its sections work differently for a follow-up patient:
+
+28
+00:01:50,155 --> 00:01:55,924
+provider visits, hospitalizations and ER visits, and medication changes.
+
+29
+00:01:56,900 --> 00:01:58,127
+For a scratch patient,
+
+30
+00:01:58,167 --> 00:02:03,539
+provider visits covered every visit related to the condition in the past three months.
+
+31
+00:02:03,600 --> 00:02:04,934
+For a follow-up patient,
+
+32
+00:02:04,974 --> 00:02:10,090
+only the visits related to the condition after the last date of service count.
+
+33
+00:02:11,033 --> 00:02:13,724
+A scratch patient has no last date of service,
+
+34
+00:02:13,764 --> 00:02:18,261
+since it's our first follow-up. A follow-up task always has one.
+
+35
+00:02:19,267 --> 00:02:23,109
+Here, that's October 25, 2026.
+
+36
+00:02:24,933 --> 00:02:28,348
+The same goes for hospitalizations and ER visits:
+
+37
+00:02:28,388 --> 00:02:33,435
+instead of the past three months, we search from the last date of service.
+
+38
+00:02:33,500 --> 00:02:38,221
+So the progress notes get filtered from the last date of service until today.
+
+39
+00:02:40,300 --> 00:02:43,355
+Medication changes are the third difference.
+
+40
+00:02:43,405 --> 00:02:46,177
+For a scratch patient, this section stayed empty:
+
+41
+00:02:46,217 --> 00:02:50,014
+there was no earlier date of service to compare against.
+
+42
+00:02:51,100 --> 00:02:52,434
+For a follow-up patient,
+
+43
+00:02:52,474 --> 00:02:58,911
+we compare the medications the patient was taking on the last date of service with the ones they take now.
+
+44
+00:03:00,000 --> 00:03:03,680
+Any change for the CCM condition goes in: a new dose,
+
+45
+00:03:03,720 --> 00:03:07,371
+a medication stopped, or a medication added.
+
+46
+00:03:08,333 --> 00:03:13,913
+Every other section of the problem note follows the same rules as for a scratch patient.
+
+47
+00:03:17,267 --> 00:03:20,212
+In the CCM tool, the case is set to Follow-up,
+
+48
+00:03:20,252 --> 00:03:24,281
+so the review period runs from the last date of service.
+
+49
+00:03:24,333 --> 00:03:26,763
+Two special cases can come up here.
+
+50
+00:03:28,767 --> 00:03:29,361
+First,
+
+51
+00:03:29,401 --> 00:03:37,189
+the ICD-10 code in the task can belong to a different condition than the one in the patient's ThoroughCare profile.
+
+52
+00:03:39,233 --> 00:03:42,567
+For example, the condition in ThoroughCare is hypertension,
+
+53
+00:03:42,607 --> 00:03:45,854
+but this month it changed to heart failure.
+
+54
+00:03:45,904 --> 00:03:48,753
+Then we tick Scenario 2 in the CCM tool:
+
+55
+00:03:48,793 --> 00:03:52,708
+the portal condition differs from the previous encounter.
+
+56
+00:03:52,900 --> 00:03:54,817
+That adds a line to the problem note:
+
+57
+00:03:54,857 --> 00:04:02,107
+the patient's primary clinical focus has been updated to chronic systolic congestive heart failure.
+
+58
+00:04:05,033 --> 00:04:09,574
+Second, the CCM medication for the condition may have been stopped.
+
+59
+00:04:09,633 --> 00:04:13,562
+Medication management is normally required for eligibility,
+
+60
+00:04:13,602 --> 00:04:18,378
+with one exception: we can still follow up on that condition for one month.
+
+61
+00:04:18,433 --> 00:04:23,257
+If the next month it still has no medication, the condition is marked ineligible,
+
+62
+00:04:23,297 --> 00:04:27,226
+and we find another eligible condition for the patient.
+
+63
+00:04:28,867 --> 00:04:33,852
+For that month, we tick Scenario 1, which asks for the stopped medication and its date,
+
+64
+00:04:33,892 --> 00:04:39,952
+and the note says the condition continues to be managed through lifestyle modifications.
+
+65
+00:04:43,367 --> 00:04:46,791
+With the problem note ready, we move on to ThoroughCare.
+
+66
+00:04:48,333 --> 00:04:49,560
+For a scratch patient,
+
+67
+00:04:49,600 --> 00:04:54,559
+we enrolled the patient and completed the initial patient-centered care plan.
+
+68
+00:04:55,533 --> 00:04:58,723
+Both happen only once, when the profile is created,
+
+69
+00:04:58,763 --> 00:05:01,292
+so a follow-up patient skips them.
+
+70
+00:05:02,400 --> 00:05:05,638
+What remains are the two areas we update for every patient:
+
+71
+00:05:05,679 --> 00:05:08,895
+the clinical data, and care management.
+
+72
+00:05:11,433 --> 00:05:12,027
+First,
+
+73
+00:05:12,067 --> 00:05:17,551
+the primary provider in the task information should match the one in the patient's profile.
+
+74
+00:05:18,667 --> 00:05:22,730
+It matters because the primary provider is our billing provider.
+
+75
+00:05:24,800 --> 00:05:29,065
+If they differ, Edit Care Team is where the provider gets updated.
+
+76
+00:05:30,733 --> 00:05:34,676
+Here, both name Joseph Fagbohun, so nothing changes.
+
+77
+00:05:37,867 --> 00:05:41,566
+Next, the clinical data, with its five sections: conditions,
+
+78
+00:05:41,606 --> 00:05:46,135
+allergies, lab results, medications, and immunizations.
+
+79
+00:05:47,100 --> 00:05:51,844
+Under Conditions, we only check that the condition matches the task information,
+
+80
+00:05:51,884 --> 00:05:55,128
+with the same code as in PointClickCare.
+
+81
+00:05:57,767 --> 00:06:01,432
+Under Allergies, the patient's allergies are already listed.
+
+82
+00:06:01,482 --> 00:06:04,768
+If PointClickCare or the EHR shows a new allergy,
+
+83
+00:06:04,808 --> 00:06:09,380
+it gets added here. If nothing changed, there's nothing to do.
+
+84
+00:06:10,667 --> 00:06:17,358
+Under Lab Results, the labs already listed follow the monitoring criteria for the CCM condition,
+
+85
+00:06:17,398 --> 00:06:19,630
+congestive heart failure.
+
+86
+00:06:20,567 --> 00:06:25,262
+Those criteria are the Numbers to Track in the updated care policy.
+
+87
+00:06:27,433 --> 00:06:31,020
+For heart failure, that means kidney function, the lipid profile,
+
+88
+00:06:31,060 --> 00:06:38,394
+hemoglobin A1C as for every patient, and B-type natriuretic peptide, or BNP.
+
+89
+00:06:40,000 --> 00:06:44,292
+BNP is missing here, but the other labs all have values.
+
+90
+00:06:45,400 --> 00:06:48,133
+Checking the patient's profile in PointClickCare,
+
+91
+00:06:48,173 --> 00:06:51,340
+the only new results are for the lipid profile.
+
+92
+00:06:51,400 --> 00:06:55,486
+So those get added, starting with LDL and its LOINC code,
+
+93
+00:06:57,633 --> 00:07:00,386
+then the value, 90, the date it was recorded,
+
+94
+00:07:00,426 --> 00:07:03,250
+November 4, and the status, Completed.
+
+95
+00:07:07,067 --> 00:07:12,489
+The same steps add the new cholesterol, triglycerides, and HDL results.
+
+96
+00:07:13,500 --> 00:07:15,805
+Kidney function, hemoglobin A1C,
+
+97
+00:07:15,845 --> 00:07:20,078
+and BNP had no new results, so they stay as they are.
+
+98
+00:07:22,433 --> 00:07:26,676
+Under Medications, the patient's list is already in ThoroughCare.
+
+99
+00:07:26,733 --> 00:07:31,621
+We compare it with the list in PointClickCare: a stopped medication gets removed,
+
+100
+00:07:31,661 --> 00:07:35,879
+a new one gets added, and a changed dose gets edited.
+
+101
+00:07:36,833 --> 00:07:41,058
+Once the list is up to date, Reconcile Medications records the review,
+
+102
+00:07:41,098 --> 00:07:43,505
+an important step to remember.
+
+103
+00:07:45,667 --> 00:07:47,882
+Immunizations are already listed too.
+
+104
+00:07:47,922 --> 00:07:55,687
+PointClickCare shows whether the patient received or refused any new ones, and the list gets updated to match.
+
+105
+00:07:57,533 --> 00:08:02,397
+On the Care Management tab, we update the same two tabs as for a scratch patient:
+
+106
+00:08:02,437 --> 00:08:04,963
+Clinical Review and Problems.
+
+107
+00:08:05,013 --> 00:08:12,021
+In Clinical Review, allergies work just as before: the allergy list gets selected and posted as an update,
+
+108
+00:08:12,061 --> 00:08:16,700
+with the template, allergies reviewed with patient, no changes.
+
+109
+00:08:16,750 --> 00:08:19,076
+The same for medications: the whole list,
+
+110
+00:08:19,116 --> 00:08:23,531
+posted with the template, medication list reviewed and updated.
+
+111
+00:08:25,800 --> 00:08:29,580
+Numbers to Track is where the two task types differ the most.
+
+112
+00:08:31,133 --> 00:08:35,037
+For a scratch patient, we selected every lab, recent or not,
+
+113
+00:08:35,077 --> 00:08:38,725
+and posted them with the most recent labs template.
+
+114
+00:08:40,367 --> 00:08:43,470
+A follow-up patient's labs were already in the profile,
+
+115
+00:08:43,510 --> 00:08:45,409
+so most of them aren't new.
+
+116
+00:08:47,500 --> 00:08:52,481
+Only the labs updated this month get posted: here, the lipid profile,
+
+117
+00:08:52,533 --> 00:08:55,085
+with the same most recent labs template.
+
+118
+00:08:55,135 --> 00:08:59,397
+And if no lab was updated this month, nothing gets posted at all.
+
+119
+00:09:01,633 --> 00:09:04,958
+Vitals get posted as before: blood pressure and weight,
+
+120
+00:09:04,998 --> 00:09:07,973
+plus any vitals related to the condition.
+
+121
+00:09:09,767 --> 00:09:14,030
+For heart failure, the care policy adds oxygen saturation.
+
+122
+00:09:15,100 --> 00:09:18,784
+So oxygen saturation, weight, and blood pressure go in,
+
+123
+00:09:18,824 --> 00:09:21,558
+the same way as for a scratch patient.
+
+124
+00:09:23,700 --> 00:09:28,502
+Then a note marks each lab that's missing, or out of its monitoring range.
+
+125
+00:09:31,133 --> 00:09:32,947
+The lipid profile is from this month,
+
+126
+00:09:32,987 --> 00:09:37,707
+and the care policy gives it 180 days, so it's recent.
+
+127
+00:09:38,200 --> 00:09:44,011
+Kidney function, from September 1, also falls inside its 180 days.
+
+128
+00:09:44,067 --> 00:09:46,743
+Hemoglobin A1C was last checked in July,
+
+129
+00:09:46,783 --> 00:09:50,480
+but it's due every 90 days, so it's out of range.
+
+130
+00:09:52,700 --> 00:09:56,440
+BNP and the ejection fraction weren't found at all.
+
+131
+00:09:57,467 --> 00:10:04,357
+So the notes add: no recent hemoglobin A1C, no recent BNP, and no recent EF.
+
+132
+00:10:06,267 --> 00:10:08,874
+Resources and support changes too.
+
+133
+00:10:08,933 --> 00:10:10,160
+For a scratch patient,
+
+134
+00:10:10,200 --> 00:10:15,385
+we reported mobility from the patient's last MDS, whatever its date.
+
+135
+00:10:17,567 --> 00:10:18,900
+For a follow-up patient,
+
+136
+00:10:18,940 --> 00:10:24,652
+it only gets updated when an MDS was completed after the last date of service.
+
+137
+00:10:24,702 --> 00:10:27,725
+Here, the last date of service is October 25,
+
+138
+00:10:27,765 --> 00:10:31,999
+and the latest MDS is dated October 13.
+
+139
+00:10:32,049 --> 00:10:35,243
+Opening it shows it was completed on October 23,
+
+140
+00:10:35,283 --> 00:10:38,122
+also before the last date of service.
+
+141
+00:10:39,233 --> 00:10:41,850
+So mobility and DMEs stay as they are,
+
+142
+00:10:41,890 --> 00:10:47,635
+and the CCM tool's No recent evaluation template goes in instead.
+
+143
+00:10:48,933 --> 00:10:51,352
+That gives three possible scenarios.
+
+144
+00:10:52,300 --> 00:10:59,161
+In the first, the date outside the file and the completion date inside are both before the last date of service.
+
+145
+00:10:59,201 --> 00:11:01,960
+That's no recent evaluation.
+
+146
+00:11:02,010 --> 00:11:05,841
+In the second, the date outside is before the last date of service,
+
+147
+00:11:05,881 --> 00:11:08,439
+but the file was completed after it.
+
+148
+00:11:08,500 --> 00:11:12,536
+It was still in progress at the last follow-up, so its findings go in now:
+
+149
+00:11:12,576 --> 00:11:20,680
+first the template, MDS completed after the last DOS, then mobility and DMEs as usual.
+
+150
+00:11:20,733 --> 00:11:26,252
+In the third, a new MDS is dated and completed after the last date of service,
+
+151
+00:11:26,292 --> 00:11:30,739
+and mobility gets reported with one of the usual three templates.
+
+152
+00:11:30,800 --> 00:11:35,203
+In our case, no MDS was completed after the last date of service,
+
+153
+00:11:35,243 --> 00:11:38,918
+so the note simply says no recent evaluation.
+
+154
+00:11:41,267 --> 00:11:45,823
+The last clinical review section is Other Provider and Appointment Notes.
+
+155
+00:11:47,267 --> 00:11:51,678
+For a scratch patient, it covered the provider visits from the past 30 days,
+
+156
+00:11:51,718 --> 00:11:55,619
+and the upcoming labs, diagnostics, and appointments.
+
+157
+00:11:55,669 --> 00:11:57,003
+For a follow-up patient,
+
+158
+00:11:57,043 --> 00:12:02,157
+the visits are the ones completed after the last date of service, until today.
+
+159
+00:12:02,833 --> 00:12:06,665
+And alongside the upcoming labs, diagnostics, and appointments,
+
+160
+00:12:06,705 --> 00:12:11,382
+it also covers those completed after the last date of service.
+
+161
+00:12:11,433 --> 00:12:13,254
+So in PointClickCare's orders,
+
+162
+00:12:13,294 --> 00:12:17,209
+the status filter includes Completed as well as Active.
+
+163
+00:12:17,267 --> 00:12:19,287
+Here, no labs, diagnostics,
+
+164
+00:12:19,327 --> 00:12:25,708
+or appointments were ordered or completed after October 25, and none are scheduled.
+
+165
+00:12:27,700 --> 00:12:31,323
+With that, Mark as Reviewed saves the clinical review.
+
+166
+00:12:33,800 --> 00:12:38,273
+On the Problems tab, a scratch patient needed a new SNF care plan.
+
+167
+00:12:38,313 --> 00:12:43,394
+A follow-up patient already has one, used for the past few months.
+
+168
+00:12:43,444 --> 00:12:47,798
+So we open it, and check each SMART goal against the patient's profile.
+
+169
+00:12:47,848 --> 00:12:53,018
+For example: the patient will maintain a blood pressure below 140 over 90.
+
+170
+00:12:53,058 --> 00:12:56,362
+The readings show whether that still applies.
+
+171
+00:12:57,400 --> 00:13:00,676
+A goal that's been met gets its status set to Closed.
+
+172
+00:13:02,000 --> 00:13:06,424
+A goal that's still needed stays, with its date extended to next month.
+
+173
+00:13:06,474 --> 00:13:08,757
+The care manager actions get the same check,
+
+174
+00:13:08,797 --> 00:13:11,933
+and new SMART goals and actions get added.
+
+175
+00:13:12,133 --> 00:13:14,415
+Barriers that no longer apply get closed,
+
+176
+00:13:14,455 --> 00:13:18,174
+and new ones get added from the updated care policy.
+
+177
+00:13:19,633 --> 00:13:24,264
+Then the problem note goes into the problem notes, and the problem gets saved.
+
+178
+00:13:27,833 --> 00:13:32,018
+Logging the time and exporting the file work the same way: 60 minutes,
+
+179
+00:13:32,058 --> 00:13:37,046
+the Monthly Clinical Review task type, performed by the provider.
+
+180
+00:13:37,267 --> 00:13:42,026
+In Practice Fusion, the encounter type and service codes don't change either.
+
+181
+00:13:42,076 --> 00:13:49,484
+The difference: a follow-up patient gets two services, 99427 and 99426.
+
+182
+00:13:50,600 --> 00:13:55,959
+A scratch patient had a third: a copy of the 99427 service.
+
+183
+00:13:57,900 --> 00:14:00,799
+To wrap up: provider visits, hospitalizations,
+
+184
+00:14:00,839 --> 00:14:05,679
+and medication changes all look back to the last date of service.
+
+185
+00:14:05,729 --> 00:14:08,109
+A changed condition takes Scenario 2,
+
+186
+00:14:08,149 --> 00:14:13,563
+and a stopped CCM medication takes Scenario 1, for one month only.
+
+187
+00:14:13,613 --> 00:14:15,154
+ThoroughCare skips enrollment:
+
+188
+00:14:15,194 --> 00:14:18,709
+we check the provider and update the clinical data.
+
+189
+00:14:18,759 --> 00:14:23,356
+The clinical review posts only what's new since the last date of service.
+
+190
+00:14:23,406 --> 00:14:29,351
+The SNF care plan's goals, actions, and barriers get closed, extended, or added.
+
+191
+00:14:29,401 --> 00:14:37,535
+And in Practice Fusion, a follow-up patient gets two services, 99426 and 99427.
+
+192
+00:14:39,700 --> 00:14:44,809
+A follow-up patient updates only what changed since the last date of service.
