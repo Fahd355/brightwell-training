@@ -46,7 +46,8 @@ window.BW_MODULES = [
     //     { q: 'Which of the following Scenarios requires escalation:', options: ['Pt showing signs and symptoms of hypertensive emergency', 'Pt’s BP reading of 128/78 at the monthly review', 'Pt’s PHQ score is unchanged from last month', 'Pt’s O2 sat reading of 96% on room air'] }
     //   ] },
     { id: 'm1-reference', title: 'Reference Material',
-      summary: 'The reference materials you will use on shift. All links are in the Reference tab.' }
+      summary: 'The reference materials you will use on shift. All links are in the Reference tab.',
+      links: [{ label: 'Outline of Care', url: 'https://docs.google.com/spreadsheets/d/1fMM8aA0m-hctRFn0ZLxi33pCnjZh7z-JdDqqRr0ZXRE/edit?usp=sharing' }, { label: 'CCM Tool', url: 'https://ccmclinical.pages.dev/' }, PT_SHEET] }
   ]},
   { title: 'PCC Navigation', sections: [
     { id: 'm3-login-profile', title: 'Login and Locating Pt’s Profile', minutes: 10,
