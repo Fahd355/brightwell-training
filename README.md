@@ -33,8 +33,7 @@ You already have the project `hkazorugtrnqppxyeatj`.
 |---|---|
 | 1.1 Introduction | `m1-scribe-role.mp4` |
 | 1.2 CCM in Detail | `m1-ccm-detail.mp4` |
-| 1.3 3 Example Conditions | `m2-conditions.mp4` |
-| 1.4 Reference Material | `m1-reference.mp4` |
+| 1.3 Reference Material | `m1-reference.mp4` |
 | 1.5 Task Portal | `m6-task-portal.mp4` |
 | 2.1 Login and Locating Pt’s Profile | `m3-login-profile.mp4` |
 | 2.2 Eligibility Checks | `m3-eligibility-checks.mp4` |
