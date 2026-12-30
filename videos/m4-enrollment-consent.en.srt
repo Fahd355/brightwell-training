@@ -1,10 +1,10 @@
 1
-00:00:01,500 --> 00:00:07,077
-Welcome to lesson 4.2 of the Brightwell CCM technical training.
+00:00:01,200 --> 00:00:04,706
+Lesson 3.2.1: Enrollment and Consent.
 
 2
-00:00:07,277 --> 00:00:12,963
-It has six parts. In part one, you enroll a scratch patient in Chronic Care Management,
+00:00:07,277 --> 00:00:10,946
+Here, you enroll a scratch patient in Chronic Care Management,
 
 3
 00:00:13,003 --> 00:00:17,057
@@ -51,8 +51,8 @@ A scratch patient needs one more job.
 You enroll the patient in CCM, record their consent, and add their CCM condition.
 
 14
-00:01:04,211 --> 00:01:08,743
-Then you complete the initial assessment, which parts two to six cover.
+00:01:04,211 --> 00:01:08,180
+Then, in the next five lessons, you complete the initial assessment.
 
 15
 00:01:12,043 --> 00:01:17,620
@@ -323,9 +323,9 @@ Add the CCM condition, keep its program as CCM, and add the exact ICD-10 code fr
 Save and close. Then open the Initial Patient-Centered Care Plan, check it, and click Save and Start Assessment.
 
 82
-00:07:16,785 --> 00:07:23,322
-That's part one. The patient is enrolled in CCM, and the initial assessment is open.
+00:07:16,785 --> 00:07:21,501
+The patient is enrolled in CCM, and the initial assessment is open.
 
 83
-00:07:23,522 --> 00:07:27,265
-In part two, you answer the General Health Questionnaire.
+00:07:23,522 --> 00:07:26,292
+Next, you answer the General Health Questionnaire.

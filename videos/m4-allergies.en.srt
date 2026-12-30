@@ -1,10 +1,10 @@
 1
-00:00:01,500 --> 00:00:03,641
-Part four: Allergies.
+00:00:01,200 --> 00:00:04,051
+Lesson 3.2.4: Allergies.
 
 2
-00:00:03,841 --> 00:00:09,339
-The patient's allergies in ThoroughCare must be exactly the same as in PointClickCare.
+00:00:04,191 --> 00:00:07,979
+The patient's allergies in ThoroughCare come from PointClickCare.
 
 3
 00:00:09,379 --> 00:00:11,424
@@ -67,157 +67,173 @@ Every allergy is listed here, with its allergen, type, category, reaction manife
 This patient has seven: COVID-19 Adenovirus vaccine, insulin lispro, penicillin, MiraLax, statins, sulfa antibiotics, and Flagyl.
 
 18
-00:01:35,509 --> 00:01:38,633
-Each one needs its own entry in ThoroughCare.
+00:01:36,117 --> 00:01:40,428
+Before you add them, check the Type column: Allergy, or Intolerance.
 
 19
-00:01:39,960 --> 00:01:42,760
-Back in ThoroughCare, click New Allergy.
+00:01:40,688 --> 00:01:43,066
+If the type is Intolerance, don't add it.
 
 20
-00:01:43,010 --> 00:01:49,782
-The Add/Edit Allergy window opens. It has Category, Date Identified, Reaction, Substance,
+00:01:43,326 --> 00:01:49,280
+Here, MiraLax, statins, and sulfa antibiotics are intolerances, so they stay out.
 
 21
-00:01:49,822 --> 00:01:53,384
-and two checkboxes: Critical and Active.
+00:01:49,540 --> 00:01:51,440
+That leaves four allergies to add.
 
 22
-00:01:55,360 --> 00:02:01,812
-In PointClickCare, start with the first allergy: COVID-19 (Adenovirus) Vaccine.
+00:01:52,209 --> 00:01:55,471
+Each of the four needs its own entry in ThoroughCare.
 
 23
-00:02:02,074 --> 00:02:04,153
-Copy the allergen's name.
+00:01:56,660 --> 00:01:59,460
+Back in ThoroughCare, click New Allergy.
 
 24
-00:02:04,403 --> 00:02:06,738
-Note the category: Drug.
+00:01:59,710 --> 00:02:06,482
+The Add/Edit Allergy window opens. It has Category, Date Identified, Reaction, Substance,
 
 25
-00:02:07,115 --> 00:02:11,429
-And copy the date: 9/23/2025.
+00:02:06,522 --> 00:02:10,084
+and two checkboxes: Critical and Active.
 
 26
-00:02:12,771 --> 00:02:19,070
-Back in ThoroughCare, click Substance, and open your clipboard history with Windows key + V.
+00:02:12,060 --> 00:02:18,512
+In PointClickCare, start with the first allergy: COVID-19 (Adenovirus) Vaccine.
 
 27
-00:02:19,860 --> 00:02:21,832
-Paste the allergy's name.
+00:02:18,774 --> 00:02:20,853
+Copy the allergen's name.
 
 28
-00:02:23,160 --> 00:02:29,783
-Open the Category list. The options are food, medication, environment, and biologic.
+00:02:21,103 --> 00:02:23,438
+Note the category: Drug.
 
 29
-00:02:30,033 --> 00:02:32,898
-A vaccine might look like a biologic.
+00:02:23,815 --> 00:02:28,129
+And copy the date: 9/23/2025.
 
 30
-00:02:33,153 --> 00:02:37,698
-But always follow PointClickCare. There, the category is Drug.
+00:02:29,471 --> 00:02:35,770
+Back in ThoroughCare, click Substance, and open your clipboard history with Windows key + V.
 
 31
-00:02:37,949 --> 00:02:41,564
-Drug means medication. So choose medication.
+00:02:36,560 --> 00:02:38,532
+Paste the allergy's name.
 
 32
-00:02:44,927 --> 00:02:49,459
-Click Date Identified, and paste the date from your clipboard history.
+00:02:39,860 --> 00:02:46,483
+Open the Category list. The options are food, medication, environment, and biologic.
 
 33
-00:02:49,709 --> 00:02:55,521
-The date is 09/23/2025, the same as in PointClickCare.
+00:02:46,733 --> 00:02:49,598
+A vaccine might look like a biologic.
 
 34
-00:02:55,776 --> 00:02:58,872
-Then check Active. The allergy is current.
+00:02:49,853 --> 00:02:54,398
+But always follow PointClickCare. There, the category is Drug.
 
 35
-00:03:00,860 --> 00:03:05,499
-Next, Critical. In PointClickCare, check the allergy's severity.
+00:02:54,649 --> 00:02:58,264
+Drug means medication. So choose medication.
 
 36
-00:03:05,760 --> 00:03:13,556
-Check Critical only when the severity is Severe. If it's unknown, low, or moderate, the allergy isn't critical.
+00:03:01,627 --> 00:03:06,159
+Click Date Identified, and paste the date from your clipboard history.
 
 37
-00:03:13,819 --> 00:03:17,434
-This one is Unknown, so leave Critical unchecked.
+00:03:06,409 --> 00:03:12,221
+The date is 09/23/2025, the same as in PointClickCare.
 
 38
-00:03:20,327 --> 00:03:25,091
-Then Reaction. If PCC lists a reaction manifestation, copy it here.
+00:03:12,476 --> 00:03:15,572
+Then check Active. The allergy is current.
 
 39
-00:03:25,131 --> 00:03:28,571
-This allergy has none, so leave it blank.
+00:03:17,560 --> 00:03:22,199
+Next, Critical. In PointClickCare, check the allergy's severity.
 
 40
-00:03:28,835 --> 00:03:30,279
-Click Save.
+00:03:22,460 --> 00:03:30,256
+Check Critical only when the severity is Severe. If it's unknown, low, or moderate, the allergy isn't critical.
 
 41
-00:03:32,494 --> 00:03:41,673
-The allergy is added to the table: medication, active, not critical, identified on 09/23/2025.
+00:03:30,519 --> 00:03:34,134
+This one is Unknown, so leave Critical unchecked.
 
 42
-00:03:41,927 --> 00:03:45,819
-Do the same for the rest of the allergies in PointClickCare.
+00:03:37,027 --> 00:03:41,791
+Then Reaction. If PCC lists a reaction manifestation, copy it here.
 
 43
-00:03:46,069 --> 00:03:50,713
-For each one, click New Allergy, and fill in the details the same way.
+00:03:41,831 --> 00:03:45,271
+This allergy has none, so leave it blank.
 
 44
-00:03:50,963 --> 00:03:56,178
-When you're done, the list in ThoroughCare is identical to the list in PointClickCare.
+00:03:45,535 --> 00:03:46,979
+Click Save.
 
 45
-00:03:56,428 --> 00:03:58,994
-That's all you do in the Allergies section.
+00:03:49,194 --> 00:03:58,373
+The allergy is added to the table: medication, active, not critical, identified on 09/23/2025.
 
 46
-00:04:00,327 --> 00:04:03,110
-One more thing about the first question.
+00:03:59,317 --> 00:04:03,841
+Do the same for the other three: insulin lispro, penicillin, and Flagyl.
 
 47
-00:04:03,360 --> 00:04:08,276
-You chose Select from pre-defined list because this patient has allergies.
+00:04:04,636 --> 00:04:09,280
+For each one, click New Allergy, and fill in the details the same way.
 
 48
-00:04:08,538 --> 00:04:14,585
-If the patient doesn't have any allergies, choose the second option: Does not have any allergies.
+00:04:09,530 --> 00:04:13,789
+When you're done, ThoroughCare lists every allergy, and no intolerances.
 
 49
-00:04:14,835 --> 00:04:17,191
-Next, the Medications section.
+00:04:14,995 --> 00:04:17,561
+That's all you do in the Allergies section.
 
 50
-00:04:18,594 --> 00:04:20,118
-Let's recap.
+00:04:18,894 --> 00:04:21,677
+One more thing about the first question.
 
 51
-00:04:20,318 --> 00:04:26,087
-Choose Select from pre-defined list. In PointClickCare, open the Allergies tab.
+00:04:21,927 --> 00:04:26,843
+You chose Select from pre-defined list because this patient has allergies.
 
 52
-00:04:26,287 --> 00:04:32,675
-For each allergy, click New Allergy, and add the substance, the category, and the date identified.
+00:04:27,105 --> 00:04:33,152
+If the patient doesn't have any allergies, choose the second option: Does not have any allergies.
 
 53
-00:04:32,875 --> 00:04:38,708
-Check Active. Check Critical only if the severity is Severe, and copy any reaction.
+00:04:33,402 --> 00:04:35,758
+Next, the Medications section.
 
 54
-00:04:38,908 --> 00:04:43,376
-If the patient has no allergies, choose Does not have any allergies.
+00:04:37,161 --> 00:04:38,685
+Let's recap.
 
 55
-00:04:45,576 --> 00:04:49,592
-That's part four. The allergy list matches PointClickCare.
+00:04:38,885 --> 00:04:44,481
+Choose Select from pre-defined list. In the Allergies tab, leave out any intolerance.
 
 56
-00:04:49,792 --> 00:04:54,751
-In part five, you add the patient's medications from their pharmacy orders.
+00:04:44,854 --> 00:04:51,242
+For each allergy, click New Allergy, and add the substance, the category, and the date identified.
+
+57
+00:04:51,442 --> 00:04:57,275
+Check Active. Check Critical only if the severity is Severe, and copy any reaction.
+
+58
+00:04:57,475 --> 00:05:01,943
+If the patient has no allergies, choose Does not have any allergies.
+
+59
+00:05:04,143 --> 00:05:06,596
+The allergy list matches PointClickCare.
+
+60
+00:05:08,359 --> 00:05:12,480
+Next, you add the patient's medications from their pharmacy orders.

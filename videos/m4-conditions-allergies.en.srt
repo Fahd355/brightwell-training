@@ -1,6 +1,6 @@
 1
-00:00:01,500 --> 00:00:07,829
-Lesson 4.3: Updating Clinical Data. Part 1: Conditions and Allergies.
+00:00:01,200 --> 00:00:04,846
+Lesson 3.3.1: Conditions and Allergies.
 
 2
 00:00:08,029 --> 00:00:12,216
@@ -15,8 +15,8 @@ you update their clinical data in ThoroughCare, so it matches PointClickCare.
 Clinical Data has seven sections. You update five of them, so they match PointClickCare exactly.
 
 5
-00:00:26,120 --> 00:00:33,767
-Conditions and Allergies are in this part. Lab Results, Medications, and Immunizations are in part two.
+00:00:26,120 --> 00:00:33,453
+Conditions and Allergies are in this lesson. Lab Results, Medications, and Immunizations are in the next one.
 
 6
 00:00:34,067 --> 00:00:40,220
@@ -59,8 +59,8 @@ You update five of them: Conditions, Allergies, Lab Results, Medications, and Im
 Each one must match the patient's data in PointClickCare exactly.
 
 16
-00:01:37,834 --> 00:01:41,811
-This part covers the first two: Conditions, and Allergies.
+00:01:37,834 --> 00:01:41,448
+This lesson covers the first two: Conditions, and Allergies.
 
 17
 00:01:42,061 --> 00:01:45,270
@@ -387,9 +387,9 @@ For each one, click New Allergy, and fill in the category, the substance, and th
 Check Active, and check Critical only if the severity is Severe. Then save.
 
 98
-00:08:48,651 --> 00:08:53,780
-That's part one. The patient's conditions and allergies match PointClickCare.
+00:08:48,651 --> 00:08:52,177
+The patient's conditions and allergies match PointClickCare.
 
 99
-00:08:53,980 --> 00:08:59,067
-In part two, you update the other three sections, starting with Lab Results.
+00:08:53,980 --> 00:08:58,122
+Next, you update the other three sections, starting with Lab Results.

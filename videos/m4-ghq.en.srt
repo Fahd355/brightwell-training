@@ -1,9 +1,9 @@
 1
-00:00:01,500 --> 00:00:04,432
-Part two: the General Health Questionnaire.
+00:00:01,200 --> 00:00:04,742
+Lesson 3.2.2: General Health Questionnaire.
 
 2
-00:00:04,632 --> 00:00:09,527
+00:00:04,882 --> 00:00:09,277
 You answer its key questions from the patient's records in PointClickCare.
 
 3
@@ -279,8 +279,8 @@ do you currently require assistance with?
 Next: Do you have a history of falling, or feeling unsteady while walking?
 
 71
-00:06:24,191 --> 00:06:27,656
-Answer it from the MDS. Search for fall.
+00:06:24,191 --> 00:06:26,867
+Start with the MDS. Search for fall.
 
 72
 00:06:27,906 --> 00:06:31,051
@@ -295,217 +295,229 @@ It asks: Has the resident had any falls since admission, entry or reentry, or th
 0 means No, and 1 means Yes. Here, the code is 0: no falls.
 
 75
-00:06:48,104 --> 00:06:49,704
-So answer No.
+00:06:45,050 --> 00:06:49,952
+But the MDS isn't the only source. Check the progress notes for falls too.
 
 76
-00:06:52,252 --> 00:06:55,163
-Next: Do you have any problems with pain?
+00:06:50,212 --> 00:06:53,472
+If the two differ, go by the most recent information.
 
 77
-00:06:55,413 --> 00:07:06,174
-There are three answers: No, I do not experience pain routinely. Yes, my pain is currently adequately managed. And yes, my pain is currently unmanaged.
+00:06:53,732 --> 00:06:57,847
+And if they're from the same day and still conflict, stick to the MDS.
 
 78
-00:07:06,424 --> 00:07:10,444
-Answer it from the patient's pain scores, in PointClickCare.
+00:07:02,271 --> 00:07:05,261
+With no falls in either source, the answer is No.
 
 79
-00:07:10,831 --> 00:07:15,439
-The patient's banner shows the latest pain score. Here, it's zero.
+00:07:06,419 --> 00:07:09,330
+Next: Do you have any problems with pain?
 
 80
-00:07:25,052 --> 00:07:29,243
-But one score isn't enough. You need the history of the pain scores.
+00:07:09,580 --> 00:07:20,341
+There are three answers: No, I do not experience pain routinely. Yes, my pain is currently adequately managed. And yes, my pain is currently unmanaged.
 
 81
-00:07:29,499 --> 00:07:31,919
-Open the Weights and Vitals tab.
+00:07:20,591 --> 00:07:24,611
+Answer it from the patient's pain scores, in PointClickCare.
 
 82
-00:07:36,052 --> 00:07:38,782
-Find Pain Level, and click view all.
+00:07:24,998 --> 00:07:29,606
+The patient's banner shows the latest pain score. Here, it's zero.
 
 83
-00:07:40,719 --> 00:07:45,635
-The Pain Level Summary lists every pain score from the last 90 days.
+00:07:39,219 --> 00:07:43,410
+But one score isn't enough. You need the history of the pain scores.
 
 84
-00:07:45,886 --> 00:07:51,143
-Here, almost every reading is zero. The patient doesn't have pain routinely.
+00:07:43,666 --> 00:07:46,086
+Open the Weights and Vitals tab.
 
 85
-00:07:52,454 --> 00:07:56,645
-So answer: No, I do not experience pain routinely.
+00:07:50,219 --> 00:07:52,949
+Find Pain Level, and click view all.
 
 86
-00:07:58,086 --> 00:08:00,911
-What if the pain scores aren't always zero?
+00:07:54,886 --> 00:07:59,802
+The Pain Level Summary lists every pain score from the last 90 days.
 
 87
-00:08:01,286 --> 00:08:07,290
-If they go up and down, for example five, seven, eight, or nine, the patient has pain.
+00:08:00,053 --> 00:08:05,310
+Here, almost every reading is zero. The patient doesn't have pain routinely.
 
 88
-00:08:07,552 --> 00:08:15,028
-Then choose between: Yes, my pain is currently adequately managed, and Yes, my pain is currently unmanaged.
+00:08:06,621 --> 00:08:10,812
+So answer: No, I do not experience pain routinely.
 
 89
-00:08:16,352 --> 00:08:19,263
-To decide, go back to the MDS.
+00:08:12,253 --> 00:08:15,078
+What if the pain scores aren't always zero?
 
 90
-00:08:19,520 --> 00:08:24,287
-Search for pain, and find J0100: Pain Management.
+00:08:15,453 --> 00:08:21,457
+If they go up and down, for example five, seven, eight, or nine, the patient has pain.
 
 91
-00:08:27,152 --> 00:08:34,436
-It asks whether, at any time in the last five days, the patient received a scheduled pain medication regimen,
+00:08:21,719 --> 00:08:29,195
+Then choose between: Yes, my pain is currently adequately managed, and Yes, my pain is currently unmanaged.
 
 92
-00:08:34,686 --> 00:08:40,690
-received PRN (as-needed) pain medication, or was offered and declined it,
+00:08:30,519 --> 00:08:33,430
+To decide, go back to the MDS.
 
 93
-00:08:40,940 --> 00:08:46,133
-or received a non-medication intervention for pain, such as physical therapy.
+00:08:33,687 --> 00:08:38,454
+Search for pain, and find J0100: Pain Management.
 
 94
-00:08:46,383 --> 00:08:49,894
-For each one, 1 means Yes, and 0 means No.
+00:08:41,319 --> 00:08:48,603
+It asks whether, at any time in the last five days, the patient received a scheduled pain medication regimen,
 
 95
-00:08:50,152 --> 00:08:55,623
-If any of the three is yes, choose: Yes, my pain is currently adequately managed.
+00:08:48,853 --> 00:08:54,857
+received PRN (as-needed) pain medication, or was offered and declined it,
 
 96
-00:08:55,873 --> 00:09:00,469
-If all three are no, choose: Yes, my pain is currently unmanaged.
+00:08:55,107 --> 00:09:00,300
+or received a non-medication intervention for pain, such as physical therapy.
 
 97
-00:09:00,719 --> 00:09:03,815
-For this patient, scheduled pain medication is 1.
+00:09:00,550 --> 00:09:04,061
+For each one, 1 means Yes, and 0 means No.
 
 98
-00:09:03,855 --> 00:09:08,514
-So if the patient had pain, it would count as adequately managed.
+00:09:04,319 --> 00:09:09,790
+If any of the three is yes, choose: Yes, my pain is currently adequately managed.
 
 99
-00:09:08,764 --> 00:09:13,317
-But the pain scores show no routine pain, so the answer stays No.
+00:09:10,040 --> 00:09:14,636
+If all three are no, choose: Yes, my pain is currently unmanaged.
 
 100
-00:09:14,619 --> 00:09:19,190
-Skip the next question: Do you have a good understanding of your health conditions,
+00:09:14,886 --> 00:09:17,982
+For this patient, scheduled pain medication is 1.
 
 101
-00:09:19,230 --> 00:09:23,396
-including when to seek additional help from a healthcare provider?
+00:09:18,022 --> 00:09:22,681
+So if the patient had pain, it would count as adequately managed.
 
 102
-00:09:23,659 --> 00:09:27,974
-For Do you have life planning documents in place?, always answer Yes.
+00:09:22,931 --> 00:09:27,484
+But the pain scores show no routine pain, so the answer stays No.
 
 103
-00:09:28,224 --> 00:09:32,175
-These patients always have life planning documents in place.
+00:09:28,786 --> 00:09:33,357
+Skip the next question: Do you have a good understanding of your health conditions,
 
 104
-00:09:35,986 --> 00:09:41,212
-The next question, What is your recommended diet?, is the last one you answer here.
+00:09:33,397 --> 00:09:37,563
+including when to seek additional help from a healthcare provider?
 
 105
-00:09:41,462 --> 00:09:47,935
-The assessment's sections are listed on the left. After this question, you'll move on to the next section.
+00:09:37,826 --> 00:09:42,141
+For Do you have life planning documents in place?, always answer Yes.
 
 106
-00:09:59,552 --> 00:10:04,361
-To find the patient's diet, open the patient's page in PointClickCare.
+00:09:42,391 --> 00:09:46,342
+These patients always have life planning documents in place.
 
 107
-00:10:10,762 --> 00:10:14,675
-Click Expanded, at the top right of the patient's details.
+00:09:50,153 --> 00:09:55,379
+The next question, What is your recommended diet?, is the last one you answer here.
 
 108
-00:10:15,086 --> 00:10:19,481
-The expanded view shows more about the patient, including the diet.
+00:09:55,629 --> 00:10:02,102
+The assessment's sections are listed on the left. After this question, you'll move on to the next section.
 
 109
-00:10:22,819 --> 00:10:28,518
-This patient's diet is NAS/LCS: no added salt and low concentrated sweets,
+00:10:13,719 --> 00:10:18,528
+To find the patient's diet, open the patient's page in PointClickCare.
 
 110
-00:10:28,558 --> 00:10:33,090
-with regular texture and regular (thin) consistency.
+00:10:24,929 --> 00:10:28,842
+Click Expanded, at the top right of the patient's details.
 
 111
-00:10:38,719 --> 00:10:41,950
-In ThoroughCare, find the options that match.
+00:10:29,253 --> 00:10:33,648
+The expanded view shows more about the patient, including the diet.
 
 112
-00:10:42,200 --> 00:10:47,649
-Why would a patient be on low concentrated sweets? Because it's a diabetic diet.
+00:10:36,986 --> 00:10:42,685
+This patient's diet is NAS/LCS: no added salt and low concentrated sweets,
 
 113
-00:10:47,916 --> 00:10:50,162
-So check Diabetic diet.
+00:10:42,725 --> 00:10:47,257
+with regular texture and regular (thin) consistency.
 
 114
-00:10:53,186 --> 00:10:56,633
-And no added salt means a low sodium diet.
+00:10:52,886 --> 00:10:56,117
+In ThoroughCare, find the options that match.
 
 115
-00:10:56,883 --> 00:10:59,367
-So check Low sodium diet too.
+00:10:56,367 --> 00:11:01,816
+Why would a patient be on low concentrated sweets? Because it's a diabetic diet.
 
 116
-00:11:00,512 --> 00:11:08,457
-If the patient eats a regular diet, with regular texture and consistency, and no restrictions, choose Other diet.
+00:11:02,083 --> 00:11:04,329
+So check Diabetic diet.
 
 117
-00:11:09,786 --> 00:11:14,275
-That's the last question you answer. Skip the rest of the questionnaire.
+00:11:07,353 --> 00:11:10,800
+And no added salt means a low sodium diet.
 
 118
-00:11:14,525 --> 00:11:20,273
-Skip the Goals section too, and the same goes for Barriers, Symptoms, and Interventions.
+00:11:11,050 --> 00:11:13,534
+So check Low sodium diet too.
 
 119
-00:11:20,523 --> 00:11:23,359
-The next section you complete is Support.
+00:11:14,679 --> 00:11:22,624
+If the patient eats a regular diet, with regular texture and consistency, and no restrictions, choose Other diet.
 
 120
-00:11:24,786 --> 00:11:26,310
-Let's recap.
+00:11:23,953 --> 00:11:28,442
+That's the last question you answer. Skip the rest of the questionnaire.
 
 121
-00:11:26,510 --> 00:11:34,413
-Skip the first question. Answer the ADL question from the latest MDS, printed as the MDS Form.
+00:11:28,692 --> 00:11:34,440
+Skip the Goals section too, and the same goes for Barriers, Symptoms, and Interventions.
 
 122
-00:11:34,613 --> 00:11:42,025
-06 means independent. Any other code means the patient needs assistance, so check that activity.
+00:11:34,690 --> 00:11:37,526
+The next section you complete is Support.
 
 123
-00:11:42,225 --> 00:11:48,976
-Here, walking, feeding, toileting, bathing, grooming, dressing, and transferring all need assistance.
+00:11:38,953 --> 00:11:40,477
+Let's recap.
 
 124
-00:11:49,176 --> 00:11:55,671
-Skip instrumental activities. Answer falls from J1800 in the MDS.
+00:11:40,677 --> 00:11:48,580
+Skip the first question. Answer the ADL question from the latest MDS, printed as the MDS Form.
 
 125
-00:11:55,871 --> 00:12:03,859
-Answer pain from the pain history in Weights and Vitals, and use J0100 to tell managed from unmanaged.
+00:11:48,780 --> 00:11:56,192
+06 means independent. Any other code means the patient needs assistance, so check that activity.
 
 126
-00:12:04,059 --> 00:12:10,426
-Always answer Yes for life planning, and match the diet from the expanded view in PointClickCare.
+00:11:56,392 --> 00:12:03,143
+Here, walking, feeding, toileting, bathing, grooming, dressing, and transferring all need assistance.
 
 127
-00:12:12,626 --> 00:12:15,698
-That's part two. The questionnaire is done.
+00:12:03,343 --> 00:12:08,946
+Skip instrumental activities. Answer falls from the MDS and the progress notes.
 
 128
-00:12:15,898 --> 00:12:21,731
-In part three, you add the patient's providers and support contacts in the Support section.
+00:12:10,038 --> 00:12:18,026
+Answer pain from the pain history in Weights and Vitals, and use J0100 to tell managed from unmanaged.
+
+129
+00:12:18,226 --> 00:12:24,593
+Always answer Yes for life planning, and match the diet from the expanded view in PointClickCare.
+
+130
+00:12:26,793 --> 00:12:28,185
+The questionnaire is done.
+
+131
+00:12:30,065 --> 00:12:34,944
+Next, you add the patient's providers and support contacts in the Support section.

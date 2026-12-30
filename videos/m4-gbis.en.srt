@@ -1,6 +1,6 @@
 1
-00:00:01,500 --> 00:00:05,319
-Lesson 4.5: GBIs and Problem Note.
+00:00:01,200 --> 00:00:04,796
+Lesson 3.5: GBIs and Problem Note.
 
 2
 00:00:09,800 --> 00:00:14,160
