@@ -1,6 +1,6 @@
 1
-00:00:01,500 --> 00:00:05,394
-Lesson 4.6: LogTime and Exporting the File.
+00:00:01,200 --> 00:00:04,897
+Lesson 3.6: LogTime and Exporting the File.
 
 2
 00:00:09,800 --> 00:00:13,114

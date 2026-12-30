@@ -1,9 +1,9 @@
 1
-00:00:01,500 --> 00:00:07,056
-Part six: Numbers to Track. This is the last section of the initial assessment.
+00:00:01,200 --> 00:00:07,185
+Lesson 3.2.6: Numbers to Track. The last section of the initial assessment.
 
 2
-00:00:07,256 --> 00:00:14,177
+00:00:07,325 --> 00:00:13,757
 You record three numbers for the patient, copied from PointClickCare. Then you finalize the assessment.
 
 3
@@ -279,8 +279,8 @@ Search the notes for A1C, and enter the value with the date it was measured.
 Then click Finalize Incomplete.
 
 71
-00:06:54,755 --> 00:06:58,281
-That's part six, and the end of lesson 4.2.
+00:06:54,755 --> 00:06:56,888
+That's the end of Lesson 3.2.
 
 72
 00:06:58,481 --> 00:07:03,717

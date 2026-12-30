@@ -1,10 +1,10 @@
 1
-00:00:00,900 --> 00:00:06,068
-Welcome to Lesson 4.4, Documenting the Monthly Clinical Review.
+00:00:00,900 --> 00:00:05,884
+Lesson 3.4.1: Allergies, Medications, and Numbers to Track.
 
 2
-00:00:06,333 --> 00:00:11,122
-This is Part 1 of 2: Allergies, Medications, and Numbers to Track.
+00:00:06,333 --> 00:00:10,056
+It's the first of two lessons on the monthly clinical review.
 
 3
 00:00:12,700 --> 00:00:15,237
@@ -19,8 +19,8 @@ and post updates in the Clinical Review sub-tab of Care Management.
 Those updates appear in the patient report.
 
 6
-00:00:22,867 --> 00:00:25,883
-In this part, you'll post the first three sections.
+00:00:22,867 --> 00:00:25,729
+In this lesson, you'll post the first three sections.
 
 7
 00:00:26,133 --> 00:00:31,666
@@ -175,12 +175,12 @@ It adds a free-text note.
 For no known allergies, always use this fixed text, exactly as written:
 
 45
-00:03:14,300 --> 00:03:16,510
-No known allergies have been added.
+00:03:14,300 --> 00:03:17,731
+No known allergies added due to system limitations.
 
 46
-00:03:16,560 --> 00:03:21,207
-Due to system limitations, we can only add this update as a note.
+00:03:18,200 --> 00:03:20,498
+The last part of the template is deleted.
 
 47
 00:03:21,467 --> 00:03:23,887
@@ -467,13 +467,13 @@ plus any vital a condition needs.
 Check the care policy, note any missing or old labs, and save.
 
 118
-00:08:21,033 --> 00:08:22,940
-That's the end of Part 1.
+00:08:21,033 --> 00:08:23,731
+That's the end of Lesson 3.4.1.
 
 119
-00:08:23,200 --> 00:08:25,720
-Next, in Part 2: Resources and Support,
+00:08:23,871 --> 00:08:26,529
+Next, you document Resources and Support,
 
 120
-00:08:25,770 --> 00:08:28,921
+00:08:26,669 --> 00:08:28,945
 and Other Provider and Appointment Notes.
