@@ -1,6 +1,6 @@
 1
-00:00:01,500 --> 00:00:06,098
-Lesson 3.3.5: Gaps in Care and Complications.
+00:00:01,200 --> 00:00:05,418
+Lesson 2.3.5: Gaps in Care and Complications.
 
 2
 00:00:09,800 --> 00:00:13,775
@@ -171,213 +171,261 @@ Monitored regularly means a reading every day for the past 10 days.
 There's none at all, so it isn't monitored regularly either.
 
 44
-00:03:28,000 --> 00:03:31,296
-And readings at or above 140 over 90,
+00:03:28,050 --> 00:03:32,506
+The last gap, uncontrolled, depends on a reading from the last 10 days.
 
 45
-00:03:31,336 --> 00:03:36,149
-like 148 over 68, mean it isn't controlled.
+00:03:32,766 --> 00:03:39,137
+With one, a value at or above 140 over 90 means blood pressure is uncontrolled.
 
 46
-00:03:40,633 --> 00:03:43,964
-Back in the generator, ticking a gap adds it to the note.
+00:03:39,397 --> 00:03:43,466
+With none, we don't document whether BP is controlled or not.
 
 47
-00:03:46,133 --> 00:03:51,102
-Still, writing the gaps in our own words keeps the note clear and easy to read.
+00:03:43,726 --> 00:03:48,896
+That's our patient: the last reading was 13 days ago, so this gap is left out.
 
 48
-00:03:51,233 --> 00:03:54,691
-So the note reads: BP wasn't monitored recently,
+00:03:50,033 --> 00:03:53,143
+Back in the generator, ticking a gap adds it to the note.
 
 49
-00:03:54,731 --> 00:03:59,977
-BP is not monitored regularly, and BP is not controlled.
+00:03:53,403 --> 00:03:57,425
+Here, that's not monitored recently, and not monitored regularly.
 
 50
-00:04:00,933 --> 00:04:05,017
-In short: we take the condition's possible gaps from the care policy,
+00:03:58,817 --> 00:04:03,268
+The wording matters too. Every gap is written in a proper, standard form.
 
 51
-00:04:05,057 --> 00:04:09,866
-check each one against the patient, and document every gap that applies.
+00:04:03,528 --> 00:04:09,058
+For our patient: BP not monitored recently, and BP not monitored regularly.
 
 52
-00:04:14,733 --> 00:04:17,525
-The next section is the presence of risk factors
+00:04:09,318 --> 00:04:14,606
+With COPD, for example, we don't write “spirometry not done since admission.”
 
 53
-00:04:17,565 --> 00:04:22,050
-and complications due to uncontrolled hyperlipidemia.
+00:04:14,866 --> 00:04:18,686
+We write “SPR not monitored,” or “SPR not found.”
 
 54
-00:04:22,100 --> 00:04:25,789
-The Conditions Guide tab lists both for each condition.
+00:04:20,083 --> 00:04:23,834
+To check whether there's a test, we can search for FEV1,
 
 55
-00:04:27,433 --> 00:04:32,782
-For hyperlipidemia, the risk factors are a diet high in saturated fats or sugar,
+00:04:24,094 --> 00:04:25,095
+spirometry,
 
 56
-00:04:32,822 --> 00:04:40,040
-being overweight or obese, not enough exercise, smoking, and uncontrolled comorbidities.
+00:04:25,355 --> 00:04:27,171
+or pulmonary function test.
 
 57
-00:04:40,100 --> 00:04:44,569
-Each one has its own place to check: the progress notes for diet and smoking,
+00:04:27,431 --> 00:04:32,392
+Incentive spirometry is a breathing exercise, so it isn't considered a test.
 
 58
-00:04:44,609 --> 00:04:50,873
-the BMI for weight, therapy for exercise, and the labs for comorbidities.
+00:04:33,633 --> 00:04:37,717
+In short: we take the condition's possible gaps from the care policy,
 
 59
-00:04:56,300 --> 00:04:59,369
-Diet first: a keyword search of the progress notes,
+00:04:37,757 --> 00:04:42,566
+check each one against the patient, and document every gap that applies.
 
 60
-00:04:59,409 --> 00:05:03,854
-for saturated fats and then for sugar, finds nothing relevant.
+00:04:47,433 --> 00:04:50,225
+The next section is the presence of risk factors
 
 61
-00:05:04,800 --> 00:05:11,038
-Weight comes from Weights and Vitals: the latest weight is 191.7 pounds.
+00:04:50,265 --> 00:04:54,750
+and complications due to uncontrolled hyperlipidemia.
 
 62
-00:05:14,300 --> 00:05:18,118
-And the weight summary shows a BMI of 25.3.
+00:04:54,800 --> 00:04:58,489
+The Conditions Guide tab lists both for each condition.
 
 63
-00:05:18,168 --> 00:05:22,510
-A BMI from 25 to 29.9 counts as overweight,
+00:05:00,133 --> 00:05:05,482
+For hyperlipidemia, the risk factors are a diet high in saturated fats or sugar,
 
 64
-00:05:22,550 --> 00:05:27,185
-so the patient is slightly overweight: that's our first risk factor.
+00:05:05,522 --> 00:05:12,740
+being overweight or obese, not enough exercise, smoking, and uncontrolled comorbidities.
 
 65
-00:05:31,667 --> 00:05:35,315
-For exercise, the Care Profile's Therapies section is empty:
+00:05:12,800 --> 00:05:17,269
+Each one has its own place to check: the progress notes for diet and smoking,
 
 66
-00:05:35,355 --> 00:05:38,586
-no physical or occupational therapy.
+00:05:17,309 --> 00:05:23,573
+the BMI for weight, therapy for exercise, and the labs for comorbidities.
 
 67
-00:05:38,636 --> 00:05:42,593
-That counts as physical inactivity, our second risk factor.
+00:05:29,000 --> 00:05:32,069
+Diet first: a keyword search of the progress notes,
 
 68
-00:05:47,433 --> 00:05:50,745
-Both go into the note: the patient is slightly overweight,
+00:05:32,109 --> 00:05:36,554
+for saturated fats and then for sugar, finds nothing relevant.
 
 69
-00:05:50,785 --> 00:05:52,877
-with physical inactivity.
+00:05:37,500 --> 00:05:43,738
+Weight comes from Weights and Vitals: the latest weight is 191.7 pounds.
 
 70
-00:05:52,933 --> 00:05:57,881
-For smoking, a progress note search for smoking and for cigarettes finds nothing,
+00:05:47,000 --> 00:05:50,818
+And the weight summary shows a BMI of 25.3.
 
 71
-00:05:57,921 --> 00:06:00,590
-so the patient isn't an active smoker.
+00:05:50,868 --> 00:05:55,210
+A BMI from 25 to 29.9 counts as overweight,
 
 72
-00:06:04,367 --> 00:06:06,421
-So our patient has two risk factors:
+00:05:55,250 --> 00:05:59,885
+so the patient is slightly overweight: that's our first risk factor.
 
 73
-00:06:06,461 --> 00:06:10,122
-being slightly overweight, and physical inactivity.
+00:06:04,367 --> 00:06:08,015
+For exercise, the Care Profile's Therapies section is empty:
 
 74
-00:06:11,400 --> 00:06:15,614
-Complications come from the same column of the Conditions Guide.
+00:06:08,055 --> 00:06:11,286
+no physical or occupational therapy.
 
 75
-00:06:16,567 --> 00:06:20,895
-Atherosclerosis, heart, brain and blood vessel complications,
+00:06:12,083 --> 00:06:17,194
+The Care Profile is the first of three places to check for PT and OT.
 
 76
-00:06:20,935 --> 00:06:26,220
-hepatic steatosis, xanthomas and xanthelasma, and pancreatitis.
+00:06:17,454 --> 00:06:20,335
+The second is the Orders tab, filtered to Other.
 
 77
-00:06:26,270 --> 00:06:28,087
-These are all medical conditions,
+00:06:20,595 --> 00:06:22,509
+The third is the Therapy tab.
 
 78
-00:06:28,127 --> 00:06:31,837
-so the patient's diagnoses tell us which ones apply.
+00:06:22,769 --> 00:06:27,941
+With no therapy in any of them, the patient isn't taking part in PT or OT.
 
 79
-00:06:34,033 --> 00:06:38,359
-In the Med Diag tab, we read through every active diagnosis.
+00:06:28,603 --> 00:06:32,560
+That counts as physical inactivity, our second risk factor.
 
 80
-00:06:41,600 --> 00:06:46,733
-None of them is on the list, so the note says: no documented complications.
+00:06:37,400 --> 00:06:40,712
+Both go into the note: the patient is slightly overweight,
 
 81
-00:06:48,367 --> 00:06:52,367
-Any complication we did find would be listed here by name.
+00:06:40,752 --> 00:06:42,844
+with physical inactivity.
 
 82
-00:06:55,800 --> 00:06:57,960
-The last section here is symptoms.
+00:06:42,900 --> 00:06:47,848
+For smoking, a progress note search for smoking and for cigarettes finds nothing,
 
 83
-00:07:00,167 --> 00:07:04,363
-The Conditions Guide lists the possible symptoms of hyperlipidemia:
+00:06:47,888 --> 00:06:50,557
+so the patient isn't an active smoker.
 
 84
-00:07:04,403 --> 00:07:08,938
-chest pain, abdominal pain, and fatty tissue deposits.
+00:06:54,334 --> 00:06:56,388
+So our patient has two risk factors:
 
 85
-00:07:09,900 --> 00:07:13,131
-A progress note search for each of them finds nothing.
+00:06:56,428 --> 00:07:00,089
+being slightly overweight, and physical inactivity.
 
 86
-00:07:17,433 --> 00:07:20,007
-So the patient is marked asymptomatic.
+00:07:01,367 --> 00:07:05,581
+Complications come from the same column of the Conditions Guide.
 
 87
-00:07:24,700 --> 00:07:29,292
-And every section we update appears straight away in the problem note below.
+00:07:06,534 --> 00:07:10,862
+Atherosclerosis, heart, brain and blood vessel complications,
 
 88
-00:07:36,533 --> 00:07:41,347
-To wrap up: the Problem Note Generator builds the note section by section.
+00:07:10,902 --> 00:07:16,187
+hepatic steatosis, xanthomas and xanthelasma, and pancreatitis.
 
 89
-00:07:41,397 --> 00:07:43,620
-Gaps in care come from the Care Gaps tab,
+00:07:16,237 --> 00:07:18,054
+These are all medical conditions,
 
 90
-00:07:43,660 --> 00:07:47,078
-and each one is checked against the patient's record.
+00:07:18,094 --> 00:07:21,804
+so the patient's diagnoses tell us which ones apply.
 
 91
-00:07:47,128 --> 00:07:49,467
-Risk factors come from the Conditions Guide:
+00:07:24,000 --> 00:07:28,326
+In the Med Diag tab, we read through every active diagnosis.
 
 92
-00:07:49,507 --> 00:07:53,984
-diet, weight, exercise, smoking and comorbidities.
+00:07:31,567 --> 00:07:36,700
+None of them is on the list, so the note says: no documented complications.
 
 93
-00:07:54,034 --> 00:07:58,424
-Complications are checked against the patient's active diagnoses.
+00:07:38,334 --> 00:07:42,334
+Any complication we did find would be listed here by name.
 
 94
-00:07:58,474 --> 00:08:00,925
-And symptoms come from a progress note search.
+00:07:45,767 --> 00:07:47,927
+The last section here is symptoms.
 
 95
-00:08:00,965 --> 00:08:04,111
-With none, the patient is asymptomatic.
+00:07:50,134 --> 00:07:54,330
+The Conditions Guide lists the possible symptoms of hyperlipidemia:
 
 96
-00:08:06,267 --> 00:08:09,468
+00:07:54,370 --> 00:07:58,905
+chest pain, abdominal pain, and fatty tissue deposits.
+
+97
+00:07:59,867 --> 00:08:03,098
+A progress note search for each of them finds nothing.
+
+98
+00:08:07,400 --> 00:08:09,974
+So the patient is marked asymptomatic.
+
+99
+00:08:14,667 --> 00:08:19,259
+And every section we update appears straight away in the problem note below.
+
+100
+00:08:20,150 --> 00:08:24,703
+To wrap up: the Problem Note Generator builds the note section by section.
+
+101
+00:08:24,963 --> 00:08:29,113
+Gaps in care come from the Care Gaps tab, written in their standard form.
+
+102
+00:08:29,373 --> 00:08:34,046
+BP is called uncontrolled only with a reading in the last 10 days.
+
+103
+00:08:34,306 --> 00:08:39,973
+Spirometry is searched as FEV1, spirometry, or pulmonary function test.
+
+104
+00:08:40,233 --> 00:08:44,721
+Risk factors come from the Conditions Guide, and each has its place to check.
+
+105
+00:08:44,981 --> 00:08:49,660
+Therapy is checked in the Care Profile, the Orders tab and the Therapy tab.
+
+106
+00:08:49,920 --> 00:08:54,048
+Complications are checked against the patient's active diagnoses.
+
+107
+00:08:54,308 --> 00:08:59,804
+And symptoms come from a progress note search. With none, the patient is asymptomatic.
+
+108
+00:09:01,600 --> 00:09:04,801
 Next, we document falls and provider visits.

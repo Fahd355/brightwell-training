@@ -1,6 +1,6 @@
 1
-00:00:00,900 --> 00:00:05,310
-Welcome to Lesson 3.1: Locating the Patient Profile.
+00:00:00,900 --> 00:00:04,887
+Welcome to Lesson 2.1: Locating the Patient Profile.
 
 2
 00:00:09,300 --> 00:00:11,118
@@ -475,9 +475,9 @@ A scratch patient needs a new profile.
 And in Practice Fusion, open Charts, and search by date of birth.
 
 120
-00:07:56,000 --> 00:07:58,551
-That's the end of Lesson 3.1.
+00:07:56,000 --> 00:07:58,075
+That's the end of Lesson 2.1.
 
 121
-00:07:58,833 --> 00:08:02,595
-Next, in Lesson 3.2: eligibility checks.
+00:07:58,833 --> 00:08:02,110
+Next, in Lesson 2.2: eligibility checks.

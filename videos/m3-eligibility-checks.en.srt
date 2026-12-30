@@ -1,6 +1,6 @@
 1
-00:00:00,900 --> 00:00:04,690
-Welcome to Lesson 3.2: Eligibility Checks.
+00:00:00,900 --> 00:00:04,304
+Welcome to Lesson 2.2: Eligibility Checks.
 
 2
 00:00:09,300 --> 00:00:12,590
@@ -487,9 +487,9 @@ Third, the condition is managed with medication, in the pharmacy orders.
 And fourth, the patient's profile is active in Practice Fusion.
 
 123
-00:09:34,133 --> 00:09:36,622
-That's the end of Lesson 3.2.
+00:09:34,133 --> 00:09:36,229
+That's the end of Lesson 2.2.
 
 124
-00:09:36,900 --> 00:09:42,049
-Next, in Lesson 3.3: formulating the care plan's problem note.
+00:09:36,900 --> 00:09:41,569
+Next, in Lesson 2.3: formulating the care plan's problem note.

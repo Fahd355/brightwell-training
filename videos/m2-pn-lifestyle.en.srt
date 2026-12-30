@@ -1,6 +1,6 @@
 1
-00:00:01,500 --> 00:00:05,657
-Lesson 3.3.3: Lifestyle Modifications.
+00:00:01,500 --> 00:00:05,366
+Lesson 2.3.3: Lifestyle Modifications.
 
 2
 00:00:09,800 --> 00:00:14,875
@@ -83,8 +83,8 @@ and standard thin liquids consistency.
 It goes into the note exactly as it's written here.
 
 22
-00:01:38,767 --> 00:01:42,968
-If the outline doesn't show a diet, the Orders tab always has it.
+00:01:38,767 --> 00:01:43,491
+If the outline doesn't show a diet, we check the diet order in the Orders tab.
 
 23
 00:01:46,767 --> 00:01:51,201
@@ -95,229 +95,265 @@ In Display Filters, we untick every order category except Diet.
 Searching then lists only the diet order, and it says exactly the same thing.
 
 25
-00:02:02,867 --> 00:02:03,880
-Next question:
+00:02:02,883 --> 00:02:05,592
+And if neither place shows a diet, the note says:
 
 26
-00:02:03,920 --> 00:02:09,480
-does the patient actually stick to this diet? The Tasks tab is the first place to look.
+00:02:05,852 --> 00:02:08,646
+the patient is not following a specific diet.
 
 27
-00:02:12,200 --> 00:02:17,110
-It lists the patient's daily care tasks, like bathing, dressing and eating.
+00:02:10,000 --> 00:02:11,013
+Next question:
 
 28
-00:02:18,070 --> 00:02:19,507
-Eating is the one we need,
+00:02:11,053 --> 00:02:16,613
+does the patient actually stick to this diet? The Tasks tab is the first place to look.
 
 29
-00:02:19,547 --> 00:02:23,542
-and the question mark beside it opens its full history.
+00:02:19,333 --> 00:02:24,243
+It lists the patient's daily care tasks, like bathing, dressing and eating.
 
 30
-00:02:25,200 --> 00:02:29,682
-This report records every meal, with one row for each date and time.
+00:02:25,203 --> 00:02:26,640
+Eating is the one we need,
 
 31
-00:02:31,867 --> 00:02:33,806
-Only the last three columns matter here:
+00:02:26,680 --> 00:02:30,675
+and the question mark beside it opens its full history.
 
 32
-00:02:33,846 --> 00:02:38,601
-Resident Not Available, Resident Refused, and Not Applicable.
+00:02:32,333 --> 00:02:36,815
+This report records every meal, with one row for each date and time.
 
 33
-00:02:38,667 --> 00:02:42,814
-A mark in any of them means the patient missed a meal for that reason.
+00:02:39,000 --> 00:02:40,939
+Only the last three columns matter here:
 
 34
-00:02:46,600 --> 00:02:49,279
-So we check the whole month, row by row.
+00:02:40,979 --> 00:02:45,734
+Resident Not Available, Resident Refused, and Not Applicable.
 
 35
-00:02:52,733 --> 00:02:54,818
-Here, all three columns stay empty:
+00:02:45,800 --> 00:02:50,301
+A mark there explains a missed meal, but only a refusal means not adherent.
 
 36
-00:02:54,858 --> 00:02:58,378
-the patient didn't refuse or miss a single meal.
+00:02:53,883 --> 00:02:57,739
+Resident Refused is the only column that affects adherence.
 
 37
-00:03:04,675 --> 00:03:07,723
-The Assessments tab is the second place to check.
+00:02:57,999 --> 00:03:00,605
+A tick there means the patient is not adherent.
 
 38
-00:03:13,100 --> 00:03:15,247
-With the status and type filters on All,
+00:03:00,865 --> 00:03:04,653
+If the patient was not available, or the meal was not applicable,
 
 39
-00:03:15,287 --> 00:03:20,238
-View All lists every assessment, up to 1500 of them.
+00:03:04,913 --> 00:03:07,742
+the patient is still considered adherent to the diet.
 
 40
-00:03:25,633 --> 00:03:29,013
-Searching for nutrition finds the Nutritional Assessment,
+00:03:08,002 --> 00:03:10,331
+The amount eaten isn't relevant either.
 
 41
-00:03:29,053 --> 00:03:32,881
-completed on November 10, 2026.
+00:03:11,267 --> 00:03:13,946
+So we check the whole month, row by row.
 
 42
-00:03:43,067 --> 00:03:47,745
-Inside, only one answer matters to us: the intake observation.
+00:03:17,400 --> 00:03:19,485
+Here, all three columns stay empty:
 
 43
-00:03:47,800 --> 00:03:51,971
-Here, the patient's oral intake is 76 to 100 percent,
+00:03:19,525 --> 00:03:23,045
+the patient didn't refuse or miss a single meal.
 
 44
-00:03:52,011 --> 00:03:54,025
-so the patient is adherent.
+00:03:29,342 --> 00:03:32,390
+The Assessments tab is the second place to check.
 
 45
-00:03:55,167 --> 00:04:00,493
-The patient is non-adherent only if this answer says the patient refuses meals.
+00:03:37,767 --> 00:03:39,914
+With the status and type filters on All,
 
 46
-00:04:05,533 --> 00:04:07,892
-The progress notes are the third place.
+00:03:39,954 --> 00:03:44,905
+View All lists every assessment, up to 1500 of them.
 
 47
-00:04:11,133 --> 00:04:14,722
-On the Progress Notes tab, View All with a custom date range:
+00:03:50,300 --> 00:03:53,680
+Searching for nutrition finds the Nutritional Assessment,
 
 48
-00:04:14,762 --> 00:04:18,068
-for this scratch patient, the last 30 days.
+00:03:53,720 --> 00:03:57,548
+completed on November 10, 2026.
 
 49
-00:04:26,133 --> 00:04:27,843
-A keyword search then does the work.
+00:04:07,734 --> 00:04:12,412
+Inside, only one answer matters to us: the intake observation.
 
 50
-00:04:27,883 --> 00:04:32,156
-Diet finds lines like: provide diet as ordered.
+00:04:12,467 --> 00:04:16,638
+Here, the patient's oral intake is 76 to 100 percent,
 
 51
-00:04:37,533 --> 00:04:42,524
-Meals finds that the resident consumes more than 75 percent of meals.
+00:04:16,678 --> 00:04:18,702
+The amount itself isn't relevant.
 
 52
-00:04:44,733 --> 00:04:49,399
-And nutrition finds the goal to maintain or improve nutritional status,
+00:04:19,834 --> 00:04:25,160
+The patient is non-adherent only if this answer says the patient refuses meals.
 
 53
-00:04:49,439 --> 00:04:52,227
-with no new signs of malnutrition.
+00:04:30,200 --> 00:04:32,559
+The progress notes are the third place.
 
 54
-00:04:54,433 --> 00:04:58,189
-What we're looking for is any sign that the patient refuses meals,
+00:04:35,800 --> 00:04:39,389
+On the Progress Notes tab, View All with a custom date range:
 
 55
-00:04:58,229 --> 00:05:03,304
-or refuses the type of diet ordered, like a low sodium diet.
+00:04:39,429 --> 00:04:42,735
+for this scratch patient, the last 30 days.
 
 56
-00:05:04,433 --> 00:05:09,351
-Putting it all together: a missed meal in Tasks, a refusal in the progress notes,
+00:04:50,800 --> 00:04:52,510
+A keyword search then does the work.
 
 57
-00:05:09,391 --> 00:05:13,937
-or poor intake in the assessment makes the patient non-adherent.
+00:04:52,550 --> 00:04:56,823
+Diet finds lines like: provide diet as ordered.
 
 58
-00:05:14,900 --> 00:05:16,186
-None of that turned up here,
+00:05:02,200 --> 00:05:07,191
+Meals finds that the resident consumes more than 75 percent of meals.
 
 59
-00:05:16,226 --> 00:05:19,633
-so the note says the patient is adherent to the diet.
+00:05:09,400 --> 00:05:14,066
+And nutrition finds the goal to maintain or improve nutritional status,
 
 60
-00:05:22,367 --> 00:05:26,006
-The last part of lifestyle modifications is therapy.
+00:05:14,106 --> 00:05:16,894
+with no new signs of malnutrition.
 
 61
-00:05:31,133 --> 00:05:36,258
-Care Profile, right under the patient's photo, opens the patient's care profile.
+00:05:19,100 --> 00:05:22,856
+What we're looking for is any sign that the patient refuses meals,
 
 62
-00:05:40,033 --> 00:05:41,954
-Its Therapies section lists physical,
+00:05:22,896 --> 00:05:27,971
+or refuses the type of diet ordered, like a low sodium diet.
 
 63
-00:05:41,994 --> 00:05:45,553
-occupational, respiratory and speech therapy.
+00:05:29,100 --> 00:05:33,576
+Putting it all together: a refusal in Tasks, the assessment or the notes
 
 64
-00:05:45,603 --> 00:05:49,687
-None of them is checked, so the patient isn't receiving any therapy.
+00:05:34,058 --> 00:05:38,578
+makes the patient not adherent. A missed meal or low intake doesn't.
 
 65
-00:05:54,533 --> 00:05:57,572
-With hyperlipidemia as the CCM condition,
+00:05:39,567 --> 00:05:40,853
+None of that turned up here,
 
 66
-00:05:57,612 --> 00:06:01,932
-physical and occupational therapy are the ones that count.
+00:05:40,893 --> 00:05:44,300
+so the note says the patient is adherent to the diet.
 
 67
-00:06:04,100 --> 00:06:08,154
-So the note says: not participating in PT or OT.
+00:05:46,183 --> 00:05:48,202
+With no refusals, the note says:
 
 68
-00:06:12,133 --> 00:06:14,154
-The Orders tab confirms it.
+00:05:48,462 --> 00:05:50,774
+the patient is adherent to his diet.
 
 69
-00:06:17,933 --> 00:06:20,032
-Therapy orders aren't pharmacy, diet,
+00:05:51,034 --> 00:05:52,900
+If there are refusals, it says:
 
 70
-00:06:20,072 --> 00:06:24,781
-lab or supplement orders, so in the filters we keep only Other.
+00:05:53,160 --> 00:05:56,689
+the patient is not adherent to his diet due to refusal.
 
 71
-00:06:26,433 --> 00:06:30,300
-Searching shows no order for physical or occupational therapy,
+00:05:58,900 --> 00:06:02,539
+The last part of lifestyle modifications is therapy.
 
 72
-00:06:30,340 --> 00:06:32,463
-which matches the care profile.
+00:06:07,666 --> 00:06:12,791
+Care Profile, right under the patient's photo, opens the patient's care profile.
 
 73
-00:06:38,633 --> 00:06:42,681
-To wrap up: the diet type comes from the expanded profile outline,
+00:06:16,566 --> 00:06:18,487
+Its Therapies section lists physical,
 
 74
-00:06:42,721 --> 00:06:44,871
-or from the diet order.
+00:06:18,527 --> 00:06:22,086
+occupational, respiratory and speech therapy.
 
 75
-00:06:44,921 --> 00:06:46,453
-Adherence starts in Tasks,
+00:06:22,136 --> 00:06:26,220
+None of them is checked, so the patient isn't receiving any therapy.
 
 76
-00:06:46,493 --> 00:06:50,505
-where the eating history shows any refused or missed meals.
+00:06:31,066 --> 00:06:34,105
+With hyperlipidemia as the CCM condition,
 
 77
-00:06:50,555 --> 00:06:56,117
-The nutritional assessment's intake observation confirms how much the patient eats.
+00:06:34,145 --> 00:06:38,465
+physical and occupational therapy are the ones that count.
 
 78
-00:06:56,167 --> 00:07:00,059
-A keyword search of the progress notes catches any refusal of meals
+00:06:40,633 --> 00:06:44,687
+So the note says: not participating in PT or OT.
 
 79
-00:07:00,099 --> 00:07:01,868
-or of the diet type.
+00:06:48,666 --> 00:06:50,687
+The Orders tab confirms it.
 
 80
-00:07:01,918 --> 00:07:06,407
-And therapy comes from the Care Profile, confirmed by the Other orders.
+00:06:54,466 --> 00:06:56,565
+Therapy orders aren't pharmacy, diet,
 
 81
-00:07:08,567 --> 00:07:11,664
+00:06:56,605 --> 00:07:01,314
+lab or supplement orders, so in the filters we keep only Other.
+
+82
+00:07:02,966 --> 00:07:06,833
+Searching shows no order for physical or occupational therapy,
+
+83
+00:07:06,873 --> 00:07:08,996
+which matches the care profile.
+
+84
+00:07:15,217 --> 00:07:20,896
+To wrap up: the diet type comes from the expanded profile outline, or the diet order.
+
+85
+00:07:21,156 --> 00:07:25,225
+If neither shows one, the patient is not following a specific diet.
+
+86
+00:07:25,485 --> 00:07:30,241
+Adherence starts in Tasks, where only a mark under Resident Refused counts.
+
+87
+00:07:30,501 --> 00:07:35,190
+The nutritional assessment matters only if it says the patient refuses meals.
+
+88
+00:07:35,450 --> 00:07:40,584
+A keyword search of the progress notes catches any refusal of meals or of the diet.
+
+89
+00:07:40,844 --> 00:07:45,067
+And therapy comes from the Care Profile, confirmed by the Other orders.
+
+90
+00:07:46,900 --> 00:07:49,997
 Next, we trend the patient's labs and vitals.

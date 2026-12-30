@@ -1,6 +1,6 @@
 1
-00:00:01,500 --> 00:00:05,694
-Lesson 3.3.4: Trending of Labs and Vitals.
+00:00:01,200 --> 00:00:05,128
+Lesson 2.3.4: Trending of Labs and Vitals.
 
 2
 00:00:09,800 --> 00:00:13,788
@@ -163,233 +163,265 @@ So the note reads: hemoglobin A1C was 6.0 on August 19, 2026.
 And when there's no A1C at all, the note says so: not found, no recent A1C.
 
 42
-00:04:01,540 --> 00:04:04,170
-Opening every report one by one takes time.
+00:04:00,683 --> 00:04:05,786
+One rule for A1C: it's added for every condition, with its value and date.
 
 43
-00:04:04,210 --> 00:04:09,131
-The Trending button shows every value of a lab side by side.
+00:04:06,046 --> 00:04:10,440
+But it's only trended in the note when the condition's Numbers To Track list it.
 
 44
-00:04:12,000 --> 00:04:15,210
-Here we pick HDL and TSH, and search.
+00:04:10,700 --> 00:04:15,783
+Hypertension and diabetes do, so there we compare it with the previous result.
 
 45
-00:04:17,600 --> 00:04:23,532
-HDL was measured once: 44, on July 15. That's what we already found.
+00:04:16,043 --> 00:04:21,656
+Hyperlipidemia doesn't, so for our patient the A1C value stands without a trend.
 
 46
-00:04:26,433 --> 00:04:31,013
-TSH has three values: 0.72 on November 9,
+00:04:23,873 --> 00:04:26,503
+Opening every report one by one takes time.
 
 47
-00:04:31,053 --> 00:04:37,702
-0.42 on October 5, and 0.02 on August 19.
+00:04:26,543 --> 00:04:31,464
+The Trending button shows every value of a lab side by side.
 
 48
-00:04:43,800 --> 00:04:46,738
-If the Results tab comes up empty, the Misc tab,
+00:04:34,333 --> 00:04:37,543
+Here we pick HDL and TSH, and search.
 
 49
-00:04:46,778 --> 00:04:49,684
-sometimes called Documents, is next.
+00:04:39,933 --> 00:04:45,865
+HDL was measured once: 44, on July 15. That's what we already found.
 
 50
-00:04:54,000 --> 00:04:55,545
-It holds the patient's files,
+00:04:48,766 --> 00:04:53,346
+TSH has three values: 0.72 on November 9,
 
 51
-00:04:55,585 --> 00:05:00,128
-uploaded as PDFs instead of being entered in their own sections.
+00:04:53,386 --> 00:05:00,035
+0.42 on October 5, and 0.02 on August 19.
 
 52
-00:05:04,433 --> 00:05:06,209
-Sorting by category groups them,
+00:05:06,133 --> 00:05:09,071
+If the Results tab comes up empty, the Misc tab,
 
 53
-00:05:06,249 --> 00:05:10,050
-and the Laboratory category holds the lab results.
+00:05:09,111 --> 00:05:12,017
+sometimes called Documents, is next.
 
 54
-00:05:12,767 --> 00:05:18,072
-Each file opens a lab report, such as a metabolic panel or a CBC.
+00:05:16,333 --> 00:05:17,878
+It holds the patient's files,
 
 55
-00:05:20,667 --> 00:05:24,878
-The last resort is the progress notes, with View All, as before.
+00:05:17,918 --> 00:05:22,461
+uploaded as PDFs instead of being entered in their own sections.
 
 56
-00:05:28,667 --> 00:05:31,692
-This time the custom date range covers a whole year,
+00:05:26,766 --> 00:05:28,542
+Sorting by category groups them,
 
 57
-00:05:31,732 --> 00:05:36,000
-because a lab from three, four or six months ago still counts.
+00:05:28,582 --> 00:05:32,383
+and the Laboratory category holds the lab results.
 
 58
-00:05:40,867 --> 00:05:47,121
-Here, the effective date runs from November 17, 2025 until today.
+00:05:35,100 --> 00:05:40,405
+Each file opens a lab report, such as a metabolic panel or a CBC.
 
 59
-00:05:50,000 --> 00:05:53,025
-Searching for HDL finds the same result:
+00:05:43,000 --> 00:05:47,211
+The last resort is the progress notes, with View All, as before.
 
 60
-00:05:53,065 --> 00:05:59,477
-high density lipoprotein, 44, on July 15, 2026.
+00:05:51,000 --> 00:05:54,025
+This time the custom date range covers a whole year,
 
 61
-00:06:05,567 --> 00:06:10,014
-So, the rules for labs: we document every lab relevant to the condition,
+00:05:54,065 --> 00:05:58,333
+because a lab from three, four or six months ago still counts.
 
 62
-00:06:10,054 --> 00:06:12,785
-plus A1C, from the past year.
+00:06:03,200 --> 00:06:09,454
+Here, the effective date runs from November 17, 2025 until today.
 
 63
-00:06:12,835 --> 00:06:15,666
-We look in the Results tab and the Misc tab first,
+00:06:12,333 --> 00:06:15,358
+Searching for HDL finds the same result:
 
 64
-00:06:15,706 --> 00:06:19,378
-and in the progress notes only if those two have nothing.
+00:06:15,398 --> 00:06:21,810
+high density lipoprotein, 44, on July 15, 2026.
 
 65
-00:06:19,433 --> 00:06:22,904
-The most recent result is trended against the previous one,
+00:06:27,900 --> 00:06:32,347
+So, the rules for labs: we document every lab relevant to the condition,
 
 66
-00:06:22,944 --> 00:06:25,373
-and both must fall within that year.
+00:06:32,387 --> 00:06:35,118
+plus A1C, from the past year.
 
 67
-00:06:25,433 --> 00:06:28,591
-A result older than one year isn't documented.
+00:06:35,168 --> 00:06:37,999
+We look in the Results tab and the Misc tab first,
 
 68
-00:06:30,967 --> 00:06:33,039
-Trending of vitals works the same way,
+00:06:38,039 --> 00:06:41,711
+and in the progress notes only if those two have nothing.
 
 69
-00:06:33,079 --> 00:06:37,630
-for the two vitals tracked for every patient: blood pressure and weight.
+00:06:41,766 --> 00:06:45,237
+The most recent result is trended against the previous one,
 
 70
-00:06:39,767 --> 00:06:41,660
-The Weights and Vitals tab lists them,
+00:06:45,277 --> 00:06:47,706
+and both must fall within that year.
 
 71
-00:06:41,700 --> 00:06:45,253
-along with temperature, pulse and respiration.
+00:06:47,766 --> 00:06:50,924
+A result older than one year isn't documented.
 
 72
-00:06:46,900 --> 00:06:54,232
-The most recent blood pressure is 132 over 70, on November 12, 2026.
+00:06:53,300 --> 00:06:55,372
+Trending of vitals works the same way,
 
 73
-00:06:56,933 --> 00:06:59,348
-We compare it with a reading from the previous month:
+00:06:55,412 --> 00:06:59,963
+for the two vitals tracked for every patient: blood pressure and weight.
 
 74
-00:06:59,388 --> 00:07:03,980
-166 over 84, on October 20.
+00:07:02,100 --> 00:07:03,993
+The Weights and Vitals tab lists them,
 
 75
-00:07:07,967 --> 00:07:12,756
-That earlier reading was above our upper limit of 140 over 90,
+00:07:04,033 --> 00:07:07,586
+along with temperature, pulse and respiration.
 
 76
-00:07:12,796 --> 00:07:14,388
-so it was uncontrolled.
+00:07:09,233 --> 00:07:16,565
+The most recent blood pressure is 132 over 70, on November 12, 2026.
 
 77
-00:07:16,000 --> 00:07:19,428
-Now it's within range, so the note says: improving.
+00:07:19,266 --> 00:07:21,681
+We compare it with a reading from the previous month:
 
 78
-00:07:22,800 --> 00:07:26,610
-Weight is next. View All beside it shows the weight history.
+00:07:21,721 --> 00:07:26,313
+166 over 84, on October 20.
 
 79
-00:07:30,400 --> 00:07:37,711
-The most recent weight is 191.7 pounds, on November 1, 2026.
+00:07:30,300 --> 00:07:35,089
+That earlier reading was above our upper limit of 140 over 90,
 
 80
-00:07:37,767 --> 00:07:42,138
-A month earlier, on October 4, it was 190.1 pounds:
+00:07:35,129 --> 00:07:36,721
+so it was uncontrolled.
 
 81
-00:07:42,178 --> 00:07:45,382
-almost no change, so the weight is stable.
+00:07:38,333 --> 00:07:41,761
+Now it's within range, so the note says: improving.
 
 82
-00:07:49,300 --> 00:07:52,239
-The last section, vitals related to the condition,
+00:07:43,550 --> 00:07:47,942
+Before calling blood pressure controlled or not, we check the date of the reading.
 
 83
-00:07:52,279 --> 00:07:55,126
-also comes from the outline of care.
+00:07:48,202 --> 00:07:52,115
+With a reading in the last 10 days, the note can say which one it is.
 
 84
-00:07:57,300 --> 00:08:00,603
-For hyperlipidemia, there's nothing beyond blood pressure,
+00:07:52,375 --> 00:07:57,630
+With none in the last 10 days, we don't document whether BP is controlled or not.
 
 85
-00:08:00,643 --> 00:08:03,134
-which we already track for everyone.
+00:07:57,890 --> 00:08:00,968
+Here, the last reading is recent enough, so we can.
 
 86
-00:08:06,933 --> 00:08:10,945
-So the note simply says: no vitals related to the condition.
+00:08:03,933 --> 00:08:07,743
+Weight is next. View All beside it shows the weight history.
 
 87
-00:08:12,800 --> 00:08:17,408
-With COPD, though, the outline lists oxygen saturation.
+00:08:11,533 --> 00:08:18,844
+The most recent weight is 191.7 pounds, on November 1, 2026.
 
 88
-00:08:18,533 --> 00:08:21,946
-Then the most recent oxygen saturation would go here,
+00:08:18,900 --> 00:08:23,271
+A month earlier, on October 4, it was 190.1 pounds:
 
 89
-00:08:21,986 --> 00:08:26,434
-trended against the previous reading, just like blood pressure and weight.
+00:08:23,311 --> 00:08:26,515
+almost no change, so the weight is stable.
 
 90
-00:08:30,500 --> 00:08:34,334
-To wrap up: the numbers to track come from the Update Care Policy,
+00:08:30,433 --> 00:08:33,372
+The last section, vitals related to the condition,
 
 91
-00:08:34,374 --> 00:08:36,393
-here the lipid profile.
+00:08:33,412 --> 00:08:36,259
+also comes from the outline of care.
 
 92
-00:08:36,443 --> 00:08:40,674
-The Results tab comes first, through View Results or the Trending view.
+00:08:38,433 --> 00:08:41,736
+For hyperlipidemia, there's nothing beyond blood pressure,
 
 93
-00:08:40,724 --> 00:08:45,250
-Then the Misc tab, and finally a one-year search of the progress notes.
+00:08:41,776 --> 00:08:44,267
+which we already track for everyone.
 
 94
-00:08:45,300 --> 00:08:50,159
-Each lab is trended, latest against previous, both within the past year.
+00:08:48,066 --> 00:08:52,078
+So the note simply says: no vitals related to the condition.
 
 95
-00:08:50,209 --> 00:08:53,492
-Blood pressure and weight are trended against the previous month,
+00:08:53,933 --> 00:08:58,541
+With COPD, though, the outline lists oxygen saturation.
 
 96
-00:08:53,532 --> 00:08:55,069
-for every patient.
+00:08:59,666 --> 00:09:03,079
+Then the most recent oxygen saturation would go here,
 
 97
-00:08:55,119 --> 00:08:59,214
-And vitals related to the condition come from the outline of care.
+00:09:03,119 --> 00:09:07,567
+trended against the previous reading, just like blood pressure and weight.
 
 98
-00:09:01,367 --> 00:09:07,729
-Still ahead in the problem note: gaps in care, symptoms, risk factors and complications, falls,
+00:09:11,717 --> 00:09:17,341
+To wrap up: the numbers to track come from the Update Care Policy, here the lipid profile.
 
 99
-00:09:07,769 --> 00:09:15,689
+00:09:17,601 --> 00:09:21,570
+The Results tab comes first, through View Results or the Trending view.
+
+100
+00:09:21,830 --> 00:09:26,094
+Then the Misc tab, and finally a one-year search of the progress notes.
+
+101
+00:09:26,354 --> 00:09:30,959
+Each lab is trended, latest against previous, both within the past year.
+
+102
+00:09:31,219 --> 00:09:36,575
+A1C is added for every condition, but trended only when the condition lists it.
+
+103
+00:09:36,835 --> 00:09:41,436
+Blood pressure and weight are trended against the previous month, for every patient.
+
+104
+00:09:41,696 --> 00:09:46,546
+BP is called controlled or not only with a reading in the last 10 days.
+
+105
+00:09:46,806 --> 00:09:50,690
+And vitals related to the condition come from the outline of care.
+
+106
+00:09:52,500 --> 00:09:58,862
+Still ahead in the problem note: gaps in care, symptoms, risk factors and complications, falls,
+
+107
+00:09:58,902 --> 00:10:06,822
 provider visits, hospitalizations and ER visits, referrals, medication changes, and escalation.

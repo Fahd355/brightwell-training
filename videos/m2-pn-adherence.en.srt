@@ -1,431 +1,527 @@
 1
-00:00:01,500 --> 00:00:05,374
-Lesson 3.3: Formulating the Care Plan's Problem Note.
+00:00:01,500 --> 00:00:04,938
+Lesson 2.3.2: Medication Adherence.
 
 2
-00:00:05,414 --> 00:00:08,402
-Part 2: Medication Adherence.
-
-3
 00:00:10,067 --> 00:00:14,749
 Medication adherence means the patient takes the medications as prescribed.
 
-4
+3
 00:00:14,789 --> 00:00:18,836
 You check it in the medication administration record.
 
-5
+4
 00:00:18,886 --> 00:00:22,463
 Check adherence only for the CCM medications: here,
 
-6
+5
 00:00:22,503 --> 00:00:26,780
 rosuvastatin. Not the patient's other medications.
 
-7
+6
 00:00:26,830 --> 00:00:31,718
 For a scratch patient, check exactly 30 days, counting back from today.
 
-8
+7
 00:00:31,768 --> 00:00:35,327
 If today is November 13, that's from October 13:
 
-9
+8
 00:00:35,367 --> 00:00:38,090
 so you read two monthly reports.
 
-10
+9
 00:00:38,140 --> 00:00:41,305
 Every scheduled dose in those 30 days must be given,
 
-11
+10
 00:00:41,345 --> 00:00:44,008
 or have a reason you can document.
 
+11
+00:00:45,383 --> 00:00:47,343
+One rule decides every case.
+
 12
-00:00:45,433 --> 00:00:48,150
-You check adherence from the same Orders tab.
+00:00:47,603 --> 00:00:50,626
+A patient is not adherent only when a refusal,
 
 13
-00:00:50,100 --> 00:00:52,916
-In the top right corner, open Reports.
+00:00:50,886 --> 00:00:54,473
+or spitting out of medications, is specifically documented.
 
 14
-00:00:53,854 --> 00:00:57,604
-It lists several reports. Choose Administration Record.
+00:00:54,733 --> 00:00:58,362
+Every other reason for a missed dose still counts as adherent,
 
 15
-00:01:01,567 --> 00:01:06,254
-The report setup opens. Keep the report type: Monthly Reports.
+00:00:58,622 --> 00:01:00,829
+but that reason must be documented.
 
 16
-00:01:07,633 --> 00:01:12,947
-Under Administration Records, check Medication Administration Record, or MAR.
+00:01:02,266 --> 00:01:04,983
+You check adherence from the same Orders tab.
 
 17
-00:01:14,067 --> 00:01:15,490
-Then choose the month.
+00:01:06,933 --> 00:01:09,749
+In the top right corner, open Reports.
 
 18
-00:01:15,540 --> 00:01:19,401
-For a scratch patient, you check adherence for exactly 30 days,
+00:01:10,687 --> 00:01:14,437
+It lists several reports. Choose Administration Record.
 
 19
-00:01:19,441 --> 00:01:21,451
-counting back from today.
+00:01:18,400 --> 00:01:23,087
+The report setup opens. Keep the report type: Monthly Reports.
 
 20
-00:01:21,501 --> 00:01:27,902
-If today is November 13, 2026, you check from October 13 to today.
+00:01:24,466 --> 00:01:29,780
+Under Administration Records, check Medication Administration Record, or MAR.
 
 21
-00:01:29,567 --> 00:01:31,726
-So you need two reports: November,
+00:01:30,900 --> 00:01:32,323
+Then choose the month.
 
 22
-00:01:31,766 --> 00:01:36,998
-for November 1 to today, and October, for October 13 to 31.
+00:01:32,373 --> 00:01:36,234
+For a scratch patient, you check adherence for exactly 30 days,
 
 23
-00:01:38,877 --> 00:01:41,966
-Start with November. Then click Run Report.
+00:01:36,274 --> 00:01:38,284
+counting back from today.
 
 24
-00:01:43,667 --> 00:01:45,972
-The report opens as a PDF.
+00:01:38,334 --> 00:01:44,735
+If today is November 13, 2026, you check from October 13 to today.
 
 25
-00:01:46,033 --> 00:01:50,128
-Each medication has a row, with a box for every day of the month.
+00:01:46,400 --> 00:01:48,559
+So you need two reports: November,
 
 26
-00:01:51,233 --> 00:01:55,673
-Take alendronate sodium. On Sunday, the 1st, it's marked X.
+00:01:48,599 --> 00:01:53,831
+for November 1 to today, and October, for October 13 to 31.
 
 27
-00:01:56,933 --> 00:02:02,442
-Its directions: one tablet, once a day, every Wednesday, for osteoporosis.
+00:01:55,710 --> 00:01:58,799
+Start with November. Then click Run Report.
 
 28
-00:02:04,000 --> 00:02:09,016
-So X marks the days it isn't scheduled. The patient isn't meant to take it then.
+00:02:00,500 --> 00:02:02,805
+The report opens as a PDF.
 
 29
-00:02:10,667 --> 00:02:12,520
-On Wednesdays, the box is checked,
+00:02:02,866 --> 00:02:06,961
+Each medication has a row, with a box for every day of the month.
 
 30
-00:02:12,560 --> 00:02:15,804
-with the nurse's initials: the dose was given.
+00:02:08,066 --> 00:02:12,506
+Take alendronate sodium. On Sunday, the 1st, it's marked X.
 
 31
-00:02:17,733 --> 00:02:23,606
-You only check adherence for the CCM medications. Here, that's rosuvastatin.
+00:02:13,766 --> 00:02:19,275
+Its directions: one tablet, once a day, every Wednesday, for osteoporosis.
 
 32
-00:02:25,267 --> 00:02:27,019
-Search the report for it.
+00:02:20,833 --> 00:02:25,849
+So X marks the days it isn't scheduled. The patient isn't meant to take it then.
 
 33
-00:02:28,133 --> 00:02:34,157
-Rosuvastatin Calcium Tablet 20 MG: one tablet at bedtime, every day.
+00:02:27,500 --> 00:02:29,353
+On Wednesdays, the box is checked,
 
 34
-00:02:37,400 --> 00:02:41,203
-Every day, from the 1st to yesterday, the 12th, is checked.
+00:02:29,393 --> 00:02:32,637
+with the nurse's initials: the dose was given.
 
 35
-00:02:41,267 --> 00:02:45,222
-The patient took it on every date. So the patient is adherent.
+00:02:34,566 --> 00:02:40,439
+You only check adherence for the CCM medications. Here, that's rosuvastatin.
 
 36
-00:02:49,100 --> 00:02:52,699
-When a day isn't checked, find out why the dose wasn't given.
+00:02:42,100 --> 00:02:43,852
+Search the report for it.
 
 37
-00:02:53,600 --> 00:02:57,745
-The Chart Codes table, at the end of the report, explains each code.
+00:02:44,966 --> 00:02:50,990
+Rosuvastatin Calcium Tablet 20 MG: one tablet at bedtime, every day.
 
 38
-00:02:59,933 --> 00:03:03,428
-R means refused: the patient refused that dose.
+00:02:54,233 --> 00:02:58,036
+Every day, from the 1st to yesterday, the 12th, is checked.
 
 39
-00:03:05,600 --> 00:03:09,074
-HD means the dose was held. See the nurse notes.
+00:02:58,100 --> 00:03:02,055
+The patient took it on every date. So the patient is adherent.
 
 40
-00:03:09,600 --> 00:03:14,483
-NG means the parameters were out of range, so the medication wasn't given.
+00:03:05,933 --> 00:03:09,532
+When a day isn't checked, find out why the dose wasn't given.
 
 41
-00:03:15,667 --> 00:03:16,499
-For example,
+00:03:10,433 --> 00:03:14,578
+The Chart Codes table, at the end of the report, explains each code.
 
 42
-00:03:16,539 --> 00:03:22,824
-a blood pressure medication like losartan is held when the patient's blood pressure is too low.
+00:03:16,766 --> 00:03:20,261
+R means refused: the patient refused that dose.
 
 43
-00:03:25,567 --> 00:03:30,264
-HO means hospitalized, and AW means away from the center.
+00:03:22,433 --> 00:03:25,907
+HD means the dose was held. See the nurse notes.
 
 44
-00:03:31,567 --> 00:03:36,751
-This patient took rosuvastatin on every date, so there are no adherence issues.
+00:03:26,433 --> 00:03:31,316
+NG means the parameters were out of range, so the medication wasn't given.
 
 45
-00:03:39,133 --> 00:03:44,091
-Under Medication Adherence, write: patient is adherent to medications.
+00:03:32,500 --> 00:03:33,332
+For example,
 
 46
-00:03:45,767 --> 00:03:49,290
-If you find refusals, the patient is non-adherent.
+00:03:33,372 --> 00:03:39,657
+a blood pressure medication like losartan is held when the patient's blood pressure is too low.
 
 47
-00:03:53,633 --> 00:03:57,230
-Write which medication was refused, and on which dates.
+00:03:42,400 --> 00:03:47,097
+HO means hospitalized, and AW means away from the center.
 
 48
-00:03:58,367 --> 00:04:01,741
-If a dose was held because the parameters were out of range,
+00:03:48,400 --> 00:03:53,584
+This patient took rosuvastatin on every date, so there are no adherence issues.
 
 49
-00:04:01,781 --> 00:04:03,778
-the patient is still adherent.
+00:03:55,966 --> 00:04:00,924
+Under Medication Adherence, write: patient is adherent to medications.
 
 50
-00:04:09,167 --> 00:04:12,024
-Write that the medication wasn't taken on those dates,
+00:04:02,717 --> 00:04:06,991
+If the record shows a refusal, or the patient spat the medication out,
 
 51
-00:04:12,064 --> 00:04:14,907
-because the parameters were out of range.
+00:04:07,251 --> 00:04:10,210
+the patient is not adherent, and the note says why:
 
 52
-00:04:17,800 --> 00:04:21,957
-A scheduled day with no check mark and no code is a blank day.
+00:04:10,470 --> 00:04:14,502
+not adherent due to refusal, or spitting out, of medications,
 
 53
-00:04:22,007 --> 00:04:25,706
-Here, Wednesday the 18th is blank because it hasn't happened yet.
+00:04:14,762 --> 00:04:18,129
+followed by the date, or by “on multiple occasions.”
 
 54
-00:04:25,746 --> 00:04:29,685
-Inside your 30 days, a blank day needs checking.
+00:04:19,517 --> 00:04:23,221
+A dose missed for any other reason keeps the patient adherent.
 
 55
-00:04:29,735 --> 00:04:32,832
-A blank day is a documentation error. But first,
+00:04:23,481 --> 00:04:27,427
+That covers a hospitalization, a leave of absence, or LOA,
 
 56
-00:04:32,872 --> 00:04:36,577
-check whether the patient was in the facility that day.
+00:04:27,687 --> 00:04:31,063
+and doses that were held, including held per parameters.
 
 57
-00:04:36,633 --> 00:04:40,757
-The patient may have been in the hospital, or on a leave of absence.
+00:04:31,323 --> 00:04:35,664
+It also covers doses that were not required, nausea or vomiting,
 
 58
-00:04:43,200 --> 00:04:44,786
-For the rest of your 30 days,
+00:04:35,924 --> 00:04:38,296
+a sleeping patient, or a late entry.
 
 59
-00:04:44,826 --> 00:04:48,346
-run the report again, with the month set to October.
+00:04:38,556 --> 00:04:42,797
+The note names the reason: the patient is adherent to his medication,
 
 60
-00:04:51,141 --> 00:04:52,678
-Click Run Report.
+00:04:43,057 --> 00:04:46,863
+despite that reason, on that date, or on multiple occasions.
 
 61
-00:04:55,033 --> 00:04:59,435
-Search for rosuvastatin, and check October 13 to 31.
+00:04:48,300 --> 00:04:52,457
+A scheduled day with no check mark and no code is a blank day.
 
 62
-00:05:02,700 --> 00:05:07,597
-Every day is checked. There are no adherence issues, so the patient is adherent.
+00:04:52,507 --> 00:04:56,206
+Here, Wednesday the 18th is blank because it hasn't happened yet.
 
 63
-00:05:09,067 --> 00:05:11,645
-Here is every scenario you can find in the record,
+00:04:56,246 --> 00:05:00,185
+Inside your 30 days, a blank day needs checking.
 
 64
-00:05:11,685 --> 00:05:14,098
-and what you document for each.
+00:05:00,450 --> 00:05:03,619
+First, check whether the patient was in the facility that day.
 
 65
-00:05:14,148 --> 00:05:19,277
-The patient took the medication on every relevant date: the patient is adherent.
+00:05:05,033 --> 00:05:09,157
+The patient may have been in the hospital, or on a leave of absence.
 
 66
-00:05:19,327 --> 00:05:22,547
-Refusals, marked R: the patient is non-adherent.
+00:05:10,017 --> 00:05:13,677
+If the patient was away, that's your reason, and you document it.
 
 67
-00:05:22,587 --> 00:05:27,155
-Document which medication was refused, and on which dates.
+00:05:13,937 --> 00:05:17,548
+But a scheduled dose can stay empty with no explanation,
 
 68
-00:05:27,205 --> 00:05:30,910
-Held per parameters, marked NG: the patient is adherent,
+00:05:17,808 --> 00:05:20,096
+or carry an X on a day it was due.
 
 69
-00:05:30,950 --> 00:05:35,629
-despite missing those doses, because the parameters were out of range.
+00:05:20,356 --> 00:05:24,419
+The patient is still adherent, and the note points out the missing information.
 
 70
-00:05:35,679 --> 00:05:39,898
-Blank days while the patient was hospitalized, or out of the facility:
+00:05:24,679 --> 00:05:26,877
+For one or two days, it gives the dates.
 
 71
-00:05:39,938 --> 00:05:44,424
-adherent. The doses were missed because the patient was away.
+00:05:27,137 --> 00:05:30,385
+For more than two days, it says “on multiple occasions.”
 
 72
-00:05:44,474 --> 00:05:47,146
-Blank days while the patient was in the facility:
+00:05:30,645 --> 00:05:32,540
+And if the record is totally blank,
 
 73
-00:05:47,186 --> 00:05:51,867
-still adherent, but mark the blank days as a documentation error.
+00:05:32,800 --> 00:05:36,554
+the note says only: no adherence information documented.
 
 74
-00:05:51,917 --> 00:05:53,505
-Marked X: find out why.
+00:05:38,267 --> 00:05:39,853
+For the rest of your 30 days,
 
 75
-00:05:53,545 --> 00:05:58,680
-Check whether the medication was prescribed on those dates, or what else happened.
+00:05:39,893 --> 00:05:43,413
+run the report again, with the month set to October.
 
 76
-00:06:03,000 --> 00:06:07,499
-To check whether the patient was out of the facility, use the progress notes.
+00:05:46,208 --> 00:05:47,745
+Click Run Report.
 
 77
-00:06:08,438 --> 00:06:11,565
-Everything that happens to the patient is documented there.
+00:05:50,100 --> 00:05:54,502
+Search for rosuvastatin, and check October 13 to 31.
 
 78
-00:06:11,605 --> 00:06:13,884
-Open the Prog Notes tab.
+00:05:57,767 --> 00:06:02,664
+Every day is checked. There are no adherence issues, so the patient is adherent.
 
 79
-00:06:18,733 --> 00:06:22,045
-Make sure Display eMAR Progress Notes is checked,
+00:06:04,117 --> 00:06:07,953
+As-needed medications, or PRN, have no fixed schedule.
 
 80
-00:06:22,085 --> 00:06:25,761
-so notes about medication administration show.
+00:06:08,213 --> 00:06:13,499
+Albuterol is one example. Its boxes are empty, so no dose was given.
 
 81
-00:06:27,141 --> 00:06:31,197
-Click View All. Stay on Progress Notes, not Practitioner Notes.
+00:06:14,883 --> 00:06:19,744
+When a PRN medication was never given, or is marked X, the note says:
 
 82
-00:06:35,911 --> 00:06:39,079
-You can filter the notes by date. Click Custom.
+00:06:20,004 --> 00:06:24,096
+as-needed medication not utilized during the review period.
 
 83
-00:06:43,933 --> 00:06:49,649
-Set the effective date range to your 30 days: October 13 to today. Then save.
+00:06:24,356 --> 00:06:28,180
+If it was given at least once, the patient is treated as adherent.
 
 84
-00:06:53,067 --> 00:06:55,763
-Now search the notes for hospitalization.
+00:06:29,583 --> 00:06:33,014
+So here is everything you can find, and what you document.
 
 85
-00:06:57,967 --> 00:07:01,422
-This fall risk evaluation from October 21 says:
+00:06:33,274 --> 00:06:36,918
+Given on every relevant date: the patient is adherent.
 
 86
-00:07:01,462 --> 00:07:06,256
-recent hospitalization history in the last 30 days, no.
+00:06:37,178 --> 00:06:40,727
+Scenario A, refusal or spitting out: not adherent.
 
 87
-00:07:07,200 --> 00:07:10,186
-Search for refusals too. Here, there are none.
+00:06:40,987 --> 00:06:45,648
+Scenario B, missed for any other reason: adherent, despite that reason.
 
 88
-00:07:12,701 --> 00:07:15,209
-To confirm, open the Census tab.
+00:06:45,908 --> 00:06:50,527
+Scenario C, a PRN medication never given: not utilized.
 
 89
-00:07:16,867 --> 00:07:20,245
-It lists the patient's status over time. Since July 1,
+00:06:50,787 --> 00:06:55,079
+Scenario D, a scheduled medication left empty or marked X:
 
 90
-00:07:20,285 --> 00:07:23,510
-the patient has been active in the facility.
+00:06:55,339 --> 00:06:58,827
+adherent, despite no adherence information documented.
 
 91
-00:07:26,233 --> 00:07:29,059
-A hospital stay shows up as its own row.
+00:07:00,217 --> 00:07:02,652
+A few rules keep the wording consistent.
 
 92
-00:07:29,109 --> 00:07:35,742
-Here, on June 10, 2026, the patient went to the hospital for less than 24 hours,
+00:07:02,912 --> 00:07:08,038
+A single incident gets its date. More than one becomes “on multiple occasions.”
 
 93
-00:07:35,782 --> 00:07:37,837
-and was back the same day.
+00:07:08,298 --> 00:07:11,772
+When there's more than one reason, the note includes all of them:
 
 94
-00:07:37,900 --> 00:07:42,127
-A leave of absence, like this therapeutic leave, shows up here too.
+00:07:12,032 --> 00:07:17,215
+for example, hospitalized on one date, and on LOA on multiple occasions.
 
 95
-00:07:42,177 --> 00:07:45,131
-That's everything you check for medication adherence.
+00:07:17,475 --> 00:07:22,175
+When a refusal appears with other entries, only the refusal is documented.
 
 96
-00:07:50,267 --> 00:07:53,338
-To recap: check only the CCM medications,
+00:07:22,435 --> 00:07:26,186
+The code table in the MAR gives the meaning of each code.
 
 97
-00:07:53,378 --> 00:07:58,154
-for exactly 30 days, in the November and October reports.
+00:07:26,446 --> 00:07:30,344
+Several medications with the same adherence status go together.
 
 98
-00:07:58,204 --> 00:08:01,446
-Given on every date: the patient is adherent.
+00:07:30,604 --> 00:07:34,842
+If their statuses differ, each medication is documented separately.
 
 99
-00:08:01,496 --> 00:08:05,596
-Refused: non-adherent. Name the medication and the dates.
+00:07:37,567 --> 00:07:42,066
+To check whether the patient was out of the facility, use the progress notes.
 
 100
-00:08:05,646 --> 00:08:09,214
-Held because the parameters were out of range: adherent.
+00:07:43,005 --> 00:07:46,132
+Everything that happens to the patient is documented there.
 
 101
-00:08:09,264 --> 00:08:12,974
-Blank while the patient was out of the facility: adherent.
+00:07:46,172 --> 00:07:48,451
+Open the Prog Notes tab.
 
 102
-00:08:13,024 --> 00:08:15,998
-Blank while the patient was in the facility: adherent,
+00:07:53,300 --> 00:07:56,612
+Make sure Display eMAR Progress Notes is checked,
 
 103
-00:08:16,038 --> 00:08:19,823
-with the blank days marked as a documentation error.
+00:07:56,652 --> 00:08:00,328
+so notes about medication administration show.
 
 104
-00:08:19,873 --> 00:08:23,703
-Marked X: find out why, starting with the order's dates.
+00:08:01,708 --> 00:08:05,764
+Click View All. Stay on Progress Notes, not Practitioner Notes.
 
 105
-00:08:23,753 --> 00:08:25,076
-And use the progress notes
+00:08:10,478 --> 00:08:13,646
+You can filter the notes by date. Click Custom.
 
 106
-00:08:25,116 --> 00:08:29,152
-and the census to confirm hospital stays and refusals.
+00:08:18,500 --> 00:08:24,216
+Set the effective date range to your 30 days: October 13 to today. Then save.
 
 107
-00:08:31,300 --> 00:08:33,936
-Next, you document lab and vital trends,
+00:08:27,634 --> 00:08:30,330
+Now search the notes for hospitalization.
 
 108
-00:08:33,976 --> 00:08:37,215
-gaps in care, risk factors and symptoms.
+00:08:32,534 --> 00:08:35,989
+This fall risk evaluation from October 21 says:
+
+109
+00:08:36,029 --> 00:08:40,823
+recent hospitalization history in the last 30 days, no.
+
+110
+00:08:41,767 --> 00:08:44,753
+Search for refusals too. Here, there are none.
+
+111
+00:08:45,717 --> 00:08:50,284
+The notes also explain entries like “held by nurse, check progress notes.”
+
+112
+00:08:50,544 --> 00:08:53,267
+Search for that date, or for the medication name.
+
+113
+00:08:53,527 --> 00:08:56,561
+If you find a reason, apply the matching scenario.
+
+114
+00:08:56,821 --> 00:08:59,541
+If there's no reason, disregard that entry,
+
+115
+00:08:59,801 --> 00:09:03,230
+and base your comment on the other available information.
+
+116
+00:09:04,768 --> 00:09:07,276
+To confirm, open the Census tab.
+
+117
+00:09:08,934 --> 00:09:12,312
+It lists the patient's status over time. Since July 1,
+
+118
+00:09:12,352 --> 00:09:15,577
+the patient has been active in the facility.
+
+119
+00:09:18,300 --> 00:09:21,126
+A hospital stay shows up as its own row.
+
+120
+00:09:21,176 --> 00:09:27,809
+Here, on June 10, 2026, the patient went to the hospital for less than 24 hours,
+
+121
+00:09:27,849 --> 00:09:29,904
+and was back the same day.
+
+122
+00:09:29,967 --> 00:09:34,194
+A leave of absence, like this therapeutic leave, shows up here too.
+
+123
+00:09:34,244 --> 00:09:37,198
+That's everything you check for medication adherence.
+
+124
+00:09:42,483 --> 00:09:47,657
+To recap: check only the CCM medications, for exactly 30 days.
+
+125
+00:09:47,917 --> 00:09:50,476
+Refused, or spat out: not adherent.
+
+126
+00:09:50,736 --> 00:09:54,359
+Missed for any other reason: adherent, despite that reason.
+
+127
+00:09:54,619 --> 00:09:59,696
+Scheduled, but empty or marked X: no adherence information documented.
+
+128
+00:09:59,956 --> 00:10:04,322
+PRN and never given: not utilized during the review period.
+
+129
+00:10:04,582 --> 00:10:08,809
+One incident gets a date. More than one: on multiple occasions.
+
+130
+00:10:09,069 --> 00:10:13,150
+Different statuses mean each medication is documented separately.
+
+131
+00:10:13,410 --> 00:10:18,561
+And the progress notes and census explain refusals, held doses and time away.
+
+132
+00:10:20,330 --> 00:10:24,046
+Next, we document the patient's lifestyle modifications.
