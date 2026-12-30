@@ -245,7 +245,7 @@ function seededOrder(seed, n) {
 function shell(inner, active) {
   const tab = (k, href, icon, label, extra = '') => `<a href="${href}" title="${label}" class="${active === k ? 'on' : ''}"><i class="ph-duotone ${icon}"></i>${label}${extra}</a>`;
   return `<header class="top">
-    <a href="#/" class="brand"><img src="logo-light.svg" alt="Innovative"><span><small>Chronic Care Management</small><b>BrightWell Training</b></span></a>
+    <a href="#/" class="brand"><img src="logo-light.svg" alt="Innovative"><span><small>Principal Care Management (PCM)</small><b>BrightWell Training</b></span></a>
     <nav class="tabs">
       ${tab('home', '#/', 'ph-graduation-cap', 'My training')}
       ${tab('ref', '#/ref', 'ph-books', 'Reference')}
@@ -270,7 +270,7 @@ function renderLogin() {
   $app.innerHTML = `<div class="login">
     <div class="login-in">
       <img src="logo.svg" class="login-logo" alt="Innovative">
-      <p class="kicker">Chronic Care Management · Medical Scribe program</p>
+      <p class="kicker">Principal Care Management (PCM) · Medical Scribe program</p>
       <h1>BrightWell Training</h1>
       <form id="loginF" class="form">
         <label>Username<input name="u" autocomplete="username" required autofocus></label>

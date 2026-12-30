@@ -28,7 +28,7 @@ i[class*="ph-"]{line-height:1}
 .brand{display:flex;align-items:center;gap:16px;text-decoration:none;color:#fff} .brand:hover{color:#fff}
 .brand img{height:34px;width:auto}
 .brand span{display:flex;flex-direction:column;line-height:1.15}
-.brand small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan2);font-weight:600}
+.brand small{font-size:11px;letter-spacing:.05em;white-space:nowrap;text-transform:uppercase;color:var(--cyan2);font-weight:600}
 .brand b{font-size:22px}
 .tabs{display:flex;gap:4px;flex:1}
 .tabs{flex-wrap:nowrap;min-width:0;overflow-x:auto;scrollbar-width:none} .tabs::-webkit-scrollbar{display:none} .tabs a{white-space:nowrap;flex:none}

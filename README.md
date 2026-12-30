@@ -41,9 +41,9 @@ You already have the project `hkazorugtrnqppxyeatj`.
 | 2.3.2 Medication Adherence | `m2-pn-adherence.mp4` |
 | 2.3.3 Lifestyle Modifications | `m2-pn-lifestyle.mp4` |
 | 2.3.4 Trending of Labs and Vitals | `m2-pn-labs-vitals.mp4` |
-| 2.3.5 Risk Factors, Complications, Symptoms and Falls | `m2-pn-risks.mp4` |
-| 2.3.6 Provider Visits, Hospitalizations / ER Visits, Referrals | `m2-pn-visits.mp4` |
-| 2.3.7 Medication Changes and Escalations | `m2-pn-changes.mp4` |
+| 2.3.5 Gaps in Care and Complications | `m2-pn-risks.mp4` |
+| 2.3.6 Falls and Provider Visits | `m2-pn-visits.mp4` |
+| 2.3.7 Hospitalizations, Referrals and Escalation | `m2-pn-changes.mp4` |
 | 2.4 Submit the Complete Problem Note | no video |
 | 3.1 Creating a Patient Profile | `m4-create-profile.mp4` |
 | 3.2.1 Enrollment and Consent | `m4-enrollment-consent.mp4` |
