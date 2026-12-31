@@ -78,21 +78,41 @@ const api = {
   },
   async team() {
     if (DEMO) { const us = db.get().users.filter(u => u !== 'admin');
-      return { profiles: us.map(u => ({ id: 'demo-' + u, username: u })), progress: us.flatMap(u => Object.values(JSON.parse(localStorage.getItem('bw-demo-prog-' + u) || '{}')).map(r => ({ ...r, user_id: 'demo-' + u }))) }; }
+      return { profiles: us.map(u => ({ id: 'demo-' + u, username: u, full_name: (db.get().names || {})[u] || null, group_id: (db.get().ugroup || {})[u] || null })), progress: us.flatMap(u => Object.values(JSON.parse(localStorage.getItem('bw-demo-prog-' + u) || '{}')).map(r => ({ ...r, user_id: 'demo-' + u }))) }; }
     const [a, b] = await Promise.all([sb.from('profiles').select('*').order('username'), sb.from('progress').select('*')]);
     return { profiles: (a.data || []).filter(p => !p.is_admin), progress: b.data || [] };
   },
   // accounts (trainers only — the database functions check this too)
   async accounts() {
-    if (DEMO) return db.get().users.map(u => ({ id: 'demo-' + u, username: u, full_name: (db.get().names || {})[u] || null, is_admin: u === 'admin' }));
+    if (DEMO) { const d = db.get(); return d.users.map(u => ({ id: 'demo-' + u, username: u, full_name: (d.names || {})[u] || null, is_admin: u === 'admin', group_id: (d.ugroup || {})[u] || null })); }
     const { data, error } = await sb.from('profiles').select('*').order('username');
     if (error) throw error; return data;
   },
   async createUser({ username, password, full_name, is_admin }) {
     username = username.trim().toLowerCase();
-    if (DEMO) return db.mut(d => { if (d.users.includes(username)) throw new Error(`The username "${username}" is already taken.`); d.users.push(username); (d.names ||= {})[username] = full_name || null; });
-    const { error } = await sb.rpc('admin_create_user', { p_username: username, p_password: password, p_full_name: full_name || null, p_is_admin: !!is_admin, p_domain: C.USERNAME_DOMAIN });
+    if (DEMO) return db.mut(d => { if (d.users.includes(username)) throw new Error(`The username "${username}" is already taken.`); d.users.push(username); (d.names ||= {})[username] = full_name || null; return 'demo-' + username; });
+    const { data, error } = await sb.rpc('admin_create_user', { p_username: username, p_password: password, p_full_name: full_name || null, p_is_admin: !!is_admin, p_domain: C.USERNAME_DOMAIN });
     if (error) throw new Error(/function .* does not exist|schema cache/i.test(error.message) ? 'Account creation is not set up yet: run the latest supabase-setup.sql in Supabase (SQL Editor) once.' : error.message);
+    return data;
+  },
+  // training groups (batches)
+  async groups() {
+    if (DEMO) return db.get().groups || [];
+    return chk(await sb.from('groups').select('*').order('created_at', { ascending: false })) || [];
+  },
+  async addGroup(g) {
+    if (DEMO) return db.mut(d => { if ((d.groups ||= []).some(x => x.name === g.name)) throw new Error('A group with that name already exists.'); d.groups.unshift({ ...g, id: uid(), created_at: now() }); });
+    const { error } = await sb.from('groups').insert(g);
+    if (error) throw new Error(/duplicate|unique/i.test(error.message) ? 'A group with that name already exists.' : /relation .* does not exist|schema cache/i.test(error.message) ? 'Groups are not set up yet: run the latest supabase-setup.sql in Supabase (SQL Editor) once.' : error.message);
+  },
+  async delGroup(id) {
+    if (DEMO) return db.mut(d => { d.groups = (d.groups || []).filter(g => g.id !== id); for (const u in d.ugroup || {}) if (d.ugroup[u] === id) delete d.ugroup[u]; d.meetings = d.meetings.filter(m => m.group_id !== id); });
+    chk(await sb.from('groups').delete().eq('id', id), 'Could not delete the group.');
+  },
+  async setGroup(ids, groupId) {
+    if (DEMO) return db.mut(d => { d.ugroup ||= {}; ids.forEach(id => { const u = id.replace(/^demo-/, ''); if (groupId) d.ugroup[u] = groupId; else delete d.ugroup[u]; }); });
+    const { error } = await sb.from('profiles').update({ group_id: groupId || null }).in('id', ids);
+    if (error) throw error;
   },
   async resetPassword(id, password) {
     if (DEMO) return;
@@ -135,7 +155,7 @@ const api = {
   },
   // live sessions
   async meetings() {
-    if (DEMO) return db.get().meetings.sort((a, b) => a.starts_at.localeCompare(b.starts_at));
+    if (DEMO) { const d = db.get(), mine = (d.ugroup || {})[user.username]; return d.meetings.filter(m => profile?.is_admin || !m.group_id || m.group_id === mine).sort((a, b) => a.starts_at.localeCompare(b.starts_at)); }
     return chk(await sb.from('meetings').select('*').order('starts_at')) || [];
   },
   async addMeeting(m) {
@@ -309,10 +329,10 @@ function renderLogin() {
 }
 
 /* ---------- home ---------- */
-function meetCard(m, admin) {
+function meetCard(m, admin, groups = []) {
   const past = new Date(m.starts_at) < Date.now() - 2 * 3600e3;
   return `<div class="meet ${past ? 'past' : ''}"><div class="meet-when"><b>${new Date(m.starts_at).toLocaleDateString(undefined, { day: 'numeric' })}</b><small>${new Date(m.starts_at).toLocaleDateString(undefined, { month: 'short' })}</small></div>
-    <div class="meet-t"><b>${esc(m.title)}</b><span class="muted small">${fmtDT(m.starts_at)}</span></div>
+    <div class="meet-t"><b>${esc(m.title)}</b><span class="muted small">${fmtDT(m.starts_at)}${admin ? ` · <span class="chip ${m.group_id ? 'ok' : ''}">${m.group_id ? esc(groups.find(g => g.id === m.group_id)?.name || 'One group') : 'All trainees'}</span>` : ''}</span></div>
     <div class="row">${past ? '<span class="muted small">Ended</span>' : `<a class="btn primary sm" href="${esc(m.url)}" target="_blank" rel="noopener"><i class="ph-duotone ph-video-camera"></i>Join</a>`}
     ${admin ? `<button class="btn ghost sm" data-act="delmeet" data-id="${esc(m.id)}">Remove</button>` : ''}</div></div>`;
 }
@@ -366,7 +386,9 @@ async function renderQA() {
 
 /* ---------- live sessions ---------- */
 async function renderLive() {
-  const ms = await api.meetings(), admin = profile.is_admin;
+  const admin = profile.is_admin, [ms, groups] = await Promise.all([api.meetings(), admin ? api.groups() : []]);
+  const preG = sessionStorage.getItem('bw-meet-g') || ''; sessionStorage.removeItem('bw-meet-g');
+  const card = m => meetCard(m, admin, groups);
   const up = ms.filter(m => new Date(m.starts_at) > Date.now() - 2 * 3600e3), past = ms.filter(m => !up.includes(m)).reverse().slice(0, 5);
   $app.innerHTML = shell(`<div class="page">
     <section class="hero"><p class="kicker">Google Meet</p><h1>Live sessions</h1></section>
@@ -375,10 +397,11 @@ async function renderLive() {
       <p class="muted small">1. <a href="https://calendar.google.com/calendar/r/eventedit" target="_blank" rel="noopener">Create the event in Google Calendar</a> and click “Add Google Meet video conferencing”. 2. Copy the Meet link and paste it below. Trainees see it here and get a notification.</p>
       <div class="meet-fields"><label>Title<input name="title" required placeholder="Weekly Q&amp;A call"></label>
       <label>Date and time<input name="at" type="datetime-local" required></label>
-      <label>Google Meet link<input name="url" type="url" required placeholder="https://meet.google.com/…"></label></div>
-      <button class="btn primary" type="submit">Publish to trainees</button></form>` : ''}
-    <section class="meet-list"><h2>Upcoming</h2>${up.map(m => meetCard(m, admin)).join('') || '<p class="muted">No sessions scheduled.</p>'}</section>
-    ${past.length ? `<section class="meet-list"><h2>Past</h2>${past.map(m => meetCard(m, admin)).join('')}</section>` : ''}
+      <label>Google Meet link<input name="url" type="url" required placeholder="https://meet.google.com/…"></label>
+      <label>Who is it for?<select name="g">${gOptions(groups, preG, 'All trainees')}</select></label></div>
+      <button class="btn primary" type="submit">Publish</button><p class="muted small">Only the chosen trainees see the session and get the notification.</p></form>` : ''}
+    <section class="meet-list"><h2>Upcoming</h2>${up.map(card).join('') || '<p class="muted">No sessions scheduled.</p>'}</section>
+    ${past.length ? `<section class="meet-list"><h2>Past</h2>${past.map(card).join('')}</section>` : ''}
   </div>`, 'live');
   if (!admin && NOTIF.meet.length) { localStorage.setItem(seenMeetKey(), now()); NOTIF.meet = []; loadNotifs(); }
 }
@@ -495,98 +518,257 @@ function mountVideo(s) {
 }
 
 /* ---------- team (trainer) ---------- */
-let teamCache = null;
+let teamCache = null, teamGid = '';
 const groupBy = progress => { const by = {}; progress.forEach(r => ((by[r.user_id] ||= {})[r.section_id] = r)); return by; };
-async function renderTeam() {
+const QUIZ_SECS = () => SECTIONS.filter(s => Array.isArray(s.quiz) && s.quiz.length);
+const TASK_SECS = () => SECTIONS.filter(s => s.task);
+const attemptsOf = r => r?.quiz_history?.length ? r.quiz_history : r?.quiz_answers ? [r.quiz_answers] : [];
+const wrongIdx = (s, a) => a ? s.quiz.map((q, i) => qRight(q, a.sel?.[i]) ? -1 : i).filter(i => i >= 0) : [];
+const avgOf = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+const pctTxt = v => v == null ? '—' : Math.round(v) + '%';
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const daysAgo = d => d ? (Date.now() - new Date(d).getTime()) / 864e5 : Infinity;
+const gOptions = (groups, sel, none = 'No group') => `<option value="">${none}</option>` + groups.map(g => `<option value="${esc(g.id)}" ${g.id === sel ? 'selected' : ''}>${esc(g.name)}</option>`).join('');
+function traineeRow(p, prog) {
+  const scores = Object.values(prog).map(r => r.quiz_score).filter(x => x != null);
+  return { p, prog, o: overall(prog), avg: avgOf(scores), last: Object.values(prog).map(r => r.updated_at).sort().pop(), next: SECTIONS.find(s => !isDone(s, prog)) };
+}
+const tip = t => `tabindex="0" data-tip="${esc(t)}"`;
+
+// charts (single series each: one colour, value labels, hover/focus tooltips; the table below is the full data view)
+function scoreHist(rows) {
+  const vals = rows.filter(r => r.avg != null);
+  if (!vals.length) return `<div class="chart"><h3>Score distribution</h3><p class="muted small">No assessments taken yet.</p></div>`;
+  const bins = [[0, 49], [50, 59], [60, 69], [70, 79], [80, 89], [90, 100]];
+  const data = bins.map(([lo, hi]) => { const who = vals.filter(r => Math.round(r.avg) >= lo && Math.round(r.avg) <= hi); return { lo, hi, n: who.length, who }; });
+  const max = Math.max(...data.map(d => d.n)), passAt = bins.findIndex(b => b[0] >= C.PASS_MARK);
+  return `<div class="chart"><h3>Score distribution</h3><p class="muted small">Trainees by average assessment score · ${plural(vals.length, 'trainee')} with scores</p>
+    <div class="hist">${passAt > 0 ? `<span class="ref-v" style="left:${passAt / bins.length * 100}%"><em>Pass ${C.PASS_MARK}%</em></span>` : ''}
+      ${data.map(d => `<div class="hcol" ${tip(`${d.lo}–${d.hi}%: ${plural(d.n, 'trainee')}${d.n ? ' — ' + d.who.map(r => r.p.full_name || r.p.username).join(', ') : ''}`)}><span class="v">${d.n || ''}</span><i style="height:${max ? d.n / max * 100 : 0}%"></i></div>`).join('')}</div>
+    <div class="hx">${data.map(d => `<span>${d.lo === 0 ? '<50' : d.lo + (d.hi === 100 ? '–100' : 's')}</span>`).join('')}</div></div>`;
+}
+function hbars(title, sub, items, ref) {
+  return `<div class="chart"><h3>${title}</h3>${sub ? `<p class="muted small">${sub}</p>` : ''}
+    <div class="hbars">${ref != null ? `<span class="ref-h" style="--x:${ref}"><em>Pass ${ref}%</em></span>` : ''}${items.map(it => `<div class="hb" ${tip(it.tip)}><span class="hb-l">${esc(it.label)}</span><span class="hb-t"><span class="hb-tr">${it.v == null ? '' : `<i style="width:${Math.max(it.v, 0.5)}%"></i>`}</span><b>${it.v == null ? '<span class="muted">not taken</span>' : Math.round(it.v) + '%'}</b></span></div>`).join('')}</div></div>`;
+}
+function groupCharts(rows, by) {
+  const members = rows.map(r => r.p);
+  const quiz = QUIZ_SECS().map(s => {
+    const rs = members.map(p => by[p.id]?.[s.id]).filter(r => r?.quiz_attempts);
+    const avg = avgOf(rs.map(r => r.quiz_score)), passed = rs.filter(r => r.quiz_passed).length, first = avgOf(rs.map(r => attemptsOf(r)[0]?.score).filter(x => x != null));
+    return { label: `${s.code} ${s.title}`, v: avg, tip: rs.length ? `${s.code} ${s.title} — average best score ${pctTxt(avg)} · first attempt ${pctTxt(first)} · ${passed} of ${rs.length} passed · ${(avgOf(rs.map(r => r.quiz_attempts)) || 0).toFixed(1)} attempts on average` : `${s.code} ${s.title} — nobody has taken it yet` };
+  });
+  const mods = MODS.map((m, i) => { const v = avgOf(rows.map(r => modPct(m, r.prog) * 100)); return { label: `${i + 1}. ${m.title}`, v, tip: `Module ${i + 1} ${m.title} — ${pctTxt(v)} complete on average · ${rows.filter(r => modPct(m, r.prog) === 1).length} of ${rows.length} finished` }; });
+  // most-missed questions, from each trainee's first attempt
+  const miss = [];
+  QUIZ_SECS().forEach(s => s.quiz.forEach((q, qi) => { let n = 0, w = 0, names = [];
+    members.forEach(p => { const a = attemptsOf(by[p.id]?.[s.id])[0]; if (!a) return; n++; if (!qRight(q, a.sel?.[qi])) { w++; names.push(p.full_name || p.username); } });
+    if (w) miss.push({ s, q, n, w, names }); }));
+  miss.sort((a, b) => b.w / b.n - a.w / a.n || b.w - a.w);
+  return `<div class="charts">
+    ${scoreHist(rows)}
+    ${hbars('Module completion', 'Average completion per module', mods)}
+    ${hbars('Assessment scores', 'Average best score per assessment · hover for first-attempt score and pass rate', quiz, C.PASS_MARK)}
+    <div class="chart"><h3>Most-missed questions</h3><p class="muted small">Share of trainees who got it wrong on their first attempt</p>
+      ${miss.length ? `<ol class="missed">${miss.slice(0, 6).map(m => `<li ${tip('Wrong: ' + m.names.join(', '))}><span class="mq"><b>${esc(m.q.q)}</b><small class="muted">${m.s.code} ${esc(m.s.title)} · correct: ${esc(qKey(m.q))}</small></span><span class="mp">${Math.round(m.w / m.n * 100)}%<small>${m.w} of ${m.n}</small></span></li>`).join('')}</ol>` : '<p class="muted small">No wrong answers yet.</p>'}</div>
+  </div>`;
+}
+
+async function renderTeam(gid = '') {
+  teamGid = gid;
   $app.innerHTML = shell(`<div class="page"><p class="muted">Loading team progress…</p></div>`, 'team');
-  const { profiles, progress } = teamCache = await api.team();
-  const by = groupBy(progress);
-  const rows = profiles.map(p => { const prog = by[p.id] || {}; const scores = Object.values(prog).map(r => r.quiz_score).filter(x => x != null);
-    const last = Object.values(prog).map(r => r.updated_at).sort().pop();
-    return { p, prog, o: overall(prog), avg: scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length) : null, last, next: SECTIONS.find(s => !isDone(s, prog)) }; });
+  const [{ profiles, progress }, groups] = await Promise.all([api.team(), api.groups()]);
+  const by = groupBy(progress), g = groups.find(x => x.id === gid);
+  const inG = p => !gid || (gid === 'none' ? !p.group_id : p.group_id === gid);
+  const members = profiles.filter(inG);
+  teamCache = { profiles, progress, groups, members };
+  const rows = members.map(p => traineeRow(p, by[p.id] || {}));
+  const gName = id => groups.find(x => x.id === id)?.name || '';
+  const chip = (id, label, n) => `<a class="gchip ${gid === id ? 'on' : ''}" href="#/team${id ? '/g/' + esc(id) : ''}">${esc(label)}<small>${n}</small></a>`;
+  const nNone = profiles.filter(p => !p.group_id).length;
+  const scored = rows.filter(r => r.avg != null);
+  const title = g ? g.name : gid === 'none' ? 'Trainees without a group' : 'All trainees';
   $app.innerHTML = shell(`<div class="page wide">
-    <section class="hero"><p class="kicker">Trainer view</p><h1>Team progress</h1>
-      <p class="muted">${rows.length} trainee${rows.length === 1 ? '' : 's'} · ${SECTIONS.length} sections across ${MODS.length} modules · click a trainee to see their submissions and send feedback</p>
-      <button class="btn ghost" data-act="csv"><i class="ph-duotone ph-download-simple"></i>Download detail (CSV)</button></section>
-    <div class="table-wrap"><table class="tbl"><thead><tr><th>Trainee</th>${MODS.map((m, i) => `<th title="${esc(m.title)}">M${i + 1}</th>`).join('')}<th>Overall</th><th>Avg score</th><th>Current section</th><th>Last active</th></tr></thead>
+    <section class="hero"><p class="kicker">Trainer view · Team progress</p><h1>${esc(title)}</h1>
+      <p class="muted">${g?.start_date ? `Started ${fmtDate(g.start_date)} · ` : ''}${plural(rows.length, 'trainee')} · click a trainee to see their submissions and wrong answers, and send feedback</p>
+      <div class="row">
+        <button class="btn ghost" data-act="csv"><i class="ph-duotone ph-download-simple"></i>Download detail (CSV)</button>
+        ${g ? `<a class="btn ghost" href="#/live" data-act="meetfor" data-g="${esc(g.id)}"><i class="ph-duotone ph-video-camera"></i>Schedule a live session for this group</a>` : ''}
+        <a class="btn ghost" href="#/users"><i class="ph-duotone ph-users-three"></i>Manage groups</a>
+      </div></section>
+    <nav class="gchips" aria-label="Groups">${chip('', 'All trainees', profiles.length)}${groups.map(x => chip(x.id, x.name, profiles.filter(p => p.group_id === x.id).length)).join('')}${groups.length && nNone ? chip('none', 'No group', nNone) : ''}</nav>
+    ${rows.length ? `<div class="stats">
+      <div class="stat"><small>Trainees</small><b>${rows.length}</b></div>
+      <div class="stat"><small>Average progress</small><b>${pctTxt(avgOf(rows.map(r => r.o * 100)))}</b></div>
+      <div class="stat"><small>Average score</small><b>${pctTxt(avgOf(scored.map(r => r.avg)))}</b></div>
+      <div class="stat"><small>Finished the program</small><b>${rows.filter(r => !r.next).length}</b></div>
+      <div class="stat"><small>Inactive 7+ days</small><b>${rows.filter(r => r.next && daysAgo(r.last) > 7).length}</b></div>
+    </div>
+    ${groupCharts(rows, by)}` : ''}
+    <div class="table-wrap"><table class="tbl"><thead><tr><th>Trainee</th>${gid ? '' : '<th>Group</th>'}${MODS.map((m, i) => `<th title="${esc(m.title)}">M${i + 1}</th>`).join('')}<th>Overall</th><th>Avg score</th><th>Current section</th><th>Last active</th></tr></thead>
     <tbody>${rows.map(r => `<tr class="click" data-href="#/team/${esc(r.p.id)}"><td><a href="#/team/${esc(r.p.id)}"><b>${esc(r.p.full_name || r.p.username)}</b></a><small>${esc(r.p.username)}</small></td>
+      ${gid ? '' : `<td>${esc(gName(r.p.group_id)) || '<span class="muted">—</span>'}</td>`}
       ${MODS.map(m => { const v = modPct(m, r.prog); return `<td class="pc ${v === 1 ? 'full' : ''}">${Math.round(v * 100)}%</td>`; }).join('')}
-      <td class="ov">${meter(r.o)}<span>${Math.round(r.o * 100)}%</span></td><td>${r.avg == null ? '—' : r.avg + '%'}</td>
-      <td>${r.next ? `${r.next.code} ${esc(r.next.title)}` : 'Finished'}</td><td>${fmtDate(r.last)}</td></tr>`).join('') || `<tr><td colspan="${MODS.length + 5}" class="muted">No trainee accounts yet. Create them in the <a href="#/users">Accounts</a> tab.</td></tr>`}</tbody></table></div>
+      <td class="ov">${meter(r.o)}<span>${Math.round(r.o * 100)}%</span></td><td>${pctTxt(r.avg)}</td>
+      <td>${r.next ? `${r.next.code} ${esc(r.next.title)}` : 'Finished'}</td><td>${fmtDate(r.last)}</td></tr>`).join('') || `<tr><td colspan="${MODS.length + 6}" class="muted">${profiles.length ? 'Nobody in this group yet. Add people in the <a href="#/users">Accounts</a> tab.' : 'No trainee accounts yet. Create them in the <a href="#/users">Accounts</a> tab.'}</td></tr>`}</tbody></table></div>
   </div>`, 'team');
 }
 
 async function renderTrainee(id) {
   $app.innerHTML = shell(`<div class="page"><p class="muted">Loading…</p></div>`, 'team');
-  if (!teamCache) teamCache = await api.team();
+  if (!teamCache) { const [t, groups] = await Promise.all([api.team(), api.groups()]); teamCache = { ...t, groups, members: t.profiles }; }
+  const back = `<a href="#/team${teamGid ? '/g/' + esc(teamGid) : ''}" class="back"><i class="ph-bold ph-arrow-left"></i>Team progress</a>`;
   const p = teamCache.profiles.find(x => x.id === id);
-  if (!p) { $app.innerHTML = shell(`<div class="page"><a href="#/team" class="back"><i class="ph-bold ph-arrow-left"></i>Team progress</a><p class="muted">Trainee not found.</p></div>`, 'team'); return; }
-  const prog = groupBy(teamCache.progress)[id] || {}, fbs = await api.feedback(id);
+  if (!p) { $app.innerHTML = shell(`<div class="page">${back}<p class="muted">Trainee not found.</p></div>`, 'team'); return; }
+  const prog = groupBy(teamCache.progress)[id] || {}, fbs = await api.feedback(id), r0 = traineeRow(p, prog);
+  const grp = teamCache.groups.find(g => g.id === p.group_id);
+  const ansLine = (q, i, sel) => { const ok = qRight(q, sel); return `<li class="${ok ? 'right' : 'wrong'}"><b><span class="qn">Q${i + 1}.</span> ${esc(q.q)}</b>
+    <span class="${ok ? 'a-ok' : 'a-no'}"><i class="ph-bold ${ok ? 'ph-check' : 'ph-x'}"></i>${ok ? '' : 'Answered: '}${esc(sel == null ? 'no answer' : qShow(q, sel))}</span>${ok ? '' : `<span class="a-ok"><i class="ph-bold ph-check"></i>Correct: ${esc(qKey(q))}</span>`}</li>`; };
   const sub = s => {
     const r = prog[s.id] || {}, st = stateOf(s, prog), f = fbs.filter(x => x.section_id === s.id);
-    const parts = [];
-    if (hasVid(s)) parts.push(`<p class="sub-line"><i class="ph-duotone ph-play-circle"></i>Video: ${r.video_done ? 'watched' : (r.video_pct || 0) + '%'}</p>`);
-    if (s.quiz) { const a = r.quiz_answers;
-      parts.push(`<div class="sub-block"><p class="sub-line"><i class="ph-duotone ph-list-checks"></i>Assessment: ${r.quiz_attempts ? `best ${r.quiz_score}% · ${r.quiz_passed ? 'passed' : 'not passed'} · ${r.quiz_attempts} attempt${r.quiz_attempts === 1 ? '' : 's'}` : 'not attempted'}</p>
-        ${a ? `<details><summary>Last attempt · ${a.score}% · ${fmtDate(a.at)}</summary><ol class="ans">${s.quiz.map((q, i) => { const ok = qRight(q, a.sel[i]); return `<li class="${ok ? 'right' : 'wrong'}"><b>${esc(q.q)}</b><span><i class="ph-bold ${ok ? 'ph-check' : 'ph-x'}"></i>${esc(qShow(q, a.sel[i]))}</span>${ok ? '' : `<small>Correct: ${esc(qKey(q))}</small>`}</li>`; }).join('')}</ol></details>` : ''}</div>`); }
-    if (s.task) { const t = s.task;
-      parts.push(`<div class="sub-block"><p class="sub-line"><i class="ph-duotone ph-clipboard-text"></i>Assignment: ${r.task_done ? (t.kind === 'text' ? 'submitted' : 'ticked completed') : 'not done'}${r.task_done ? ' · ' + fmtDate(r.updated_at) : ''}</p>
+    const parts = []; let nWrong = 0, hasSub = false;
+    if (hasVid(s)) parts.push(`<p class="sub-line"><i class="ph-duotone ph-play-circle"></i>Video: ${r.video_done ? 'watched' : (r.video_pct || 0) + '% watched'}</p>`);
+    if (s.quiz) {
+      const att = attemptsOf(r), last = att[att.length - 1], wrong = wrongIdx(s, last); nWrong = last ? wrong.length : 0;
+      parts.push(`<div class="sub-block"><p class="sub-line"><i class="ph-duotone ph-list-checks"></i><b>Assessment:</b> ${r.quiz_attempts ? `best ${r.quiz_score}% · ${r.quiz_passed ? '<span class="okt">passed</span>' : '<span class="not">not passed</span>'} · ${plural(r.quiz_attempts, 'attempt')}${att.length > 1 ? ` · first attempt ${att[0].score}%` : ''}` : 'not attempted'}</p>
+        ${last ? `<div class="attempt"><p class="att-h">Latest attempt · ${last.score}% · ${fmtDT(last.at)} · ${wrong.length ? `<span class="not">${plural(wrong.length, 'wrong answer')}</span>` : '<span class="okt">all correct</span>'}</p>
+          ${wrong.length ? `<ol class="ans">${wrong.map(i => ansLine(s.quiz[i], i, last.sel[i])).join('')}</ol>` : ''}
+          <details class="more"><summary>Show all ${s.quiz.length} questions from this attempt</summary><ol class="ans">${s.quiz.map((q, i) => ansLine(q, i, last.sel?.[i])).join('')}</ol></details></div>
+          ${att.length > 1 ? `<details class="more"><summary>Earlier attempts (${att.length - 1})</summary>${att.slice(0, -1).map((a, k) => { const w = wrongIdx(s, a); return `<div class="attempt"><p class="att-h">Attempt ${k + 1} · ${a.score}% · ${fmtDT(a.at)} · ${w.length ? plural(w.length, 'wrong answer') : 'all correct'}</p>${w.length ? `<ol class="ans">${w.map(i => ansLine(s.quiz[i], i, a.sel[i])).join('')}</ol>` : ''}</div>`; }).join('')}</details>` : ''}` : ''}</div>`);
+    }
+    if (s.task) { const t = s.task; hasSub = !!(r.task_response || r.task_file);
+      parts.push(`<div class="sub-block"><p class="sub-line"><i class="ph-duotone ph-clipboard-text"></i><b>Assignment:</b> ${r.task_done ? (t.kind === 'text' ? 'submitted' : 'ticked completed') : r.task_file ? 'file uploaded, not ticked completed' : 'not done'}${r.task_done || r.task_file ? ' · ' + fmtDT(r.updated_at) : ''}</p>
+        <p class="muted small task-q">${esc(t.text)}</p>
         ${t.kind === 'text' && r.task_response ? `<p class="resp pre">${esc(r.task_response)}</p>` : ''}
-        ${t.kind === 'upload' && r.task_file ? `<button class="btn ghost sm" data-act="file" data-path="${esc(r.task_file)}"><i class="ph-duotone ph-file-arrow-down"></i>${esc(fileName(r.task_file))}</button>` : ''}</div>`); }
-    return `<details class="trow ${st}" ${f.length || r.task_response || r.task_file ? '' : ''}><summary><i class="ph-duotone ${ICON[st]} st"></i><span class="code">${s.code}</span><span class="t">${esc(s.title)}</span>${chips(s, prog)}${f.length ? `<span class="chip fbc"><i class="ph-duotone ph-chat-centered-text"></i>${f.length}</span>` : ''}</summary>
+        ${r.task_file ? `${/\.(png|jpe?g|gif|webp|bmp)$/i.test(r.task_file) ? `<a class="sub-img" data-img="${esc(r.task_file)}" target="_blank" rel="noopener"><span class="muted small">Loading image…</span></a>` : ''}
+          <button class="btn ghost sm" data-act="file" data-path="${esc(r.task_file)}"><i class="ph-duotone ph-file-arrow-down"></i>Open ${esc(fileName(r.task_file))}</button>` : ''}</div>`); }
+    return `<details class="trow ${st}" data-wrong="${nWrong ? 1 : 0}" data-sub="${hasSub ? 1 : 0}"><summary><i class="ph-duotone ${ICON[st]} st"></i><span class="code">${s.code}</span><span class="t">${esc(s.title)}</span><span class="sumchips">${chips(s, prog)}
+        ${nWrong ? `<span class="chip warn">${nWrong} wrong</span>` : ''}${hasSub ? '<span class="chip subm"><i class="ph-duotone ph-paperclip"></i>Submission</span>' : ''}${f.length ? `<span class="chip fbc"><i class="ph-duotone ph-chat-centered-text"></i>${f.length}</span>` : ''}</span></summary>
       <div class="trow-body">${parts.join('')}
         ${f.length ? `<div class="fb-thread">${f.map(x => `<div class="fb-item"><p class="pre">${esc(x.body)}</p><small class="muted">${esc(x.author_name || 'Trainer')} · ${fmtDate(x.created_at)} · ${x.read_at ? 'read' : 'unread'}</small></div>`).join('')}</div>` : ''}
         <form class="form fb-form" data-form="fb" data-sec="${esc(s.id)}" data-user="${esc(id)}"><textarea name="b" rows="2" required placeholder="Feedback for ${esc(p.full_name || p.username)} on ${s.code}…"></textarea><button class="btn primary sm" type="submit">Send feedback</button></form>
       </div></details>`;
   };
+  const qs = QUIZ_SECS(), ts = TASK_SECS();
+  const firstScores = qs.map(s => attemptsOf(prog[s.id])[0]?.score).filter(x => x != null);
   $app.innerHTML = shell(`<div class="page wide">
-    <a href="#/team" class="back"><i class="ph-bold ph-arrow-left"></i>Team progress</a>
-    <section class="hero"><p class="kicker">Trainee</p><h1>${esc(p.full_name || p.username)}</h1>
-      <div class="hero-meter">${meter(overall(prog), 'big')}<span>${SECTIONS.filter(s => isDone(s, prog)).length} of ${SECTIONS.length} sections complete · ${Math.round(overall(prog) * 100)}%</span></div></section>
+    ${back}
+    <section class="hero"><p class="kicker">Trainee${grp ? ` · ${esc(grp.name)}` : ''}</p><h1>${esc(p.full_name || p.username)}</h1>
+      <div class="hero-meter">${meter(r0.o, 'big')}<span>${SECTIONS.filter(s => isDone(s, prog)).length} of ${SECTIONS.length} sections complete · ${Math.round(r0.o * 100)}%</span></div></section>
+    <div class="stats">
+      <div class="stat"><small>Average best score</small><b>${pctTxt(r0.avg)}</b></div>
+      <div class="stat"><small>Average first-attempt score</small><b>${pctTxt(avgOf(firstScores))}</b></div>
+      <div class="stat"><small>Assessments passed</small><b>${qs.filter(s => prog[s.id]?.quiz_passed).length}<span> of ${qs.length}</span></b></div>
+      <div class="stat"><small>Assignments done</small><b>${ts.filter(s => prog[s.id]?.task_done).length}<span> of ${ts.length}</span></b></div>
+      <div class="stat"><small>Last active</small><b class="sm">${fmtDate(r0.last)}</b></div>
+    </div>
+    <div class="tbar"><div class="seg" role="group" aria-label="Show">
+      <button class="on" data-act="tfilter" data-f="all">All sections</button><button data-act="tfilter" data-f="wrong">Wrong answers</button><button data-act="tfilter" data-f="sub">Submissions</button></div>
+      <span class="row"><button class="link" data-act="texpand" data-open="1">Expand all</button><button class="link" data-act="texpand" data-open="">Collapse all</button></span></div>
+    <p class="muted tempty" hidden>Nothing to show for this filter.</p>
     ${MODS.map((m, mi) => `<section class="tmod"><h2><span class="mod-num sm">${pad(mi + 1)}</span>${esc(m.title)}</h2>${m.leaves.map(sub).join('')}</section>`).join('')}
   </div>`, 'team');
+  document.querySelectorAll('.sub-img[data-img]').forEach(async a => { const u = await api.fileUrl(a.dataset.img);
+    a.innerHTML = u ? `<img src="${esc(u)}" alt="Uploaded image">` : `<span class="muted small">${DEMO ? 'Image previews are not available in demo mode.' : 'Could not load the image.'}</span>`; if (u) a.href = u; });
+}
+function traineeFilter(f) {
+  document.querySelectorAll('[data-act=tfilter]').forEach(b => b.classList.toggle('on', b.dataset.f === f));
+  document.querySelectorAll('.trow').forEach(d => { const show = f === 'all' || d.dataset[f] === '1'; d.hidden = !show; if (f !== 'all' && show) d.open = true; });
+  document.querySelectorAll('.tmod').forEach(m => { m.hidden = !m.querySelector('.trow:not([hidden])'); });
+  document.querySelector('.tempty').hidden = !!document.querySelector('.trow:not([hidden])');
 }
 
 function downloadCSV() {
-  const { profiles, progress } = teamCache, by = groupBy(progress);
+  const { members, progress, groups } = teamCache, by = groupBy(progress);
   const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-  const lines = [['username', 'module', 'section', 'title', 'video_watched_pct', 'video_done', 'task_done', 'task_response', 'task_file', 'quiz_best_score', 'quiz_passed', 'quiz_attempts', 'updated_at'].join(',')];
-  profiles.forEach(p => SECTIONS.forEach(s => { const r = (by[p.id] || {})[s.id] || {};
-    lines.push([p.username, s.mod.title, s.code, s.title, r.video_pct ?? 0, !!r.video_done, s.task ? !!r.task_done : 'n/a', r.task_response, fileName(r.task_file), r.quiz_score, s.quiz ? !!r.quiz_passed : 'n/a', r.quiz_attempts ?? 0, r.updated_at].map(q).join(',')); }));
+  const lines = [['username', 'full_name', 'group', 'module', 'section', 'title', 'video_watched_pct', 'video_done', 'task_done', 'task_response', 'task_file', 'quiz_best_score', 'quiz_first_score', 'quiz_passed', 'quiz_attempts', 'wrong_questions_latest_attempt', 'updated_at'].join(',')];
+  members.forEach(p => SECTIONS.forEach(s => { const r = (by[p.id] || {})[s.id] || {}, att = attemptsOf(r), last = att[att.length - 1];
+    lines.push([p.username, p.full_name, groups.find(g => g.id === p.group_id)?.name, s.mod.title, s.code, s.title, r.video_pct ?? 0, !!r.video_done, s.task ? !!r.task_done : 'n/a', r.task_response, fileName(r.task_file), r.quiz_score, att[0]?.score, s.quiz ? !!r.quiz_passed : 'n/a', r.quiz_attempts ?? 0,
+      Array.isArray(s.quiz) && last ? wrongIdx(s, last).map(i => `Q${i + 1}`).join(' ') : '', r.updated_at].map(q).join(',')); }));
+  const g = groups.find(x => x.id === teamGid);
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
-  a.download = `brightwell-progress-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+  a.download = `brightwell-progress-${g ? g.name.replace(/[^\w-]+/g, '_') + '-' : ''}${new Date().toISOString().slice(0, 10)}.csv`; a.click();
 }
 
 /* ---------- accounts (trainers) ---------- */
 const genPassword = () => { const a = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = crypto.getRandomValues(new Uint32Array(10)); return [...r].map(x => a[x % a.length]).join(''); };
-const credsBox = (username, password, head) => `<div class="creds"><p><b>${head}</b> Send these to the trainee. The password is shown only once.</p>
-  <dl><dt>Site</dt><dd>${esc(location.origin + location.pathname)}</dd><dt>Username</dt><dd>${esc(username)}</dd><dt>Password</dt><dd>${esc(password)}</dd></dl>
-  <button class="btn ghost sm" type="button" data-act="copycreds" data-text="${esc(`BrightWell Training\n${location.origin + location.pathname}\nUsername: ${username}\nPassword: ${password}\nYou can change your password after signing in (Change password, top right).`)}"><i class="ph-duotone ph-copy"></i>Copy login details</button></div>`;
-let lastCreds = '';
+const siteUrl = () => location.origin + location.pathname;
+const credsText = list => `BrightWell Training\n${siteUrl()}\n` + list.map(c => `Username: ${c.username}\nPassword: ${c.password}`).join('\n\n') + '\nYou can change your password after signing in (Change password, top right).';
+const credsBox = (list, head, fails = []) => `<div class="creds"><p><b>${head}</b> Send these to the trainee${list.length === 1 ? '' : 's'}. The password${list.length === 1 ? ' is' : 's are'} shown only once.</p>
+  ${list.length === 1 ? `<dl><dt>Site</dt><dd>${esc(siteUrl())}</dd><dt>Username</dt><dd>${esc(list[0].username)}</dd><dt>Password</dt><dd>${esc(list[0].password)}</dd></dl>`
+    : list.length ? `<p class="muted small">Site: ${esc(siteUrl())}</p><table class="ctbl"><thead><tr><th>Name</th><th>Username</th><th>Password</th></tr></thead><tbody>${list.map(c => `<tr><td>${esc(c.full_name || '—')}</td><td>${esc(c.username)}</td><td>${esc(c.password)}</td></tr>`).join('')}</tbody></table>` : ''}
+  ${fails.length ? `<div class="fails"><b>Not created:</b><ul>${fails.map(f => `<li>${esc(f)}</li>`).join('')}</ul></div>` : ''}
+  ${list.length ? `<div class="row"><button class="btn ghost sm" type="button" data-act="copycreds" data-text="${esc(credsText(list))}"><i class="ph-duotone ph-copy"></i>Copy login details</button>
+    ${list.length > 1 ? `<button class="btn ghost sm" type="button" data-act="credscsv" data-csv="${esc(JSON.stringify(list))}"><i class="ph-duotone ph-download-simple"></i>Download as CSV</button>` : ''}</div>` : ''}</div>`;
+let lastCreds = '', acctFilter = 'all', acctMode = 'one';
 async function renderAccounts() {
   $app.innerHTML = shell(`<div class="page"><p class="muted">Loading accounts…</p></div>`, 'users');
-  let list; try { list = await api.accounts(); } catch (x) { list = []; toast('Could not load accounts.'); }
-  const trainees = list.filter(p => !p.is_admin).length;
+  let list = [], groups = [];
+  try { [list, groups] = await Promise.all([api.accounts(), api.groups()]); } catch (x) { toast('Could not load accounts.'); }
+  const trainees = list.filter(p => !p.is_admin);
+  const gName = id => groups.find(g => g.id === id)?.name;
+  const shown = list.filter(p => acctFilter === 'all' || (acctFilter === 'none' ? !p.group_id && !p.is_admin : acctFilter === 'trainers' ? p.is_admin : p.group_id === acctFilter));
+  const preG = groups.some(g => g.id === acctFilter) ? acctFilter : '';
   $app.innerHTML = shell(`<div class="page wide">
     <section class="hero"><p class="kicker">Trainer view</p><h1>Accounts</h1>
-      <p class="muted">${trainees} trainee${trainees === 1 ? '' : 's'} · ${list.length - trainees} trainer${list.length - trainees === 1 ? '' : 's'}. Create logins here and reset forgotten passwords.</p></section>
-    <form class="form meet-form" data-form="newuser">
-      <h2>Create an account</h2>
-      <div class="meet-fields">
-        <label>Username<input name="u" required minlength="2" maxlength="40" autocomplete="off" placeholder="sara"></label>
-        <label>Full name<input name="n" autocomplete="off" placeholder="Optional, e.g. Sara Ahmed"></label>
-        <label>Temporary password<span class="pw-row"><input name="p" required minlength="8" autocomplete="new-password" value="${genPassword()}"><button class="btn ghost sm" type="button" data-act="genpw" title="Generate a new password"><i class="ph-duotone ph-arrows-clockwise"></i></button></span></label>
+      <p class="muted">${plural(trainees.length, 'trainee')} · ${plural(list.length - trainees.length, 'trainer')} · ${plural(groups.length, 'group')}. Create logins, organise trainees into groups and reset forgotten passwords.</p></section>
+    <div class="acct-grid">
+      <div class="card">
+        <div class="seg" role="group" aria-label="Create"><button type="button" class="${acctMode === 'one' ? 'on' : ''}" data-act="acctmode" data-m="one">One account</button><button type="button" class="${acctMode === 'many' ? 'on' : ''}" data-act="acctmode" data-m="many">Many at once</button></div>
+        <form class="form" data-form="newuser" ${acctMode === 'one' ? '' : 'hidden'}>
+          <h2>Create an account</h2>
+          <div class="fields2">
+            <label>Username<input name="u" required minlength="2" maxlength="40" autocomplete="off" placeholder="sara"></label>
+            <label>Full name<input name="n" autocomplete="off" placeholder="Optional, e.g. Sara Ahmed"></label>
+            <label>Temporary password<span class="pw-row"><input name="p" required minlength="8" autocomplete="new-password" value="${genPassword()}"><button class="btn ghost sm" type="button" data-act="genpw" title="Generate a new password" aria-label="Generate a new password"><i class="ph-duotone ph-arrows-clockwise"></i></button></span></label>
+            <label>Group<select name="g">${gOptions(groups, preG)}</select></label>
+          </div>
+          <label class="inline"><input type="checkbox" name="admin"> Trainer account (can see Team progress and manage accounts)</label>
+          <p class="err" id="nuErr"></p>
+          <button class="btn primary" type="submit"><i class="ph-duotone ph-user-plus"></i>Create account</button>
+        </form>
+        <form class="form" data-form="bulkusers" ${acctMode === 'many' ? '' : 'hidden'}>
+          <h2>Create many accounts</h2>
+          <label>One trainee per line: <span class="muted">username, full name</span><textarea name="list" rows="7" required placeholder="sara, Sara Ahmed&#10;omar, Omar Ali&#10;nour"></textarea></label>
+          <p class="muted small">Each account gets its own random password. You can paste two columns straight from a spreadsheet.</p>
+          <label>Add them to group<select name="g">${gOptions(groups, preG)}</select></label>
+          <p class="err" id="buErr"></p>
+          <button class="btn primary" type="submit"><i class="ph-duotone ph-users-three"></i>Create accounts</button>
+        </form>
+        ${lastCreds}
       </div>
-      <label class="inline"><input type="checkbox" name="admin"> Trainer account (can see Team progress and manage accounts)</label>
-      <p class="err" id="nuErr"></p>
-      <button class="btn primary" type="submit"><i class="ph-duotone ph-user-plus"></i>Create account</button>
-      ${lastCreds}
-    </form>
-    <div class="table-wrap"><table class="tbl"><thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Created</th><th></th></tr></thead>
-    <tbody>${list.map(p => `<tr><td><b>${esc(p.full_name || '—')}</b></td><td>${esc(p.username)}</td><td>${p.is_admin ? '<span class="chip ok">Trainer</span>' : '<span class="chip">Trainee</span>'}</td><td>${fmtDate(p.created_at)}</td>
-      <td class="right">${p.id === user.id ? '<span class="muted small">You</span>' : `<button class="btn ghost sm" data-act="resetpw" data-id="${esc(p.id)}" data-name="${esc(p.username)}"><i class="ph-duotone ph-key"></i>Reset password</button>`}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">No accounts yet.</td></tr>'}</tbody></table></div>
+      <div class="card">
+        <h2>Training groups</h2>
+        <p class="muted small">Group a batch that starts together to track their progress side by side and send live sessions to them only.</p>
+        <form class="form gform" data-form="newgroup"><label>Group name<input name="name" required maxlength="60" placeholder="January 2027 batch"></label><label>Start date<input name="d" type="date"></label><button class="btn primary sm" type="submit">Add group</button></form>
+        <ul class="glist">${groups.map(g => `<li><span><a href="#/team/g/${esc(g.id)}"><b>${esc(g.name)}</b></a><small class="muted">${plural(trainees.filter(p => p.group_id === g.id).length, 'trainee')}${g.start_date ? ' · starts ' + fmtDate(g.start_date) : ''}</small></span>
+          <span class="row"><a class="btn ghost sm" href="#/team/g/${esc(g.id)}"><i class="ph-duotone ph-chart-bar"></i>Progress</a><button class="btn ghost sm" data-act="delgroup" data-id="${esc(g.id)}" data-name="${esc(g.name)}" aria-label="Delete group ${esc(g.name)}"><i class="ph-duotone ph-trash"></i></button></span></li>`).join('') || '<li class="muted small">No groups yet.</li>'}</ul>
+      </div>
+    </div>
+    <div class="tbar">
+      <label class="inline-sel">Show <select data-change="acctfilter"><option value="all">All accounts (${list.length})</option>${groups.map(g => `<option value="${esc(g.id)}" ${acctFilter === g.id ? 'selected' : ''}>${esc(g.name)} (${trainees.filter(p => p.group_id === g.id).length})</option>`).join('')}<option value="none" ${acctFilter === 'none' ? 'selected' : ''}>Trainees without a group (${trainees.filter(p => !p.group_id).length})</option><option value="trainers" ${acctFilter === 'trainers' ? 'selected' : ''}>Trainers (${list.length - trainees.length})</option></select></label>
+      <span class="row move"><span class="muted small" id="selN">0 selected</span><select id="moveG">${gOptions(groups, '', 'Remove from group')}</select><button class="btn ghost sm" data-act="movegroup">Move selected</button></span>
+    </div>
+    <div class="table-wrap"><table class="tbl acct"><thead><tr><th class="cb"><input type="checkbox" data-act="selall" aria-label="Select all"></th><th>Name</th><th>Username</th><th>Group</th><th>Role</th><th>Created</th><th></th></tr></thead>
+    <tbody>${shown.map(p => `<tr><td class="cb"><input type="checkbox" class="selu" value="${esc(p.id)}" aria-label="Select ${esc(p.username)}"></td><td><b>${esc(p.full_name || '—')}</b></td><td>${esc(p.username)}</td><td>${esc(gName(p.group_id)) || '<span class="muted">—</span>'}</td><td>${p.is_admin ? '<span class="chip ok">Trainer</span>' : '<span class="chip">Trainee</span>'}</td><td>${fmtDate(p.created_at)}</td>
+      <td class="right">${p.id === user.id ? '<span class="muted small">You</span>' : `<button class="btn ghost sm" data-act="resetpw" data-id="${esc(p.id)}" data-name="${esc(p.username)}"><i class="ph-duotone ph-key"></i>Reset password</button>`}</td></tr>`).join('') || '<tr><td colspan="7" class="muted">No accounts here.</td></tr>'}</tbody></table></div>
   </div>`, 'users');
   lastCreds = '';
+}
+async function bulkCreate(f) {
+  const lines = f.list.value.split(/\r?\n/).map(l => l.trim()).filter(Boolean), gid = f.g.value, ok = [], fails = [];
+  const btn = f.querySelector('[type=submit]');
+  for (const [i, l] of lines.entries()) {
+    const [u, ...rest] = l.split(/\t|,/).map(x => x.trim()), username = (u || '').toLowerCase(), full_name = rest.join(' ').trim();
+    btn.textContent = `Creating ${i + 1} of ${lines.length}…`;
+    if (!/^[a-z0-9][a-z0-9._-]{1,39}$/.test(username)) { fails.push(`${l} — usernames use 2–40 letters, numbers, dots, dashes or underscores`); continue; }
+    const password = genPassword();
+    try { const id = await api.createUser({ username, password, full_name, is_admin: false }); if (gid && id) await api.setGroup([id], gid); ok.push({ username, full_name, password }); }
+    catch (x) { fails.push(`${username} — ${x.message}`); }
+  }
+  lastCreds = credsBox(ok, ok.length ? `${plural(ok.length, 'account')} created.` : 'No accounts created.', fails);
+  toast(`${plural(ok.length, 'account')} created.`);
+  renderAccounts();
 }
 function resetDialog(id, username) {
   const d = document.createElement('div'); d.className = 'backdrop';
@@ -596,12 +778,27 @@ function resetDialog(id, username) {
   document.body.appendChild(d);
   d.querySelector('[data-close]').onclick = () => d.remove();
   d.querySelector('form').onsubmit = async e => { e.preventDefault(); const f = e.target, err = f.querySelector('.err'), btn = f.querySelector('[type=submit]'); btn.disabled = true;
-    try { await api.resetPassword(id, f.p.value); f.innerHTML = `<h2>Password reset</h2>${credsBox(username, f.p.value, 'Done.')}<div class="row"><button class="btn primary" type="button" data-close>Close</button></div>`;
+    try { await api.resetPassword(id, f.p.value); f.innerHTML = `<h2>Password reset</h2>${credsBox([{ username, password: f.p.value }], 'Done.')}<div class="row"><button class="btn primary" type="button" data-close>Close</button></div>`;
       f.querySelector('[data-close]').onclick = () => d.remove();
       f.querySelector('[data-act=copycreds]').onclick = ev => copyText(ev.currentTarget.dataset.text);
     } catch (x) { err.textContent = x.message; btn.disabled = false; } };
 }
 const copyText = t => navigator.clipboard.writeText(t).then(() => toast('Copied.'), () => toast('Could not copy — select the text instead.'));
+function credsCSV(list) {
+  const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([['full_name,username,password,site', ...list.map(c => [c.full_name, c.username, c.password, siteUrl()].map(q).join(','))].join('\n')], { type: 'text/csv' }));
+  a.download = `brightwell-logins-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+}
+
+/* ---------- tooltips (charts) ---------- */
+(() => { const t = document.createElement('div'); t.className = 'tip'; t.setAttribute('role', 'tooltip'); t.hidden = true; document.body.appendChild(t);
+  const show = el => { t.textContent = el.dataset.tip; t.hidden = false; const r = el.getBoundingClientRect(), w = t.offsetWidth, h = t.offsetHeight;
+    t.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px'; t.style.top = (r.top - h - 8 < 8 ? r.bottom + 8 : r.top - h - 8) + 'px'; };
+  const hide = () => { t.hidden = true; };
+  document.addEventListener('mouseover', e => { const el = e.target.closest('[data-tip]'); el ? show(el) : hide(); });
+  document.addEventListener('focusin', e => { const el = e.target.closest('[data-tip]'); el ? show(el) : hide(); });
+  document.addEventListener('scroll', hide, true);
+})();
 
 /* ---------- password dialog ---------- */
 function pwDialog() {
@@ -631,6 +828,20 @@ $app.addEventListener('click', async e => {
     case 'genpw': b.closest('form').p.value = genPassword(); break;
     case 'resetpw': resetDialog(b.dataset.id, b.dataset.name); break;
     case 'copycreds': copyText(b.dataset.text); break;
+    case 'credscsv': credsCSV(JSON.parse(b.dataset.csv)); break;
+    case 'acctmode': acctMode = b.dataset.m; document.querySelectorAll('[data-act=acctmode]').forEach(x => x.classList.toggle('on', x === b));
+      document.querySelector('[data-form=newuser]').hidden = acctMode !== 'one'; document.querySelector('[data-form=bulkusers]').hidden = acctMode !== 'many'; break;
+    case 'delgroup': if (confirm(`Delete the group "${b.dataset.name}"? Its trainees stay, without a group. Live sessions sent to this group are removed.`)) { await api.delGroup(b.dataset.id); if (acctFilter === b.dataset.id) acctFilter = 'all'; toast('Group deleted.'); renderAccounts(); } break;
+    case 'selall': document.querySelectorAll('.selu').forEach(c => { c.checked = b.checked; }); selCount(); break;
+    case 'movegroup': {
+      const ids = [...document.querySelectorAll('.selu:checked')].map(c => c.value), g = document.getElementById('moveG').value;
+      if (!ids.length) return toast('Tick the people to move first.');
+      try { await api.setGroup(ids, g); toast(g ? `${plural(ids.length, 'account')} moved.` : `${plural(ids.length, 'account')} removed from their group.`); renderAccounts(); } catch (x) { toast('Could not move: ' + x.message); }
+      break;
+    }
+    case 'meetfor': e.preventDefault(); sessionStorage.setItem('bw-meet-g', b.dataset.g); location.hash = '#/live'; break;
+    case 'tfilter': traineeFilter(b.dataset.f); break;
+    case 'texpand': document.querySelectorAll('.trow:not([hidden])').forEach(d => { d.open = !!b.dataset.open; }); break;
     case 'demo-watch': await api.save(s.id, { video_pct: 100, video_done: true }); refresh(s); break;
     case 'task': {
       const v = document.getElementById('taskTxt').value.trim(), min = s.task.minChars ?? 40;
@@ -654,11 +865,17 @@ $app.addEventListener('click', async e => {
       const fb = sel.map((x, i) => qRight(s.quiz[i], x)), score = Math.round(fb.filter(Boolean).length / fb.length * 100), passed = score >= C.PASS_MARK, p = P[s.id] || {};
       quizState[s.id] = { sel, fb, score, passed, submitted: true };
       b.disabled = true;
-      await api.save(s.id, { quiz_score: Math.max(score, p.quiz_score || 0), quiz_passed: !!p.quiz_passed || passed, quiz_attempts: (p.quiz_attempts || 0) + 1, quiz_answers: { sel, score, at: now() } });
+      await api.save(s.id, { quiz_score: Math.max(score, p.quiz_score || 0), quiz_passed: !!p.quiz_passed || passed, quiz_attempts: (p.quiz_attempts || 0) + 1, quiz_answers: { sel, score, at: now() },
+        quiz_history: [...(p.quiz_history || (p.quiz_answers ? [p.quiz_answers] : [])), { sel, score, at: now() }].slice(-30) });
       refresh(s); break;
     }
     case 'retake': quizState[s.id] = { sel: [], submitted: false }; refresh(s); break;
   }
+});
+const selCount = () => { const n = document.querySelectorAll('.selu:checked').length, el = document.getElementById('selN'); if (el) el.textContent = `${n} selected`; };
+$app.addEventListener('change', e => {
+  if (e.target.matches('[data-change=acctfilter]')) { acctFilter = e.target.value; renderAccounts(); }
+  if (e.target.matches('.selu')) selCount();
 });
 $app.addEventListener('submit', async e => {
   const f = e.target.closest('[data-form]'); if (!f) return; e.preventDefault();
@@ -668,11 +885,16 @@ $app.addEventListener('submit', async e => {
     case 'answer': await api.answer(f.dataset.id, f.a.value.trim()); toast('Answer shared with all trainees.'); renderQA(); loadNotifs(); break;
     case 'newuser': {
       const data = { username: f.u.value, password: f.p.value, full_name: f.n.value.trim(), is_admin: f.admin.checked };
-      try { await api.createUser(data); lastCreds = credsBox(data.username.trim().toLowerCase(), data.password, 'Account created.'); toast('Account created.'); renderAccounts(); }
+      try { const id = await api.createUser(data); if (f.g.value && id) await api.setGroup([id], f.g.value); lastCreds = credsBox([{ ...data, username: data.username.trim().toLowerCase() }], 'Account created.'); toast('Account created.'); renderAccounts(); }
       catch (x) { document.getElementById('nuErr').textContent = x.message; btn.disabled = false; }
       break;
     }
-    case 'meet': await api.addMeeting({ title: f.title.value.trim(), url: f.url.value.trim(), starts_at: new Date(f.at.value).toISOString() }); toast('Session published.'); renderLive(); break;
+    case 'meet': await api.addMeeting({ title: f.title.value.trim(), url: f.url.value.trim(), starts_at: new Date(f.at.value).toISOString(), ...(f.g.value ? { group_id: f.g.value } : {}) }); toast('Session published.'); renderLive(); break;
+    case 'newgroup':
+      try { await api.addGroup({ name: f.name.value.trim(), start_date: f.d.value || null }); toast('Group added.'); renderAccounts(); }
+      catch (x) { toast(x.message); btn.disabled = false; }
+      break;
+    case 'bulkusers': await bulkCreate(f); break;
     case 'fb': {
       await api.sendFeedback(f.dataset.user, f.dataset.sec, f.b.value.trim()); toast('Feedback sent.');
       const open = f.closest('details'), code = open?.querySelector('.code')?.textContent;
@@ -686,13 +908,13 @@ $app.addEventListener('submit', async e => {
 /* ---------- router ---------- */
 function route() {
   if (!user) return renderLogin();
-  const [, a, b] = (location.hash.slice(1) || '/').split('/');
+  const [, a, b, c] = (location.hash.slice(1) || '/').split('/');
   if (a === 's' && byId[b]) renderSection(byId[b]);
   else if (a === 'ref') renderRef();
   else if (a === 'qa') renderQA();
   else if (a === 'live') renderLive();
   else if (a === 'users' && profile?.is_admin) renderAccounts();
-  else if (a === 'team' && profile?.is_admin) { if (b) renderTrainee(b); else { teamCache = null; renderTeam(); } }
+  else if (a === 'team' && profile?.is_admin) { if (b === 'g') renderTeam(c); else if (b) renderTrainee(b); else renderTeam(); }
   else renderHome();
   loadNotifs();
 }

@@ -26,6 +26,7 @@ You already have the project `hkazorugtrnqppxyeatj`.
    `update public.profiles set is_admin = true where username = 'yourname';`
    Trainers see a **Team progress** tab (every trainee's progress, CSV download) and an **Accounts** tab.
    **From now on, create trainee logins in the site's Accounts tab** — no need to open Supabase. It also resets forgotten passwords and can create other trainer accounts. Trainees can change their password after signing in ("Change password" in the header).
+   **Training groups:** in Accounts, add a group per batch (e.g. "January 2027 batch"), create its trainees with **Many at once** (paste one `username, full name` per line), and open the group in **Team progress** for its charts, most-missed questions and CSV. In **Live sessions**, choose the group under "Who is it for?" so only that batch sees the session and gets notified.
 6. **Upload videos.** **Storage → training-videos → Upload file.** Name each file exactly as below.
 
 | Section | File name |
