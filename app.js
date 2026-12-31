@@ -82,6 +82,23 @@ const api = {
     const [a, b] = await Promise.all([sb.from('profiles').select('*').order('username'), sb.from('progress').select('*')]);
     return { profiles: (a.data || []).filter(p => !p.is_admin), progress: b.data || [] };
   },
+  // accounts (trainers only — the database functions check this too)
+  async accounts() {
+    if (DEMO) return db.get().users.map(u => ({ id: 'demo-' + u, username: u, full_name: (db.get().names || {})[u] || null, is_admin: u === 'admin' }));
+    const { data, error } = await sb.from('profiles').select('*').order('username');
+    if (error) throw error; return data;
+  },
+  async createUser({ username, password, full_name, is_admin }) {
+    username = username.trim().toLowerCase();
+    if (DEMO) return db.mut(d => { if (d.users.includes(username)) throw new Error(`The username "${username}" is already taken.`); d.users.push(username); (d.names ||= {})[username] = full_name || null; });
+    const { error } = await sb.rpc('admin_create_user', { p_username: username, p_password: password, p_full_name: full_name || null, p_is_admin: !!is_admin, p_domain: C.USERNAME_DOMAIN });
+    if (error) throw new Error(/function .* does not exist|schema cache/i.test(error.message) ? 'Account creation is not set up yet: run the latest supabase-setup.sql in Supabase (SQL Editor) once.' : error.message);
+  },
+  async resetPassword(id, password) {
+    if (DEMO) return;
+    const { error } = await sb.rpc('admin_set_password', { p_user: id, p_password: password });
+    if (error) throw new Error(/function .* does not exist|schema cache/i.test(error.message) ? 'Password reset is not set up yet: run the latest supabase-setup.sql in Supabase (SQL Editor) once.' : error.message);
+  },
   // trainer feedback
   async feedback(forUser) {
     if (DEMO) return db.get().feedback.filter(f => f.user_id === forUser).sort((a, b) => b.created_at.localeCompare(a.created_at));
@@ -246,12 +263,13 @@ function shell(inner, active) {
   const tab = (k, href, icon, label, extra = '') => `<a href="${href}" title="${label}" class="${active === k ? 'on' : ''}"><i class="ph-duotone ${icon}"></i>${label}${extra}</a>`;
   return `<header class="top">
     <a href="#/" class="brand"><img src="logo-light.svg" alt="Innovative"><span><small>Principal Care Management (PCM)</small><b>BrightWell Training</b></span></a>
-    <nav class="tabs">
+    <nav class="tabs${profile?.is_admin ? ' many' : ''}">
       ${tab('home', '#/', 'ph-graduation-cap', 'My training')}
       ${tab('ref', '#/ref', 'ph-books', 'Reference')}
       ${tab('qa', '#/qa', 'ph-chats-circle', 'Q&amp;A', `<span class="badge" id="qaN" ${profile?.is_admin && NOTIF.unanswered ? '' : 'hidden'}>${NOTIF.unanswered}</span>`)}
       ${tab('live', '#/live', 'ph-video-camera', 'Live sessions')}
       ${profile?.is_admin ? tab('team', '#/team', 'ph-users-three', 'Team progress') : ''}
+      ${profile?.is_admin ? tab('users', '#/users', 'ph-user-plus', 'Accounts') : ''}
     </nav>
     <div class="me">
       ${profile?.is_admin ? '' : `<div class="bell-wrap"><button class="bell" data-act="bell" aria-label="Notifications"><i class="ph-duotone ph-bell"></i><span class="badge" id="bellN" ${notifCount() ? '' : 'hidden'}>${notifCount()}</span></button><div class="np" id="np" hidden></div></div>`}
@@ -494,7 +512,7 @@ async function renderTeam() {
     <tbody>${rows.map(r => `<tr class="click" data-href="#/team/${esc(r.p.id)}"><td><a href="#/team/${esc(r.p.id)}"><b>${esc(r.p.full_name || r.p.username)}</b></a><small>${esc(r.p.username)}</small></td>
       ${MODS.map(m => { const v = modPct(m, r.prog); return `<td class="pc ${v === 1 ? 'full' : ''}">${Math.round(v * 100)}%</td>`; }).join('')}
       <td class="ov">${meter(r.o)}<span>${Math.round(r.o * 100)}%</span></td><td>${r.avg == null ? '—' : r.avg + '%'}</td>
-      <td>${r.next ? `${r.next.code} ${esc(r.next.title)}` : 'Finished'}</td><td>${fmtDate(r.last)}</td></tr>`).join('') || `<tr><td colspan="${MODS.length + 5}" class="muted">No trainee accounts yet. Add users in Supabase → Authentication → Users.</td></tr>`}</tbody></table></div>
+      <td>${r.next ? `${r.next.code} ${esc(r.next.title)}` : 'Finished'}</td><td>${fmtDate(r.last)}</td></tr>`).join('') || `<tr><td colspan="${MODS.length + 5}" class="muted">No trainee accounts yet. Create them in the <a href="#/users">Accounts</a> tab.</td></tr>`}</tbody></table></div>
   </div>`, 'team');
 }
 
@@ -539,6 +557,52 @@ function downloadCSV() {
   a.download = `brightwell-progress-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
 }
 
+/* ---------- accounts (trainers) ---------- */
+const genPassword = () => { const a = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = crypto.getRandomValues(new Uint32Array(10)); return [...r].map(x => a[x % a.length]).join(''); };
+const credsBox = (username, password, head) => `<div class="creds"><p><b>${head}</b> Send these to the trainee. The password is shown only once.</p>
+  <dl><dt>Site</dt><dd>${esc(location.origin + location.pathname)}</dd><dt>Username</dt><dd>${esc(username)}</dd><dt>Password</dt><dd>${esc(password)}</dd></dl>
+  <button class="btn ghost sm" type="button" data-act="copycreds" data-text="${esc(`BrightWell Training\n${location.origin + location.pathname}\nUsername: ${username}\nPassword: ${password}\nYou can change your password after signing in (Change password, top right).`)}"><i class="ph-duotone ph-copy"></i>Copy login details</button></div>`;
+let lastCreds = '';
+async function renderAccounts() {
+  $app.innerHTML = shell(`<div class="page"><p class="muted">Loading accounts…</p></div>`, 'users');
+  let list; try { list = await api.accounts(); } catch (x) { list = []; toast('Could not load accounts.'); }
+  const trainees = list.filter(p => !p.is_admin).length;
+  $app.innerHTML = shell(`<div class="page wide">
+    <section class="hero"><p class="kicker">Trainer view</p><h1>Accounts</h1>
+      <p class="muted">${trainees} trainee${trainees === 1 ? '' : 's'} · ${list.length - trainees} trainer${list.length - trainees === 1 ? '' : 's'}. Create logins here and reset forgotten passwords.</p></section>
+    <form class="form meet-form" data-form="newuser">
+      <h2>Create an account</h2>
+      <div class="meet-fields">
+        <label>Username<input name="u" required minlength="2" maxlength="40" autocomplete="off" placeholder="sara"></label>
+        <label>Full name<input name="n" autocomplete="off" placeholder="Optional, e.g. Sara Ahmed"></label>
+        <label>Temporary password<span class="pw-row"><input name="p" required minlength="8" autocomplete="new-password" value="${genPassword()}"><button class="btn ghost sm" type="button" data-act="genpw" title="Generate a new password"><i class="ph-duotone ph-arrows-clockwise"></i></button></span></label>
+      </div>
+      <label class="inline"><input type="checkbox" name="admin"> Trainer account (can see Team progress and manage accounts)</label>
+      <p class="err" id="nuErr"></p>
+      <button class="btn primary" type="submit"><i class="ph-duotone ph-user-plus"></i>Create account</button>
+      ${lastCreds}
+    </form>
+    <div class="table-wrap"><table class="tbl"><thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Created</th><th></th></tr></thead>
+    <tbody>${list.map(p => `<tr><td><b>${esc(p.full_name || '—')}</b></td><td>${esc(p.username)}</td><td>${p.is_admin ? '<span class="chip ok">Trainer</span>' : '<span class="chip">Trainee</span>'}</td><td>${fmtDate(p.created_at)}</td>
+      <td class="right">${p.id === user.id ? '<span class="muted small">You</span>' : `<button class="btn ghost sm" data-act="resetpw" data-id="${esc(p.id)}" data-name="${esc(p.username)}"><i class="ph-duotone ph-key"></i>Reset password</button>`}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">No accounts yet.</td></tr>'}</tbody></table></div>
+  </div>`, 'users');
+  lastCreds = '';
+}
+function resetDialog(id, username) {
+  const d = document.createElement('div'); d.className = 'backdrop';
+  d.innerHTML = `<form class="dialog form"><h2>Reset password</h2><p class="muted">Set a new temporary password for <b>${esc(username)}</b>. Their old password stops working straight away.</p>
+    <label>New password<input name="p" required minlength="8" autocomplete="new-password" value="${genPassword()}"></label>
+    <p class="err"></p><div class="row"><button class="btn primary" type="submit">Reset password</button><button class="btn ghost" type="button" data-close>Cancel</button></div></form>`;
+  document.body.appendChild(d);
+  d.querySelector('[data-close]').onclick = () => d.remove();
+  d.querySelector('form').onsubmit = async e => { e.preventDefault(); const f = e.target, err = f.querySelector('.err'), btn = f.querySelector('[type=submit]'); btn.disabled = true;
+    try { await api.resetPassword(id, f.p.value); f.innerHTML = `<h2>Password reset</h2>${credsBox(username, f.p.value, 'Done.')}<div class="row"><button class="btn primary" type="button" data-close>Close</button></div>`;
+      f.querySelector('[data-close]').onclick = () => d.remove();
+      f.querySelector('[data-act=copycreds]').onclick = ev => copyText(ev.currentTarget.dataset.text);
+    } catch (x) { err.textContent = x.message; btn.disabled = false; } };
+}
+const copyText = t => navigator.clipboard.writeText(t).then(() => toast('Copied.'), () => toast('Could not copy — select the text instead.'));
+
 /* ---------- password dialog ---------- */
 function pwDialog() {
   const d = document.createElement('div'); d.className = 'backdrop';
@@ -564,6 +628,9 @@ $app.addEventListener('click', async e => {
     case 'pw': pwDialog(); break;
     case 'bell': { const np = document.getElementById('np'); np.hidden = !np.hidden; if (!np.hidden) { np.innerHTML = notifPanel(); clearNotifs(); } break; }
     case 'csv': downloadCSV(); break;
+    case 'genpw': b.closest('form').p.value = genPassword(); break;
+    case 'resetpw': resetDialog(b.dataset.id, b.dataset.name); break;
+    case 'copycreds': copyText(b.dataset.text); break;
     case 'demo-watch': await api.save(s.id, { video_pct: 100, video_done: true }); refresh(s); break;
     case 'task': {
       const v = document.getElementById('taskTxt').value.trim(), min = s.task.minChars ?? 40;
@@ -599,6 +666,12 @@ $app.addEventListener('submit', async e => {
   switch (f.dataset.form) {
     case 'ask': await api.ask(f.q.value.trim()); toast('Question posted.'); renderQA(); break;
     case 'answer': await api.answer(f.dataset.id, f.a.value.trim()); toast('Answer shared with all trainees.'); renderQA(); loadNotifs(); break;
+    case 'newuser': {
+      const data = { username: f.u.value, password: f.p.value, full_name: f.n.value.trim(), is_admin: f.admin.checked };
+      try { await api.createUser(data); lastCreds = credsBox(data.username.trim().toLowerCase(), data.password, 'Account created.'); toast('Account created.'); renderAccounts(); }
+      catch (x) { document.getElementById('nuErr').textContent = x.message; btn.disabled = false; }
+      break;
+    }
     case 'meet': await api.addMeeting({ title: f.title.value.trim(), url: f.url.value.trim(), starts_at: new Date(f.at.value).toISOString() }); toast('Session published.'); renderLive(); break;
     case 'fb': {
       await api.sendFeedback(f.dataset.user, f.dataset.sec, f.b.value.trim()); toast('Feedback sent.');
@@ -618,6 +691,7 @@ function route() {
   else if (a === 'ref') renderRef();
   else if (a === 'qa') renderQA();
   else if (a === 'live') renderLive();
+  else if (a === 'users' && profile?.is_admin) renderAccounts();
   else if (a === 'team' && profile?.is_admin) { if (b) renderTrainee(b); else { teamCache = null; renderTeam(); } }
   else renderHome();
   loadNotifs();

@@ -156,6 +156,52 @@ insert into storage.buckets (id, name, public)
 values ('training-videos', 'training-videos', true)
 on conflict (id) do update set public = true;
 
+-- 12. Trainers create trainee logins and reset passwords from the site (Accounts tab).
+--     These run with database rights, so each one first checks that the caller is a trainer.
+create extension if not exists pgcrypto with schema extensions;
+
+create or replace function public.admin_create_user(p_username text, p_password text, p_full_name text default null, p_is_admin boolean default false, p_domain text default 'brightwell.training')
+returns uuid language plpgsql security definer set search_path = public, extensions as $$
+declare
+  v_id uuid := gen_random_uuid();
+  v_user text := lower(trim(p_username));
+  v_email text := v_user || '@' || p_domain;
+begin
+  if not public.is_admin() then raise exception 'Only trainers can create accounts.'; end if;
+  if v_user !~ '^[a-z0-9][a-z0-9._-]{1,39}$' then raise exception 'Usernames use 2–40 lowercase letters, numbers, dots, dashes or underscores.'; end if;
+  if length(coalesce(p_password, '')) < 8 then raise exception 'The password must be at least 8 characters.'; end if;
+  if exists (select 1 from auth.users where lower(email) = v_email) or exists (select 1 from public.profiles where username = v_user) then
+    raise exception 'The username "%" is already taken.', v_user;
+  end if;
+  insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
+    raw_app_meta_data, raw_user_meta_data, created_at, updated_at,
+    confirmation_token, recovery_token, email_change, email_change_token_new)
+  values ('00000000-0000-0000-0000-000000000000', v_id, 'authenticated', 'authenticated', v_email,
+    crypt(p_password, gen_salt('bf')), now(),
+    '{"provider":"email","providers":["email"]}', jsonb_build_object('full_name', nullif(trim(p_full_name), '')), now(), now(),
+    '', '', '', '');
+  insert into auth.identities (id, user_id, provider_id, provider, identity_data, last_sign_in_at, created_at, updated_at)
+  values (gen_random_uuid(), v_id, v_id::text, 'email',
+    jsonb_build_object('sub', v_id::text, 'email', v_email, 'email_verified', true), now(), now(), now());
+  -- the trigger in step 4 has created the profile; fill in the name and role
+  update public.profiles set full_name = nullif(trim(p_full_name), ''), is_admin = coalesce(p_is_admin, false) where id = v_id;
+  return v_id;
+end; $$;
+
+create or replace function public.admin_set_password(p_user uuid, p_password text)
+returns void language plpgsql security definer set search_path = public, extensions as $$
+begin
+  if not public.is_admin() then raise exception 'Only trainers can reset passwords.'; end if;
+  if length(coalesce(p_password, '')) < 8 then raise exception 'The password must be at least 8 characters.'; end if;
+  update auth.users set encrypted_password = crypt(p_password, gen_salt('bf')), updated_at = now() where id = p_user;
+  if not found then raise exception 'Account not found.'; end if;
+end; $$;
+
+revoke all on function public.admin_create_user(text, text, text, boolean, text) from public, anon;
+revoke all on function public.admin_set_password(uuid, text) from public, anon;
+grant execute on function public.admin_create_user(text, text, text, boolean, text) to authenticated;
+grant execute on function public.admin_set_password(uuid, text) to authenticated;
+
 -- ── After creating your own login, make yourself a trainer (change the username): ──
 -- update public.profiles set is_admin = true where username = 'mohamed';
 
