@@ -1,0 +1,455 @@
+1
+00:00:07,360 --> 00:00:08,200
+Welcome back.
+
+2
+00:00:08,230 --> 00:00:12,980
+In the last video, we saw how much there is to check for each patient.
+
+3
+00:00:13,010 --> 00:00:16,870
+Nobody keeps all of that in their head, and you don't have to.
+
+4
+00:00:16,900 --> 00:00:21,520
+In this video, we open the references you will use on every shift.
+
+5
+00:00:21,550 --> 00:00:28,130
+There are five: the care policy, the CCM Clinical Tool, the Brightwell Essentials sheet,
+
+6
+00:00:28,160 --> 00:00:32,470
+the follow-up SOP, and the PCM Encounter Guidelines.
+
+7
+00:00:32,500 --> 00:00:36,370
+By the end, you will know which one answers which question.
+
+8
+00:00:37,770 --> 00:00:41,980
+We start with the care policy, also called the Update Care Policy.
+
+9
+00:00:42,010 --> 00:00:46,910
+It answers one big question: for this condition, what should I be looking at?
+
+10
+00:00:47,480 --> 00:00:49,940
+It has six tabs along the bottom:
+
+11
+00:00:49,970 --> 00:00:53,560
+Conditions Guide, Numbers to Track, Escalations Guide,
+
+12
+00:00:53,590 --> 00:00:59,410
+Behavioral Health Medications and Monitoring, Care Gaps, and the Problem Note Template.
+
+13
+00:00:59,440 --> 00:01:01,390
+Let's see what each one gives us.
+
+14
+00:01:02,380 --> 00:01:07,140
+Numbers to Track lists the labs and vitals for each condition.
+
+15
+00:01:07,170 --> 00:01:11,780
+For hypertension, there's blood pressure, hemoglobin, hematocrit,
+
+16
+00:01:11,810 --> 00:01:16,470
+kidney function, the lipid profile, hemoglobin A1C and TSH.
+
+17
+00:01:17,000 --> 00:01:20,010
+Remember the three that apply to everyone?
+
+18
+00:01:20,360 --> 00:01:25,720
+Blood pressure, weight and hemoglobin A1C are tracked for each and every patient,
+
+19
+00:01:25,750 --> 00:01:29,030
+even when the condition's list doesn't show them.
+
+20
+00:01:29,730 --> 00:01:34,580
+Now look at the column on the right: the recency period, in days.
+
+21
+00:01:34,610 --> 00:01:38,070
+It tells us how fresh a result needs to be.
+
+22
+00:01:38,100 --> 00:01:42,830
+Blood pressure shows 1, so it's checked daily.
+
+23
+00:01:42,860 --> 00:01:47,070
+Hemoglobin shows 90, about three months. Kidney function and lipids
+
+24
+00:01:47,100 --> 00:01:49,440
+show 180, about six months.
+
+25
+00:01:50,160 --> 00:01:53,720
+The periods differ from one condition to the next.
+
+26
+00:01:53,750 --> 00:02:00,400
+For COPD, oxygen saturation is every 30 days, while the pulmonary function test is once a year.
+
+27
+00:02:00,830 --> 00:02:05,370
+For depression, the PHQ-9 score is every 30 days.
+
+28
+00:02:05,770 --> 00:02:08,910
+So each time we find a result, we ask two things.
+
+29
+00:02:08,940 --> 00:02:11,820
+Is it on the list? And is it still recent?
+
+30
+00:02:14,540 --> 00:02:18,040
+Under depression, there's a pointer to another tab.
+
+31
+00:02:18,070 --> 00:02:24,180
+That's because with behavioral health, the labs depend on the medication as well as the condition.
+
+32
+00:02:24,600 --> 00:02:30,240
+This tab groups the medications by class, and shows what to monitor for each.
+
+33
+00:02:30,270 --> 00:02:35,960
+SSRIs, such as citalopram or sertraline, need no labs.
+
+34
+00:02:35,990 --> 00:02:43,170
+Tricyclic antidepressants, such as amitriptyline, call for liver function tests: ALT and AST.
+
+35
+00:02:43,200 --> 00:02:48,000
+We find the patient's medication, read across, and we have our answer.
+
+36
+00:02:49,360 --> 00:02:53,190
+The Conditions Guide helps when it's time to build the care plan.
+
+37
+00:02:53,220 --> 00:02:56,580
+For each condition, it suggests SMART goals,
+
+38
+00:02:56,610 --> 00:03:01,240
+barriers, care manager actions, complications and risk factors.
+
+39
+00:03:01,950 --> 00:03:09,430
+For hypertension, the first goal reads: the patient's blood pressure will remain below a set value until a set date.
+
+40
+00:03:09,460 --> 00:03:13,310
+We use 140 over 90, and a date next month,
+
+41
+00:03:13,340 --> 00:03:15,960
+so there is something to check when we come back.
+
+42
+00:03:16,460 --> 00:03:21,890
+Beside the goals are the possible barriers, and the actions that answer them.
+
+43
+00:03:21,920 --> 00:03:26,460
+If the patient smokes, the matching action is smoking cessation education.
+
+44
+00:03:26,870 --> 00:03:29,660
+The word to hold on to is "possible".
+
+45
+00:03:29,690 --> 00:03:34,830
+This is the menu, and the patient's chart decides what we pick from it.
+
+46
+00:03:36,520 --> 00:03:40,100
+Care Gaps shows what could be missing from the patient's care.
+
+47
+00:03:40,490 --> 00:03:42,140
+Stay with hypertension.
+
+48
+00:03:42,170 --> 00:03:46,270
+Blood pressure may not be monitored recently, or not regularly.
+
+49
+00:03:46,300 --> 00:03:55,810
+It may be uncontrolled, which means over 140 over 90, or below 90 over 60, within the last 10 days.
+
+50
+00:03:56,440 --> 00:04:00,200
+The patient may not be on a low sodium or cardiac diet,
+
+51
+00:04:00,230 --> 00:04:04,310
+or the kidney functions may be out of date, or out of range.
+
+52
+00:04:05,320 --> 00:04:10,710
+We check these one by one against the chart, and document only the gaps that are really there.
+
+53
+00:04:11,900 --> 00:04:14,900
+Some findings can't wait for the next month.
+
+54
+00:04:14,930 --> 00:04:18,070
+The Escalations Guide lists them for each condition.
+
+55
+00:04:18,460 --> 00:04:23,580
+For hypertension, it's blood pressure that stays above the target range despite treatment,
+
+56
+00:04:23,930 --> 00:04:30,300
+and the signs of a hypertensive crisis: a severe headache, shortness of breath, or nosebleeds.
+
+57
+00:04:31,050 --> 00:04:34,440
+When we see any of these in the chart, we escalate.
+
+58
+00:04:35,550 --> 00:04:38,600
+The last tab holds the problem note template:
+
+59
+00:04:38,630 --> 00:04:42,920
+every section of the note in the right order, with the expected format.
+
+60
+00:04:42,950 --> 00:04:46,440
+When you're not sure how a line should read, this is the place to look.
+
+61
+00:04:47,770 --> 00:04:51,040
+Our second reference is the CCM Clinical Tool.
+
+62
+00:04:51,070 --> 00:04:55,020
+It brings much of the care policy together in one searchable page.
+
+63
+00:04:55,050 --> 00:05:03,200
+In the Reference tab, we choose a condition. For hypertension, we see its ICD-10 codes, then its medications by line of treatment.
+
+64
+00:05:03,230 --> 00:05:05,440
+This is a real help with eligibility.
+
+65
+00:05:05,470 --> 00:05:10,290
+If you're not sure whether a medication treats the condition, compare it with this list:
+
+66
+00:05:10,320 --> 00:05:14,080
+thiazide diuretics, ACE inhibitors, ARBs, and so on.
+
+67
+00:05:14,820 --> 00:05:21,190
+Further down are the numbers to track, the patient education, the care gaps, and the reasons to escalate.
+
+68
+00:05:21,770 --> 00:05:23,880
+There's also the Mini Gap Checker.
+
+69
+00:05:23,910 --> 00:05:27,540
+We enter the date of the last reading, and it does the counting.
+
+70
+00:05:27,570 --> 00:05:32,480
+Here, blood pressure was last taken on November 15th, and today is the 19th.
+
+71
+00:05:32,510 --> 00:05:37,120
+Four days is past the one-day limit, so the tool marks it as a gap.
+
+72
+00:05:38,190 --> 00:05:45,620
+The Templates tab holds ready wording for the different parts of our work, to copy and complete.
+
+73
+00:05:45,650 --> 00:05:49,750
+Here comes the tab you may use the most: the Problem Note Generator.
+
+74
+00:05:49,780 --> 00:05:54,370
+We search for the condition, choose the exact ICD-10 code from the task,
+
+75
+00:05:54,400 --> 00:05:57,150
+and a full note structure appears.
+
+76
+00:05:57,780 --> 00:06:01,300
+As we fill in each section, the note builds itself below.
+
+77
+00:06:01,330 --> 00:06:04,930
+We type "lisinopril 10 mg", and it drops into place.
+
+78
+00:06:04,960 --> 00:06:11,810
+In the lab section, the tool has already listed the labs for this condition, so we add only the values and the dates.
+
+79
+00:06:12,240 --> 00:06:17,250
+One caution. The tool arranges what you give it. It doesn't know the patient.
+
+80
+00:06:17,280 --> 00:06:22,880
+So before the note goes into ThoroughCare, we read it from top to bottom,
+
+81
+00:06:22,910 --> 00:06:27,680
+remove any leftover text, and check every value against the source.
+
+82
+00:06:27,710 --> 00:06:31,930
+The tool saves you typing, but the accuracy is yours.
+
+83
+00:06:33,920 --> 00:06:38,920
+Next, the Brightwell Essentials sheet. Think of it as your front door.
+
+84
+00:06:38,950 --> 00:06:44,330
+It links to every system we use: PCC, MatrixCare, Practice Fusion and ThoroughCare.
+
+85
+00:06:44,360 --> 00:06:50,450
+It also links to the task assignment portal, the quality criteria and the side task sheets.
+
+86
+00:06:50,480 --> 00:06:52,810
+It's worth keeping open all day.
+
+87
+00:06:53,320 --> 00:06:57,550
+Then there is the follow-up SOP, the Standard Operating Procedure.
+
+88
+00:06:58,320 --> 00:07:04,150
+It explains how to do each step, screen by screen: where to click, and what to select.
+
+89
+00:07:04,550 --> 00:07:08,820
+When you know what to do, but not where to find it, open the SOP.
+
+90
+00:07:10,440 --> 00:07:13,090
+Our last reference is the newest one:
+
+91
+00:07:13,120 --> 00:07:19,950
+the PCM Encounter Guidelines. The SOP shows you where to click, and the care policy shows you what to look for.
+
+92
+00:07:20,310 --> 00:07:22,730
+The guidelines answer the question in between:
+
+93
+00:07:22,760 --> 00:07:27,620
+I have found something in the chart, so what does it mean, and how do I document it?
+
+94
+00:07:28,160 --> 00:07:31,700
+It follows the same order as your work, in four parts:
+
+95
+00:07:31,730 --> 00:07:37,200
+the problem note, the SNF care plan, the clinical data and the clinical review.
+
+96
+00:07:37,230 --> 00:07:40,870
+So whichever step you're on, you open that part.
+
+97
+00:07:40,900 --> 00:07:46,410
+Inside each part, you will find the situations you are likely to meet, and what to do in each one.
+
+98
+00:07:46,850 --> 00:07:50,280
+Take medication adherence. A dose was missed.
+
+99
+00:07:50,310 --> 00:07:54,830
+Was it refused? Held by the nurse? Or is the record blank?
+
+100
+00:07:54,860 --> 00:07:59,840
+You find your scenario in the table, and beside it is the exact wording to use.
+
+101
+00:07:59,870 --> 00:08:07,860
+It works the same way for labs. The guide tells you whether a result is recent, not recent or outdated, and how to document each.
+
+102
+00:08:08,640 --> 00:08:12,110
+There is also a Scenarios page for the less common cases,
+
+103
+00:08:12,140 --> 00:08:18,560
+such as when no medication treats the condition, or when the task shows a different condition from last month's.
+
+104
+00:08:18,590 --> 00:08:24,700
+And keep an eye out for the QA notes. They tell you what is and isn't counted as a mistake.
+
+105
+00:08:25,470 --> 00:08:30,860
+There is no need to memorize it. Find your step, find your scenario, and follow the wording.
+
+106
+00:08:32,010 --> 00:08:33,680
+Those are your references.
+
+107
+00:08:33,710 --> 00:08:37,050
+What should I check for this condition? The care policy.
+
+108
+00:08:37,080 --> 00:08:41,690
+Does this medication fit, and how do I build the note? The CCM Clinical Tool.
+
+109
+00:08:42,220 --> 00:08:45,230
+Where's the link? Brightwell Essentials.
+
+110
+00:08:45,260 --> 00:08:47,410
+Where do I click? The SOP.
+
+111
+00:08:48,470 --> 00:08:52,530
+And how do I document what I found? The PCM Encounter Guidelines.
+
+112
+00:08:52,560 --> 00:08:54,220
+Keep them open while you work.
+
+113
+00:08:54,980 --> 00:08:59,450
+After a few cases, you'll reach for the right one without thinking.
+
+114
+00:08:59,480 --> 00:09:04,990
+In the next module, we will log in to PointClickCare and start with a real patient.
