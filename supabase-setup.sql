@@ -203,6 +203,37 @@ revoke all on function public.admin_set_password(uuid, text) from public, anon;
 grant execute on function public.admin_create_user(text, text, text, boolean, text) to authenticated;
 grant execute on function public.admin_set_password(uuid, text) to authenticated;
 
+-- 13. Training groups (batches): group trainees, track them together, send live sessions to one group
+create table if not exists public.groups (
+  id uuid primary key default gen_random_uuid(),
+  name text not null unique,
+  start_date date,
+  created_at timestamptz not null default now()
+);
+alter table public.groups enable row level security;
+drop policy if exists "groups read" on public.groups;
+create policy "groups read" on public.groups for select using (auth.uid() is not null);
+drop policy if exists "groups write" on public.groups;
+create policy "groups write" on public.groups for all using (public.is_admin()) with check (public.is_admin());
+
+alter table public.profiles add column if not exists group_id uuid references public.groups(id) on delete set null;
+drop policy if exists "profiles admin update" on public.profiles;
+create policy "profiles admin update" on public.profiles for update using (public.is_admin()) with check (public.is_admin());
+
+create or replace function public.my_group() returns uuid
+language sql stable security definer set search_path = public as $$
+  select group_id from public.profiles where id = auth.uid();
+$$;
+
+-- a live session with a group_id is only visible to that group (and trainers); deleting a group deletes its sessions
+alter table public.meetings add column if not exists group_id uuid references public.groups(id) on delete cascade;
+drop policy if exists "meetings read" on public.meetings;
+create policy "meetings read" on public.meetings for select
+  using (auth.uid() is not null and (group_id is null or group_id = public.my_group() or public.is_admin()));
+
+-- every assessment attempt (not just the latest), so trainers can see what was answered wrong each time
+alter table public.progress add column if not exists quiz_history jsonb;
+
 -- ── After creating your own login, make yourself a trainer (change the username): ──
 -- update public.profiles set is_admin = true where username = 'mohamed';
 
