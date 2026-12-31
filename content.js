@@ -12,6 +12,7 @@
 //  • lessons → sub-videos under one heading: { title, lessons: [ {id,…}, … ] } → numbered 3.2.1, 3.2.2 …
 // Draft questions must be reviewed by an SME before launch.
 
+const PCC_MAP = { label: 'PCC map', url: 'https://docs.google.com/spreadsheets/d/17jXUkcCOHp54RHEsNG3irsXvGyQc9Wz5KpwwtzL7BsA/edit?usp=sharing' };
 const PT_SHEET = { label: 'Training pt’s information (Google Sheet)', url: 'CFG:TRAINING_PT_SHEET_URL' };
 
 window.BW_MODULES = [
@@ -47,12 +48,12 @@ window.BW_MODULES = [
     //   ] },
     { id: 'm1-reference', title: 'Reference Material',
       summary: 'The reference materials you will use on shift. All links are in the Reference tab.',
-      links: [{ label: 'Outline of Care', url: 'https://docs.google.com/spreadsheets/d/1fMM8aA0m-hctRFn0ZLxi33pCnjZh7z-JdDqqRr0ZXRE/edit?usp=sharing' }, { label: 'CCM Tool', url: 'https://ccmclinical.pages.dev/' }, PT_SHEET] }
+      links: [{ label: 'Outline of Care', url: 'https://docs.google.com/spreadsheets/d/1fMM8aA0m-hctRFn0ZLxi33pCnjZh7z-JdDqqRr0ZXRE/edit?usp=sharing' }, { label: 'CCM Tool', url: 'https://ccmclinical.pages.dev/' }] }
   ]},
   { title: 'PCC Navigation', sections: [
     { id: 'm3-login-profile', title: 'Login and Locating Pt’s Profile', minutes: 10,
       summary: 'Sign in to PointClickCare, choose the right facility and open the correct resident.',
-      links: [PT_SHEET],
+      links: [PT_SHEET, PCC_MAP],
       task: 'Locate this pt’s profile on PCC.' },
     { id: 'm3-eligibility-checks', title: 'Eligibility Checks', minutes: 12,
       summary: 'Confirm active diagnoses in PCC and decide whether the resident meets CCM criteria.',
