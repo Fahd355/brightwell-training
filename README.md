@@ -19,14 +19,13 @@ You already have the project `hkazorugtrnqppxyeatj`.
 1. **Create the tables.** Supabase → **SQL Editor** → **New query** → paste all of `supabase-setup.sql` → **Run**. You should see "Success. No rows returned".
 2. **Copy your key.** **Project Settings → API Keys** → copy the **anon public** key (or the **publishable** key, starts `sb_publishable_`). Open `config.js` and replace `PASTE_YOUR_ANON_KEY_HERE` with it. Never use the `service_role` / secret key.
 3. **Stop public sign-ups.** **Authentication → Sign In / Providers** → turn **off** "Allow new users to sign up" → Save. Keep the Email provider enabled.
-4. **Create logins.** **Authentication → Users → Add user → Create new user**
-   - Email: `username@brightwell.training` (e.g. `sara@brightwell.training` → she signs in with **sara**)
-   - Password: a temporary password
-   - Tick **Auto Confirm User** → **Create user**
-   - Trainees can change their password after signing in ("Change password" in the header).
-5. **Make yourself a trainer.** Create your own login the same way, then in SQL Editor run:
+4. **Create your trainer login (once).** **Authentication → Users → Add user → Create new user**
+   - Email: `yourname@brightwell.training` (you sign in with **yourname**)
+   - Password: your password · tick **Auto Confirm User** → **Create user**
+5. **Make yourself a trainer.** In SQL Editor run:
    `update public.profiles set is_admin = true where username = 'yourname';`
-   Trainers see a **Team progress** tab with every trainee's progress and a CSV download.
+   Trainers see a **Team progress** tab (every trainee's progress, CSV download) and an **Accounts** tab.
+   **From now on, create trainee logins in the site's Accounts tab** — no need to open Supabase. It also resets forgotten passwords and can create other trainer accounts. Trainees can change their password after signing in ("Change password" in the header).
 6. **Upload videos.** **Storage → training-videos → Upload file.** Name each file exactly as below.
 
 | Section | File name |

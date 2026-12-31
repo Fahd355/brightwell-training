@@ -244,3 +244,15 @@ tr.click{cursor:pointer} tr.click:hover td{background:var(--blue-t)} .tbl a{text
   .trow summary{grid-template-columns:24px 44px minmax(0,1fr)} .trow summary .chips{grid-column:3;justify-content:flex-start}
   .trow-body{padding:4px 14px 16px} .fb-form{flex-direction:column;align-items:stretch}
 }
+
+/* accounts */
+.form label.inline{flex-direction:row;align-items:center;gap:10px;font-weight:400;margin:14px 0 4px}
+.form label.inline input{width:20px;height:20px;accent-color:var(--navy)}
+.pw-row{display:flex;gap:8px} .pw-row input{flex:1;min-width:0;font-family:ui-monospace,Consolas,monospace}
+.creds{margin-top:20px;padding:18px 20px;background:var(--ok-t);border:1px solid var(--ok);border-radius:var(--r)}
+.creds p{margin:0 0 10px} .creds dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0 0 14px}
+.creds dt{color:var(--muted);font-size:14px} .creds dd{margin:0;font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+.tbl td.right{text-align:right;white-space:nowrap}
+/* trainers have two extra tabs: tighten the header sooner so every tab stays visible */
+@media (max-width:1780px){ .top:has(.tabs.many) .me>span,.top:has(.tabs.many) .link{display:none} .tabs.many a{padding:8px 10px} }
+@media (max-width:1520px){ .tabs.many a{font-size:0;gap:0} .tabs.many a i{font-size:24px} .tabs.many a .badge{font-size:12px;margin-left:4px} }
