@@ -18,6 +18,7 @@ const SYS_PCC = { label: 'PCC', url: 'https://pointclickcare.com/login/' };
 const SYS_TC = { label: 'ThoroughCare', url: 'https://bwhc1.secure.thoroughcare.com/users/sign_in' };
 const SYS_PF = { label: 'PracticeFusion', url: 'https://static.practicefusion.com/apps/ehr/index.html#/login' };
 const SYS_MC = { label: 'MatrixCare', url: 'https://nhc.matrixcare.com/Login.jsp' };
+const TASK_PORTAL = { label: 'Task portal', url: 'https://script.google.com/a/macros/innovativewsbpo.com/s/AKfycbwfN_kkjTNFWSUiK90KFrAME1ZRT1wna3SezMRLqltJR553WXLmNQzM_BVYVDYmt-Xy/exec' };
 const PT_SHEET = { label: 'Training pt’s information (Google Sheet)', url: 'CFG:TRAINING_PT_SHEET_URL' };
 
 window.BW_MODULES = [
@@ -34,7 +35,7 @@ window.BW_MODULES = [
     { id: 'm1-ccm-detail', title: 'CCM in Detail',
       summary: 'The Workflow of Brightwell and CCM.',
       quiz: [
-        { q: 'Which pt is eligible for the CCM program?', options: ['A pt with 2 or more chronic conditions expected to last at least 12 months, which place the pt at significant risk of decline', 'Any pt admitted to the facility, regardless of diagnosis', 'A pt with 1 acute condition expected to resolve within 30 days', 'Only pts who were hospitalized in the last month'] },
+        { q: 'Which pt is eligible for the PCM (CCM) program?', options: ['A current resident with an active chronic condition, a medication that manages it (scheduled, or PRN only for COPD or asthma) and an active Practice Fusion profile', 'A current resident with an active chronic condition such as hypertension, managed by a PRN medication only, and an active Practice Fusion profile', 'A pt who was discharged from the facility, but still has an active chronic condition, a scheduled medication and an active Practice Fusion profile', 'A current resident with an acute condition expected to resolve within 30 days, a scheduled medication and an active Practice Fusion profile'] },
         { q: 'What is the minimum time that must be logged per pt per month to meet the CCM billing requirement?', options: ['60 minutes', '20 minutes', '30 minutes', '90 minutes'] },
         { q: 'Which baseline numbers should be tracked for each pt?', options: ['BP, Weight and HbA1c', 'BP, Pulse and Temperature', 'Weight, O2 sat and GFR', 'HbA1c, LDL and TSH'] },
         { q: 'How many SMART goals should be set for the pt?', options: ['At least 2 SMART goals according to the CCM condition', '1 SMART goal covering all of the pt’s conditions', 'At least 2 SMART goals for every condition in the pt’s medical history', 'SMART goals are only needed for Scratch pts'] },
@@ -176,8 +177,7 @@ window.BW_MODULES = [
     { id: 'm7-matrixcare', title: 'Alternative EHR System',
       summary: 'MatrixCare as an alternative EHR system.', links: [SYS_MC] },
     { id: 'm6-task-portal', title: 'Task Portal',
-      summary: 'The possible scenarios of submitting a case on the portal.',
-      quiz: { pending: 5 } },
+      summary: 'The possible scenarios of submitting a case on the portal.', links: [TASK_PORTAL] },
     { id: 'm8-final', title: 'Final Assessment', video: false,
       summary: 'BW Technical Assessment on the whole training: PCC, Practice Fusion and ThoroughCare.',
       quiz: [
