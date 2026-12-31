@@ -84,8 +84,7 @@ window.BW_MODULES = [
         summary: 'Document fall history, fall risk and provider visits.',
         task: 'Document Falls and Provider Visits in the box below and submit it.' },
       { id: 'm2-pn-changes', title: 'Hospitalizations, Referrals and Escalation',
-        summary: 'Document hospitalizations / ER visits, referrals, medication changes and escalations. Final assessment on the problem note’s documentation standards.',
-        quiz: { pending: 10 },
+        summary: 'Document hospitalizations / ER visits, referrals, medication changes and escalations.',
         task: 'Document Hospitalizations / ER visits, Referrals, Medication changes and Escalations in the box below and submit it.' }
     ]},
     { id: 'm2-pn-full', title: 'Submit the Complete Problem Note', video: false,
@@ -164,8 +163,7 @@ window.BW_MODULES = [
   ]},
   { title: 'Follow Up', sections: [
     { id: 'm6-fu-vs-scratch', title: 'Different Documentation Standards between FU and Scratch Pts',
-      summary: 'The different documentation standards between a FU pt and a Scratch pt.',
-      quiz: { pending: 15 } }
+      summary: 'The different documentation standards between a FU pt and a Scratch pt.' }
   ]},
   { title: 'Add-ons', sections: [
     { id: 'm7-matrixcare', title: 'Alternative EHR System',
