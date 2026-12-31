@@ -14,6 +14,10 @@
 
 const PCC_MAP = { label: 'PCC map', url: 'https://docs.google.com/spreadsheets/d/17jXUkcCOHp54RHEsNG3irsXvGyQc9Wz5KpwwtzL7BsA/edit?usp=sharing' };
 const PCM_GUIDE = { label: 'PCM guidelines', url: 'https://docs.google.com/document/d/15StF9MF7kmWuGo4b01Puxu5XMHbihvvU16-D65w5iXQ/edit?usp=sharing' };
+const SYS_PCC = { label: 'PCC', url: 'https://pointclickcare.com/login/' };
+const SYS_TC = { label: 'ThoroughCare', url: 'https://bwhc1.secure.thoroughcare.com/users/sign_in' };
+const SYS_PF = { label: 'PracticeFusion', url: 'https://static.practicefusion.com/apps/ehr/index.html#/login' };
+const SYS_MC = { label: 'MatrixCare', url: 'https://nhc.matrixcare.com/Login.jsp' };
 const PT_SHEET = { label: 'Training pt’s information (Google Sheet)', url: 'CFG:TRAINING_PT_SHEET_URL' };
 
 window.BW_MODULES = [
@@ -54,7 +58,7 @@ window.BW_MODULES = [
   { title: 'PCC Navigation', sections: [
     { id: 'm3-login-profile', title: 'Login and Locating Pt’s Profile', minutes: 10,
       summary: 'Sign in to PointClickCare, choose the right facility and open the correct resident.',
-      links: [PT_SHEET, PCC_MAP],
+      links: [SYS_PCC, PT_SHEET, PCC_MAP],
       task: 'Locate this pt’s profile on PCC.' },
     { id: 'm3-eligibility-checks', title: 'Eligibility Checks', minutes: 12,
       summary: 'Confirm active diagnoses in PCC and decide whether the resident meets CCM criteria.',
@@ -97,6 +101,7 @@ window.BW_MODULES = [
     // Video files for this module keep their m4-… names.
     { id: 'm4-create-profile', title: 'Creating a Patient Profile', minutes: 10,
       summary: 'Set up a new resident in ThoroughCare without duplicates and with matching demographics.',
+      links: [SYS_TC],
       task: { minChars: 10, text: 'Create a Pt profile on ThoroughCare using your OWN NAME and DATE OF BIRTH (for Example: Ahmed Mohamed, 10/10/2000) instead of the pt’s name and DOB, fill the remaining information (facility, provider, care manager, sex) according to the pt information you have. And submit in the box below the name and DOB of the pt profile you created. You will use this pt profile for the rest of the module to complete the training pt’s task as a Scratch pt.' } },
     { title: 'Enrollment and Consent, Initial Pt Assessment', lessons: [
       { id: 'm4-enrollment-consent', title: 'Enrollment and Consent', minutes: 8,
@@ -160,7 +165,7 @@ window.BW_MODULES = [
   { title: 'PracticeFusion', sections: [
     { id: 'm5-pf-billing', title: 'PracticeFusion and Billing',
       summary: 'Locate the pt in PracticeFusion, upload the encounter and finish the bill.',
-      links: [{ label: 'Pt information (Google Sheet)', url: 'CFG:PF_PT_SHEET_URL' }],
+      links: [SYS_PF, { label: 'Pt information (Google Sheet)', url: 'CFG:PF_PT_SHEET_URL' }],
       task: { kind: 'tick', text: 'Use this pt information to locate that pt profile on PF and use it to upload the encounter, finish the bill.' } }
   ]},
   { title: 'Follow Up', sections: [
@@ -169,7 +174,7 @@ window.BW_MODULES = [
   ]},
   { title: 'Add-ons', sections: [
     { id: 'm7-matrixcare', title: 'Alternative EHR System',
-      summary: 'MatrixCare as an alternative EHR system.' },
+      summary: 'MatrixCare as an alternative EHR system.', links: [SYS_MC] },
     { id: 'm6-task-portal', title: 'Task Portal',
       summary: 'The possible scenarios of submitting a case on the portal.',
       quiz: { pending: 5 } },
